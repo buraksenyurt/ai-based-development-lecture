@@ -442,6 +442,144 @@ Bu senaryoda hukuk bürosunun kurmak istediği mimariyi sıfırdan inşa etmek i
 - C) Lg *(Large LM)*, Th *(Thinking)* ve Ag *(Agent)*
 - D) Fc *(Function Call)*, Ma *(Multi-Agent)* ve Sy *(Synthetic)*
 
+## Soru 28
+
+Geliştirmekte olduğunuz e-ticaret platformunun sipariş servisi, ödeme sağlayıcısından yanıt beklerken zaman aşımına *(timeout)* uğruyor. Aynı anda başka bir istek, müşteri negatif adet gönderdiği için reddediliyor. Ödeme işlemlerinde aynı isteğin tekrarının ikinci kez tahsilata yol açması engellenmiş durumda. Bu iki hatayı göz önüne aldığınızda şıklardaki stratejilerden hangisi uygundur?
+
+- A) Her iki isteği de aynı içerikle üç kez tekrarlamak.
+- B) Zaman aşımında sınırlı yeniden deneme uygulamak, negatif adet için istemciye doğrulama hatası dönmek.
+- C) Zaman aşımında istemciden tutarı değiştirmesini istemek, negatif adette ödeme sağlayıcısını yeniden çağırmak.
+- D) İki hatayı da beklenmeyen sunucu hatası olarak işaretleyip aynı alarmı üretmek.
+
+## Soru 29
+
+Sistem loglarını izlediğimiz ve alarm mekanizmaları için kaynak olarak kullandığımız Grafana dashboard'da sipariş servisinin **5xx hata oranının** yükseldiğini görüyoruz. Operasyon nöbetçicisi önce artışın hangi dakikada başladığını, hemen ardından o dakikada **Rust** servisinin yazdığı hata mesajını görmek istiyor. Bu iki ayrı sorgu için doğru veri kaynaklarını kullanmak gerekiyor. Buna göre sırasıyla şıklardaki hangi araçları değerlendirmesi gerekir?
+
+- A) Loki ve Prometheus
+- B) Alloy ve Grafana
+- C) Prometheus ve Loki
+- D) Grafana ve Alloy
+
+## Soru 30
+
+Coğrafi olarak birbirlerinden ayrı iki bölgedeki bayiler aynı son araç için rezervasyon alabiliyorlar. Bölgeler arasındaki network bağlantısında bir sorun olması ve kesilmesi halinde, güncel sahipliği doğrulayamayan bölge ilgili rezervasyonu reddediyor. Diğer bölgeyle iletişim kurulana kadar bazı geçerli istekler de tamamlanamıyor. Tam olarak dağıtık sistemler eko sisteminin bir sorunu olarak görünen bu vaka **CAP *(Consistency, Availability, Partition Tolerance) teoremi** ile açıklanabiliyor. Sizce şıklardan hangisi bu senaryo için doğru yorumlamayı içeriyor?
+
+- A) Sistem, tutarlılığı *(Consistency)* korumak için ağ bölünmesi sırasında erişilebilirlikten *(Availability)* ödün vermiştir.
+- B) Sistem, erişilebilirliği *(Availability)* korumak için bölgelerde çelişen rezervasyonları kabul etmiştir.
+- C) Sistem, ağ bölünmesini ortadan kaldırdığı için her iki garantiyi de *(Consistency, Availability)* sağlamıştır.
+- D) İstemci bir hata yanıtı alabildiği için rezervasyon işlemi her iki bölgede de erişilebilir *(Availability)* kalmıştır.
+
+## Soru 31
+
+Bir bayi uygulaması stok servisine gelen her istek için üç kez yeniden deneme *(Retry)* yapıyor. Servis uzun süre kapalı kaldığında bu politika bekleyen istek sayısını doğal olarak artırıyor. Ekip, ardışık hatalar belirli bir eşiği geçince yeni çağrıları geçici olarak durdurmak ve bekleme süresi sonunda servisin iyileşip iyileşmediğini sınırlı sayıda çağrıyla denemek istiyor. Dağıtık sistemler topolojisinde bu davranışı karşılayan desen şıklardan hangisidir?
+
+- A) Retry with Exponential Backoff
+- B) Cache Aside
+- C) Bulkhead
+- D) Circuit Breaker
+
+## Soru 32
+
+Üniversitenizin 18 sayfalık staj yönergesi dönem boyunca sabit kalıyor ve tamamı bir yapay zekâ modelinin bağlam penceresine (context window) sığıyor. Öğrencilerin bu yönerge hakkında farklı sorular sorabileceği bir platform geliştiriyorsunuz. Modelin yönergenin tamamını bir kez okumasını ve bu sırada hesapladığı anahtar ve değerleri (KV cache) sonraki öğrencilerin sorularında da kullanmasını istiyorsunuz. Bu tasarım kararını hangi yaklaşım karşılar?
+
+- A) Vektör RAG *(Retrieval-Augmented Generation)* seçeriz çünkü yönergeyi parçalara ayırıp her parçanın vektör gösterimini saklayabiliriz. Her yeni soruda anlamca en yakın parçaları bulup modele bağlam olarak verebiliriz.
+- B) Cache-Augmented Generation *(CAG)* seçeriz çünkü yönergeyi tüm soruların ortak başlangıcı olarak modele bir kez işletebiliriz. Her yeni soruyu yanıtlarken bu başlangıç için saklanan anahtar ve değerleri yeniden kullanabiliriz.
+- C) LoRA *(Low-Rank Adaptation)* seçeriz çünkü yönergeye dayalı soru-cevap örnekleriyle küçük bir adaptör eğitebiliriz. Her yeni soruda aynı adaptör ağırlıklarını kullanarak modelin yanıtlarını yönergeye uyarlayabiliriz.
+- D) Knowledge-Augmented Generation *(KAG)* seçeriz çünkü yönergedeki başvuru koşullarını, belgeleri ve onay mercilerini bir bilgi grafında ilişkilendirebiliriz. Her yeni soruda bu ilişkileri izleyerek yanıt için gerekli bilgileri çıkarabiliriz.
+
+## Soru 33
+
+Claude, ChatGPT, OpenCode, Gemini ve benzeri birçok platforma çeşitli eklentiler yüklenebiliyorlar. Hatta kendi özel eklentilerimizi de yazmamız mümkün. Derste ele aldığımız örneklerden IdeasPool'da bunlardan birisi. Bu eklenti sayesinde örneğin Claude CLI arabiriminde çeşitlik komutlar kullanarak ortama fikir eklemek, fikri belli kriterler doğrultusunda ortamda yüklü olan dil modeline değerlendirtmek mümkün olabiliyor.
+
+Kullanıcı fikrini `/ideas:add` komutuyla kaydeder. Geliştirilen özel bir `idea-reviewer` ajanı fikirle ilgili bir fizibilite incelemesi yapar. Ayrıca oturum kapanırken otomatik olarak bir script çalışıp özet rapor çıkartır. Bu üç davranışı başka projelerde de şablon olarak kullanmak istediğimizi varsayalım. Buna göre çözümdeki hangi bileşenleri taşımamız gerekir?
+
+- A) Her projeye eklenecek, fikir değerlendirme ölçütlerini içeren tek bir prompt dosyasını.
+- B) Fikir kayıtlarını sunan ve istemciye bir araç listesi döndüren MCP sunucusunu.
+- C) Komutun kullandığı skill’i, değerlendirme ajanını ve oturum hook’unu içeren plugin’i.
+- D) Önceki oturumların özetleriyle hazırlanmış bir örnek fikir veri kümesini.
+
+## Soru 34
+
+Bir arayüz tasarımcısı geliştirilmekte olan üründeki ödeme ekranı ile ilgili bir mock-up çalışması yapıyor. Bu çalışmada çok basit olarak sahte verilerle ekranın görünümünü ve kullanıcı etkileşimini test ediyor. Ertesi gün bu arayüz yönetim kademesine sunuluyor ve oldukça beğeniliyor. Bunun üzerine tasarımcı, kullanıcı testleri için sahte verilerle çalışan ekranı hazırlamaya devam ediyor. Ödeme altyapısı içinse backend ekibi ödemeleri işleyen gerçek servisleri geliştirmeye başlıyor. Tasarımcı bu çalışmada **Vibe Coding** prensiplerine göre hareket etmiş durumdadır.
+
+Ödeme ekranının sahte verilerle yapılan denemesinde çalışıyor olması, gerçek ödeme altyapısı sistemi hakkında şıklardaki hangi yanlış varsayıma yol açabilir?
+
+- A) Kullanıcıların ekrandaki ücret ve komisyon bilgilerini gördüklerinde ödeyecekleri toplam tutarı kolayca anlayacaklarının varsayılması.
+- B) Masaüstünde gösterilen ödeme formunun küçük ekranlarda da aynı kolaylıkla doldurulabileceğinin varsayılması.
+- C) Prototipte "Ödeme başarılı" mesajının görünmesinden hareketle, gerçek servisin banka onayını doğru işlediğinin ve aynı istek yinelendiğinde ikinci kez tahsilat yapmayacağının varsayılması.
+- D) Sunumu izleyen yöneticilerin ödeme adımlarını kolayca takip etmesinden hareketle, ürünü ilk kez kullanan müşterilerin de işlemi yardımsız tamamlayacağının varsayılması.
+
+## Soru 35
+
+Bir kodlama ajanına "İade süresi, teslimden sonraki 14. günün sonunda dolsun" şeklinde bir görev veriliyor. Ajanın değişikliği derleniyor ve mevcut testler de başarılı şekilde çalışıyor. Ancak mevcut testlerin tamamı teslimden sonraki ilk haftada yapılan iadeleri kapsıyor. Değişikliği kabul etmek için hangi ek kanıtı isterdiniz?
+
+- A) 14. günün sonundaki isteğin kabul edildiğini ve süre dolduktan hemen sonraki isteğin reddedildiğini gösteren test sonuçlarını.
+- B) Ajanın değişiklik öncesinde okuduğu dosyaların tam listesini.
+- C) İade servisinin önceki sürümüyle aynı sayıda kaynak dosya içerdiğini gösteren raporu.
+- D) Ajanın ürettiği çözümü ikinci bir oturumda aynı ifadelerle açıklayabilmesini.
+
+## Soru 36
+
+Yapay zeka araçlarını kullanarak Java tabanlı bir uygulamanın test kapsamını *(code coverage)* kademeli olarak artırmak istiyoruz. Bu amaçla Loop Engineering tekniklerinden faydalanmaya karar verdik. Çözüm için yazdığımız bir ajan her turda test kapsamı düşük bir sınıf seçiyor, bu sınıf için yeni testler yazıp ve çalıştırıyor. Turun sonunda söz konusu ajan, ilerlemeyi PROGRESS.md dosyasına kaydediyor. Geliştirici de kapsamı `measure-coverage.ps1` isimli bir powershell betiğiyle ölçüp turun kabul koşulunu karşılayıp karşılamadığını kontrol ediyor.
+
+Aşağıdaki kayıtlar aynı commit’e ve aynı kapsama ölçütüne ait örnek sonuçları göstermektedir. Turun kabul edilmesi için test kapsamının en az %80 olması gerekiyorsa geliştirici bu sonuçlara göre ne yapmalıdır?
+
+```text
+PROGRESS.md             Coverage: %82
+measure-coverage.ps1    Coverage: %74
+Test sonucu             38 geçti, 0 başarısız
+```
+
+- A) Bütün testler geçtiği için kapsama hedefini sağlanmış kabul etmelidir.
+- B) İki değerin ortalamasını alıp sonraki tura başlangıç değeri olarak aktarmalıdır.
+- C) Ölçüm betiğinin sonucunu esas almalı, ilerleme kaydını düzeltmeli ve hedefin henüz karşılanmadığını belirtmelidir.
+- D) Ajanın son yazdığı değer daha yüksek olduğu için %82’yi doğrulanmış sonuç olarak kaydetmelidir.
+
+## Soru 37
+
+Yapay zeka araçlarını kullanarak Java tabanlı bir uygulamanın test kapsamını *(code coverage)* kademeli olarak artırmak istiyoruz. Bu amaçla Loop Engineering tekniklerinden faydalanmaya karar verdik. Çözüm için yazdığımız bir ajan her turda test kapsamı düşük bir sınıf seçiyor, bu sınıf için yeni testler yazıp ve çalıştırıyor. Turun sonunda söz konusu ajan, ilerlemeyi PROGRESS.md dosyasına kaydediyor. Geliştirici de kapsamı `measure-coverage.ps1` isimli bir powershell betiğiyle ölçüp turun kabul koşulunu karşılayıp karşılamadığını kontrol ediyor.
+
+Bu düzenekte yer alan `Stop` hook’u, başarısız bir test varsa ajanın görevi tamamlamasını önlemek için kullanılıyor. Hook için tanımlanan sözleşmede `0` durmaya izin verirken, `2` değeri `stderr` üzerindeki gerekçeyi ajana iletip çalışmanın devam etmesini sağlamakta. Sizce başarılı ve başarısız çalıştırmalarda hangi davranış seçilmelidir?
+
+- A) Testler geçerse `2`, başarısız olursa `0` döndürmek.
+- B) Testler geçerse `0`, başarısız olursa başarısız test adını `stderr`’e yazıp `2` döndürmek.
+- C) Her iki durumda da `0` döndürüp yalnızca ilerleme dosyasına sonucu yazmak.
+- D) Her iki durumda da `2` döndürüp test özetini `stderr`’e yazmak.
+
+## Soru 38
+
+Bir geliştirici Github Copilot oturumlarında yanıtların zaman zaman yavaşladığını fark ediyor. Bu durumu incelemek için Aspire Dashboard’a aktarılan çağrı cevaplama ölçümlerine bakmaya karar veriyor. Dikkatini çeken iki çağrıya ait örnek ölçüm değerleri aşağıda verilmiştir.
+
+| Çağrı | Girdi token sayısı | Çıktı token sayısı | Süre |
+| --- | ---: | ---: | ---: |
+| 1 | 2.000 | 500 | 4 sn |
+| 2 | 8.000 | 500 | 9 sn |
+
+Yalnızca bu ölçümlere dayanarak şıklardaki hangi sonuca ulaşabilirsiniz?
+
+- A) İkinci çağrının uzun sürmesinin tek nedeni daha büyük bir girdi kullanılmasıdır.
+- B) Çıktı token sayıları eşit olduğu için iki çağrının toplam token tüketimi de eşittir.
+- C) İlk çağrının girdi tokenlarının tamamı modelin önbelleğinden okunmuştur.
+- D) İkinci çağrıda girdi dört katına çıkmış ve süre beş saniye artmıştır. Nedeni ayırt etmek için ek ölçüm gerekir.
+
+## Soru 39
+
+Bir ekip, aynı temel dil modelini bilgisayar oyunlarının açıklamalarını etiketlemek ve destek taleplerini sınıflandırmak üzere iki ayrı görev için özelleştirmek istiyor. Bu amaçlar var olan bir dil modelini yeniden eğitmeye karar veriyorlar. Teknik olarak da LoRA (Low-Rank Adaptation) yönteminde karar kılıyorlar. Eğitim sonunda her görev için küçük bir `adapter_model.safetensors` dosyası elde ediliyor. Analizlerde bu dosya boyutlarının oldukça küçük kaldığı fark ediliyor. Bunun sebebi şıklardan hangisi olabilir?
+
+- A) Temel modelin ağırlıkları dondurulur, seçili katmanlara eklenen düşük rank'lı matrisler eğitilir.
+- B) Modelin bütün ağırlıkları yeniden eğitilir, eğitim sonunda yalnızca son eğitim örneği saklanır.
+- C) Eğitim belgeleri parçalara ayrılır, adaptörde yalnızca en benzer parçaların kimlikleri tutulur.
+- D) Model her iki görevi de aynı sistem prompt’uyla yürütür, adaptörde yalnızca bu prompt saklanır.
+
+## Soru 40
+
+Steam platforunun veritabanındaki oyun açıklamalarından tür etiketi üretmek üzere bir LoRA adaptörü eğittimizi düşünelim. Adaptörün daha önce görmediği oyunlarda temel modele göre iyileşme sağlayıp sağlamadığını ölçmek istiyoruz. Şıklardan hangisi bu soruyu yanıtlar?
+
+- A) Adaptörlü modelin eğitim örneklerine verdiği yanıtları aynı örneklerin etiketleriyle karşılaştırmak.
+- B) Temel modeli kısa açıklamalarda, adaptörlü modeli uzun açıklamalarda çalıştırıp toplam doğru sayılarını karşılaştırmak.
+- C) Eğitimden ayrı tutulan aynı etiketli oyunlarda, aynı prompt ve üretim ayarlarıyla iki modeli çalıştırıp aynı başarı ölçütünü karşılaştırmak.
+- D) İki modelin dosya boyutlarını ve eğitim sürelerini karşılaştırıp daha küçük olanın etiket başarısını yüksek kabul etmek.
+
 ## Cevap Anahtarı
 
 | Soru No | Doğru Cevap |
@@ -473,3 +611,16 @@ Bu senaryoda hukuk bürosunun kurmak istediği mimariyi sıfırdan inşa etmek i
 | 25      | B           |
 | 26      | D           |
 | 27      | A           |
+| 28      | B           |
+| 29      | C           |
+| 30      | A           |
+| 31      | D           |
+| 32      | B           |
+| 33      | C           |
+| 34      | C           |
+| 35      | A           |
+| 36      | C           |
+| 37      | B           |
+| 38      | D           |
+| 39      | A           |
+| 40      | C           |
