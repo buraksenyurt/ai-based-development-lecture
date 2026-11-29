@@ -3,7 +3,7 @@
 # Bölüm 19: Yapay Zeka Destekli Yazılım Geliştirmede Güvenlik
 
 <!-- nav:top:start -->
-[← Bölüm 18](chapter-18.md#top) · [İçindekiler](README.md#top)
+[← Bölüm 18](chapter-18.md#top) · [İçindekiler](README.md#top) · [Bölüm 20 →](chapter-20.md#top)
 <!-- nav:top:end -->
 
 Deterministik bir yaklaşıma sahip olmayan yapay zeka araçlarıyla çalışırken güvenlik her zaman ön planda tutulması gereken bir konudur. Geliştirdiğimiz yapay zeka destekli uygulamalarda yetkilendirmelere, erişim kontrollerine, veri gizliliği ve güvenli kodlama pratiklerine özellikle dikkat etmek gerekir.
@@ -55,5 +55,5 @@ Komutlar bu ortamda işletilecek ve ihlaller tespit edilip ekrana basılacaktır
 
 | ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
 | :--- | :---: | ---: |
-| [Bölüm 18: LoRA *(Low-Rank Adaptation)* ile Model Özelleştirme](chapter-18.md#top) | [İçindekiler](README.md#top) |  |
+| [Bölüm 18: LoRA *(Low-Rank Adaptation)* ile Model Özelleştirme](chapter-18.md#top) | [İçindekiler](README.md#top) | [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md#top) |
 <!-- nav:bottom:end -->

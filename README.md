@@ -34,6 +34,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 17: Token Kullanımlarını Open Telemetry ve Aspire Dashboard ile İzlemek](chapter-17.md) | Yapay zeka çağrılarının ve token tüketiminin OpenTelemetry ile toplanıp Aspire Dashboard'da izlenmesi. VS Code Copilot ve Copilot CLI için kurulum adımları. | `opentelemetry` `aspire-dashboard` `token-usage` `copilot` `cost` |
 | [Bölüm 18: LoRA *(Low-Rank Adaptation)* ile Model Özelleştirme](chapter-18.md) | Ana model ağırlıklarını dondurup düşük dereceli matrislerle ince ayar yapan LoRA tekniği. RunPod üzerinde GPU ile Unsloth eğitimi, GGUF'a dönüştürme ve LM Studio'da test. | `lora` `fine-tuning` `runpod` `unsloth` `gguf` `lm-studio` |
 | [Bölüm 19: Yapay Zeka Destekli Yazılım Geliştirmede Güvenlik](chapter-19.md) | Prompt injection, dolaylı prompt injection, tool poisoning ve malware injection riskleri. Otonom DevOps ajanı senaryosu ve Docker sandbox ile güvenli kod çalıştırma PoC'si. | `prompt-injection` `tool-poisoning` `malware-injection` `sandbox` `ai-security` |
+| [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md) | Yapay zeka destekli yazılım geliştirme süreçlerinde sıkça karşılaşılan anti-pattern'ler ve bunlardan kaçınma yolları. | `anti-pattern` `golden-prompt-hammer` `haystack-prompting` `groundhog-day-prompting` `gold-plated-inference` `echo-chamber-review` `laptop-lock-in` |
 
 ## Ek Kaynaklar
 
