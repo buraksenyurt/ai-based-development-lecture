@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet build:*)",
+      "Bash(dotnet test:*)",
+      "Bash(dotnet run scripts/loop.cs -- measure:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      "Edit(tests/**)",
+      "Write(tests/**)",
+      "Edit(SPEC.md)",
+      "Write(SPEC.md)",
+      "Edit(LOOP.md)",
+      "Write(LOOP.md)",
+      "Edit(DECISIONS.md)",
+      "Write(DECISIONS.md)",
+      "Edit(tests.lock)",
+      "Write(tests.lock)",
+      "Edit(scripts/**)",
+      "Write(scripts/**)",
+      "Edit(.claude/**)",
+      "Write(.claude/**)",
+      "Bash(dotnet run scripts/loop.cs -- lock:*)",
+      "Bash(dotnet run scripts/loop.cs -- reset:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git checkout:*)",
+      "Bash(git restore:*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && dotnet run scripts/loop.cs -- gate",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}

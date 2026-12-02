@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="CLAUDE.md" />
+    <File Path="SPEC.md" />
+    <File Path="LOOP.md" />
+    <File Path="PROGRESS.md" />
+    <File Path="DECISIONS.md" />
+    <File Path="tests.lock" />
+    <File Path="scripts/loop.cs" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/LibraryLab.Domain/LibraryLab.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LibraryLab.AcceptanceTests/LibraryLab.AcceptanceTests.csproj" />
+  </Folder>
+</Solution>
