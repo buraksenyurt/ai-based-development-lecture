@@ -10,82 +10,95 @@ Burası ders müfredatında incelenen konulara ait teknik terimlerin özetlendi�
 | 2 | [ADR](#adr) |
 | 3 | [Agentic Engineering](#agentic-engineering) |
 | 4 | [Aggregate](#aggregate) |
-| 5 | [Aspire Dashboard](#aspire-dashboard) |
-| 6 | [Assert](#assert) |
-| 7 | [BDD](#bdd) |
-| 8 | [Bootstrap](#bootstrap) |
-| 9 | [CAG *(Context Augmented Generation)*](#cag-context-augmented-generation) |
-| 10 | [CAP Teoremi *(CAP Theorem)*](#cap-teoremi-cap-theorem) |
-| 11 | [Chunking *(Parçalama)*](#chunking-parçalama) |
-| 12 | [CI/CD](#cicd) |
-| 13 | [Circuit Breaker](#circuit-breaker) |
-| 14 | [Clean Architecture](#clean-architecture) |
-| 15 | [Code Review](#code-review) |
-| 16 | [Context](#context) |
-| 17 | [Cross-Origin Request Blocked](#cross-origin-request-blocked) |
-| 18 | [CRUD](#crud) |
-| 19 | [Custom Agent](#custom-agent) |
-| 20 | [Dağıtık Sistemler *(Distributed Systems)*](#dağıtık-sistemler-distributed-systems) |
-| 21 | [Dağıtık Sistemlerin Yanılgıları *(Fallacies of Distributed Computing)*](#dağıtık-sistemlerin-yanılgıları-fallacies-of-distributed-computing) |
-| 22 | [Dependency Injection](#dependency-injection) |
-| 23 | [Docker](#docker) |
-| 24 | [Embedding](#embedding) |
-| 25 | [Enum](#enum) |
-| 26 | [Entegrasyon Testi *(Integration Testing)*](#entegrasyon-testi-integration-testing) |
-| 27 | [Eventual Consistency *(Nihai Tutarlılık)*](#eventual-consistency-nihai-tutarlılık) |
-| 28 | [Fine-Tuning](#fine-tuning) |
-| 29 | [GitHub Copilot](#github-copilot) |
-| 30 | [GitHub Repo](#github-repo) |
-| 31 | [Graph RAG](#graph-rag) |
-| 32 | [Guardrails](#guardrails) |
-| 33 | [gRPC *(Google Remote Procedure Call)*](#grpc-google-remote-procedure-call) |
-| 34 | [Hallucination](#hallucination) |
-| 35 | [HTML *(Hypertext Markup Language)*](#html-hypertext-markup-language) |
-| 36 | [Idempotency](#idempotency) |
-| 37 | [JavaScript *(JS)*](#javascript-js) |
-| 38 | [JSON *(JavaScript Object Notation)*](#json-javascript-object-notation) |
-| 39 | [Knowledge Graph](#knowledge-graph) |
-| 40 | [Legacy System](#legacy-system) |
-| 41 | [Load Balancing *(Yük Dengeleme)*](#load-balancing-yük-dengeleme) |
-| 42 | [LoRA *(Low-Rank Adaptation)*](#lora-low-rank-adaptation) |
-| 43 | [Malware Injection](#malware-injection) |
-| 44 | [Markdown Format](#markdown-format) |
-| 45 | [MCP *(Model Context Protocol)*](#mcp-model-context-protocol) |
-| 46 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
-| 47 | [Microservices](#microservices) |
-| 48 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
-| 49 | [OpenTelemetry](#opentelemetry) |
-| 50 | [Playwright](#playwright) |
-| 51 | [Prompt](#prompt) |
-| 52 | [Prompt Injection](#prompt-injection) |
-| 53 | [Pull Request](#pull-request) |
-| 54 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
-| 55 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
-| 56 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
-| 57 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
-| 58 | [Rich Entity](#rich-entity) |
-| 59 | [Saga Pattern](#saga-pattern) |
-| 60 | [Sandbox](#sandbox) |
-| 61 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
-| 62 | [Skill](#skill) |
-| 63 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
-| 64 | [Spec-Oriented Programming](#spec-oriented-programming) |
-| 65 | [SQL Injection](#sql-injection) |
-| 66 | [Streamable HTTP](#streamable-http) |
-| 67 | [Swagger](#swagger) |
-| 68 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
-| 69 | [Test Containers](#test-containers) |
-| 70 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
-| 71 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
-| 72 | [Tool Poisoning](#tool-poisoning) |
-| 73 | [UAT](#uat) |
-| 74 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
-| 75 | [UX *(User Experience)*](#ux-user-experience) |
-| 76 | [Vektör Veritabanı](#vektör-veritabanı) |
-| 77 | [Vibe Coding](#vibe-coding) |
-| 78 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
-| 79 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
-| 80 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
+| 5 | [Agile](#agile) |
+| 6 | [Aspire Dashboard](#aspire-dashboard) |
+| 7 | [Assert](#assert) |
+| 8 | [BDD](#bdd) |
+| 9 | [Bootstrap](#bootstrap) |
+| 10 | [C4 Model](#c4-model) |
+| 11 | [CAG *(Context Augmented Generation)*](#cag-context-augmented-generation) |
+| 12 | [Canary Release](#canary-release) |
+| 13 | [CAP Teoremi *(CAP Theorem)*](#cap-teoremi-cap-theorem) |
+| 14 | [Chunking *(Parçalama)*](#chunking-parçalama) |
+| 15 | [CI/CD](#cicd) |
+| 16 | [Circuit Breaker](#circuit-breaker) |
+| 17 | [Clean Architecture](#clean-architecture) |
+| 18 | [Code Review](#code-review) |
+| 19 | [Context](#context) |
+| 20 | [Cross-Origin Request Blocked](#cross-origin-request-blocked) |
+| 21 | [CRUD](#crud) |
+| 22 | [Custom Agent](#custom-agent) |
+| 23 | [Dağıtık Sistemler *(Distributed Systems)*](#dağıtık-sistemler-distributed-systems) |
+| 24 | [Dağıtık Sistemlerin Yanılgıları *(Fallacies of Distributed Computing)*](#dağıtık-sistemlerin-yanılgıları-fallacies-of-distributed-computing) |
+| 25 | [Dependency Injection](#dependency-injection) |
+| 26 | [DevSecOps](#devsecops) |
+| 27 | [Docker](#docker) |
+| 28 | [DORA Metrikleri](#dora-metrikleri) |
+| 29 | [Embedding](#embedding) |
+| 30 | [Enum](#enum) |
+| 31 | [Entegrasyon Testi *(Integration Testing)*](#entegrasyon-testi-integration-testing) |
+| 32 | [Eventual Consistency *(Nihai Tutarlılık)*](#eventual-consistency-nihai-tutarlılık) |
+| 33 | [Feature Flag](#feature-flag) |
+| 34 | [Fine-Tuning](#fine-tuning) |
+| 35 | [GitHub Copilot](#github-copilot) |
+| 36 | [GitHub Repo](#github-repo) |
+| 37 | [Graph RAG](#graph-rag) |
+| 38 | [Guardrails](#guardrails) |
+| 39 | [gRPC *(Google Remote Procedure Call)*](#grpc-google-remote-procedure-call) |
+| 40 | [Hallucination](#hallucination) |
+| 41 | [HTML *(Hypertext Markup Language)*](#html-hypertext-markup-language) |
+| 42 | [Idempotency](#idempotency) |
+| 43 | [JavaScript *(JS)*](#javascript-js) |
+| 44 | [JSON *(JavaScript Object Notation)*](#json-javascript-object-notation) |
+| 45 | [Kanban](#kanban) |
+| 46 | [Knowledge Graph](#knowledge-graph) |
+| 47 | [Legacy System](#legacy-system) |
+| 48 | [Load Balancing *(Yük Dengeleme)*](#load-balancing-yük-dengeleme) |
+| 49 | [LoRA *(Low-Rank Adaptation)*](#lora-low-rank-adaptation) |
+| 50 | [Malware Injection](#malware-injection) |
+| 51 | [Markdown Format](#markdown-format) |
+| 52 | [MCP *(Model Context Protocol)*](#mcp-model-context-protocol) |
+| 53 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
+| 54 | [Microservices](#microservices) |
+| 55 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
+| 56 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
+| 57 | [OpenTelemetry](#opentelemetry) |
+| 58 | [Playwright](#playwright) |
+| 59 | [Prompt](#prompt) |
+| 60 | [Prompt Injection](#prompt-injection) |
+| 61 | [Pull Request](#pull-request) |
+| 62 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
+| 63 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
+| 64 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
+| 65 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
+| 66 | [Rich Entity](#rich-entity) |
+| 67 | [Saga Pattern](#saga-pattern) |
+| 68 | [Sandbox](#sandbox) |
+| 69 | [Scrum](#scrum) |
+| 70 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
+| 71 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
+| 72 | [Skill](#skill) |
+| 73 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
+| 74 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
+| 75 | [Spec-Oriented Programming](#spec-oriented-programming) |
+| 76 | [SQL Injection](#sql-injection) |
+| 77 | [Streamable HTTP](#streamable-http) |
+| 78 | [Swagger](#swagger) |
+| 79 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
+| 80 | [Test Containers](#test-containers) |
+| 81 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
+| 82 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
+| 83 | [Tool Poisoning](#tool-poisoning) |
+| 84 | [UAT](#uat) |
+| 85 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
+| 86 | [UX *(User Experience)*](#ux-user-experience) |
+| 87 | [Vektör Veritabanı](#vektör-veritabanı) |
+| 88 | [Vibe Coding](#vibe-coding) |
+| 89 | [V-Model](#v-model) |
+| 90 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
+| 91 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
+| 92 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
+| 93 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
 
 ## Terimler
 
@@ -105,6 +118,10 @@ Yapay zeka ajanlarını salt kod üreten bir araç olarak değil, planlama yapab
 
 **Domain-Driven Design *(DDD)*** yaklaşımında tutarlılık sınırını temsil eden yapıdır. Bir aggregate, kendi içinde ilişkili varlıkları *(entity)* ve değer türlerini *(value object)* barındırır. Dış dünya bileşenleri ile etkileşim genellikle aggregate root üzerinden yapılır.
 
+### Agile
+
+Yazılımı küçük parçalar halinde, sık geri bildirim alarak ve değişime açık şekilde geliştirmeyi savunan yaklaşımlar bütünüdür. 2001 yılında yayınlanan **Agile Manifesto** ile şekillenmiştir. **Scrum**, **Kanban** ve **SAFe** bu yaklaşımı uygulayan çerçevelerden bazılarıdır.
+
 ### Aspire Dashboard
 
 **Microsoft** tarafından geliştirilen, **OpenTelemetry** standardıyla toplanan log, metrik ve trace verilerini görselleştirmek için kullanılan açık kaynaklı bir izleme panosudur. Genellikle bir **docker container** olarak ayağa kaldırılır. Yapay zeka destekli geliştirme araçlarının harcadığı token miktarı, süre ve maliyet gibi bilgilerin gözlemlenmesinde de kullanılabilir.
@@ -121,9 +138,17 @@ Testlerde, beklenen sonuç ile gerçek sonucu karşılaştırmak için kullanıl
 
 Web geliştirme için kullanılan açık kaynaklı, ücretsiz bir **CSS framework**'dür. **Responsive** ve **mobil öncelikli** yaklaşımda tasarlanmış hazır bileşenler ve layout sistemleri içerir. Geliştiricilerin hızlı ve tutarlı kullanıcı arayüzleri oluşturmasını sağlar. **HTML**, **CSS** ve **JavaScript** ile çalışır.
 
+### C4 Model
+
+Simon Brown tarafından önerilen, yazılım mimarisini **Context**, **Container**, **Component** ve **Code** olmak üzere dört yakınlaştırma seviyesinde görselleştiren modeldir. Farklı paydaşlara farklı detay seviyesinde mimari anlatmayı kolaylaştırır.
+
 ### CAG *(Context Augmented Generation)*
 
 Yapay zeka modellerinin, belirli bir bağlamı *(context)* kullanarak daha doğru ve ilgili yanıtlar üretmesini sağlayan bir tekniktir. Model, verilen bir sorguya yanıt üretmeden önce ilgili bağlam bilgilerini alır ve bu bilgileri kullanarak yanıtını oluşturur. Burada temel amaç kullanıcının niyetini zenginleştirerek modelin belirli bir domain çerçevesinde cevaplar üretebilmesini sağlamaktır. **RAG *(Retrieval Augmented Generation)*** ile benzer bir yaklaşım olmakla birlikte RAG, modelin harici veri kaynaklarından bilgi çekmesini sağlarken CAG daha çok mevcut bağlam bilgisini kullanarak yanıt üretmeye odaklanır. RAG ilişkili bilgileri çalışma zamanında çekmeye odaklanırken, CAG önceden yüklenmiş statik veriyi baz alarak geniş bir bağlam bilgisini belleğe alır *(long-context memory)* ve bu bağlam bilgisini kullanarak yanıt üretmeye odaklanır. *RAG* daha çok büyük ve değişen veriler için tercih edilirken, *CAG* statik ve küçük verilerle çalışmak için tercih edilir.
+
+### Canary Release
+
+Yeni bir sürümün önce kullanıcıların küçük bir kesimine açılıp metrikler izlendikten sonra kademeli olarak herkese yayıldığı dağıtım stratejisidir. Adını madenlerde zehirli gazı erken fark etmek için kullanılan kanaryalardan alır.
 
 ### CAP Teoremi *(CAP Theorem)*
 
@@ -177,9 +202,17 @@ Birden fazla bilgisayarın ağ üzerinden iletişim kurarak ortak bir görevi ye
 
 SOLID prensiplerinden Dependency Inversion Principle (DIP) ile yakından ilişkili olan bu kavram, bir sınıfın ihtiyaç duyduğu bağımlılıkları dışarıdan almasını sağlayan bir tasarım prensibi olarak karşımıza çıkar. Bu sayede sınıflar birbirlerine sıkı bağlı *(tight coupling)* olmaktan kurtulur ve daha esnek, test edilebilir ve bakım kolaylığı sağlayan bir yapı kurgulanır. Dependency Injection, genellikle constructor injection, setter injection veya interface injection gibi farklı yöntemlerle uygulanabilir.
 
+### DevSecOps
+
+Güvenlik faaliyetlerini yazılım yaşam döngüsünün sonuna bırakmak yerine tasarımdan canlıya kadar her aşamaya yaymayı hedefleyen yaklaşımdır *(Shift-Left Security)*. Tehdit modelleme, **SAST**, **DAST**, bağımlılık taraması *(SCA)* ve secret yönetimi gibi pratikleri CI/CD hattına dahil eder.
+
 ### Docker
 
 Uygulamaları ve bağımlılıklarını izole konteynerler içinde paketlemeyi ve çalıştırmayı sağlayan platformdur. Geliştirme, test ve dağıtım ortamları arasında daha tutarlı sonuçlar elde edilmesine yardımcı olur. Detaylı bilgi için [Docker'ın resmi web sitesine](https://www.docker.com/) bakabilirsiniz.
+
+### DORA Metrikleri
+
+**DevOps Research and Assessment** araştırmalarından çıkan, yazılım teslim performansını ölçen metrik setidir. **Deployment Frequency**, **Lead Time for Changes**, **Change Failure Rate** ve **Failed Deployment Recovery Time** metriklerinden oluşur ve hız ile kararlılığı birlikte değerlendirir. AB'nin finans sektörüne yönelik **DORA** *(Digital Operational Resilience Act)* düzenlemesi ile karıştırılmamalıdır.
 
 ### Embedding
 
@@ -196,6 +229,10 @@ Entegrasyon testleri, birden fazla bileşenin veya modülün birlikte çalışma
 ### Eventual Consistency *(Nihai Tutarlılık)*
 
 Dağıtık bir sistemde yapılan bir güncellemenin tüm düğümlere anında değil, zamanla yayılacağını kabul eden tutarlılık modelidir. Güçlü tutarlılığa *(strong consistency)* kıyasla daha yüksek erişilebilirlik ve performans sunar ancak kısa süreliğine farklı düğümlerden farklı sonuçlar okunabileceği gerçeğiyle uygulama tasarımının barışık olması gerekir. Bknz: **CAP Teoremi**.
+
+### Feature Flag
+
+Canlıya alınmış bir kodun işlettiği özelliğin bir yapılandırma anahtarıyla açılıp kapatılmasını sağlayan tekniktir. Dağıtım *(deployment)* ile yayını *(release)* birbirinden ayırır, kademeli açılış ve hızlı geri dönüş imkanı sunar.
 
 ### Fine-Tuning
 
@@ -241,6 +278,10 @@ Web tarayıcılarında ve sunucu tarafında *(Node.js ile)* çalışabilen yüks
 
 Veri alışverişi için kullanılan hafif, metin tabanlı veri formatıdır. Anahtar-değer çiftleri *(key-value pairs)* ve dizi *(arrays)* gibi veri tipleri içerir. İnsan tarafından okunabilir ve makineler tarafından kolayca işlenebilir. API'ler, konfigürasyon dosyaları ve veri depolama için yaygın olarak kullanılır. Özellikle XML'e göre daha az yer kaplar ve daha hızlı işlenir. Bu nedenle SOAP yerine RESTful API'lerin tercih edilmesinde önemli bir rol oynamıştır.
 
+### Kanban
+
+İşlerin bir pano üzerinde sütunlar arasında aktığı, her aşama için **WIP *(Work In Progress)*** limiti konan akış odaklı çalışma yöntemidir. Sabit sprintler yerine sürekli akışı esas alır ve darboğazları görünür kılar.
+
 ### Knowledge Graph
 
 Varlıkları *(entity)* ve bunlar arasındaki ilişkileri düğüm *(nodes)* ve kenarlar *(edges)* üzerinden temsil eden bilgi modelidir. Özellikle **Graph RAG**, arama ve anlamsal keşif senaryolarında bağlamı *(context)* daha ilişkisel biçimde ele almak için kullanılır.
@@ -280,6 +321,10 @@ Bir uygulamanın, belirli iş yeteneklerine odaklanan küçük ve bağımsız se
 ### Multi-Agent Sistemler *(Multi-Agent Systems)*
 
 Birden fazla yapay zeka ajanının, kendi uzmanlık alanlarında çalışarak ortak bir hedefe ulaşmak için birbirleriyle iş birliği yaptığı mimaridir. Genellikle bir orkestratör ajan işlenecek görevi alt görevlere böler ve uygun uzman ajanlara dağıtır. Sonuçlar birleştirilerek nihai çıktı oluşturulur.
+
+### NFR *(Non-Functional Requirements)*
+
+Sistemin ne yaptığını değil, ne kadar iyi yaptığını tanımlayan gereksinimlerdir. Performans, güvenlik, erişilebilirlik, ölçeklenebilirlik ve bakım yapılabilirlik gibi kalite özelliklerini kapsar. **ISO/IEC 25010** standardı bu özellikleri sınıflandırmak için yaygın olarak kullanılır.
 
 ### OpenTelemetry
 
@@ -329,6 +374,14 @@ Dağıtık bir işlemin *(transaction)* birden fazla servisi kapsadığı duruml
 
 Kodun veya komutların ana sisteme zarar vermeden denenebildiği izole çalışma ortamıdır. Güvenlik açısından riskli işlemleri sınırlı yetkilerle ve kontrollü kaynak erişimiyle çalıştırmak için tercih edilir. Özellikle yapay zeka ajanlarının dış sistemlerle etkileşim kurarken güvenliğini sağlamak için kullanılır. Örneğin, bir yapay zeka modelinin dosya sistemine erişmesi gerekiyorsa, bu erişim bir sandbox içinde sınırlandırılabilir.
 
+### Scrum
+
+Sabit uzunluktaki **sprint**'ler ile ilerleyen, **Product Owner**, **Scrum Master** ve **Developers** rollerini, sprint planlama, günlük toplantı, sprint review ve retrospektif etkinliklerini tanımlayan agile çerçevedir.
+
+### SDLC *(Software Development Life Cycle)*
+
+Bir yazılımın planlama, gereksinim, tasarım, geliştirme, test, dağıtım, operasyon ve emeklilik aşamalarını tanımlayan yaşam döngüsü çerçevesidir. Waterfall, V-Model, Spiral ve Agile gibi modeller bu aşamaların hangi sırayla ve sıklıkla işletileceğini belirler.
+
 ### Service Discovery *(Servis Keşfi)*
 
 Dağıtık bir sistemde servislerin birbirlerinin ağ adreslerini *(IP, port)* dinamik olarak bulabilmesini sağlayan mekanizmadır. Servis örnekleri sık sık başlatılıp durdurulduğu veya ölçeklendiği için, sabit adresler yerine bir kayıt merkezinden *(registry)* güncel konum bilgisi sorgulanır.
@@ -336,6 +389,10 @@ Dağıtık bir sistemde servislerin birbirlerinin ağ adreslerini *(IP, port)* d
 ### Skill
 
 Yapay zeka ajanlarına belirli bir konuda uzmanlık ve tekrar kullanılabilir çalışma talimatları kazandıran modüler yapıdır. Genellikle açıklayıcı bir **Markdown** dosyası ve gerektiğinde örnekler, şablonlar veya yardımcı kaynaklarla birlikte kullanılır.
+
+### SLO *(Service Level Objective)*
+
+Bir servisin güvenilirliği için ekibin belirlediği ölçülebilir hedeftir. Örneğin aylık %99.9 başarılı istek oranı. Ölçülen gösterge **SLI**, müşteriyle yapılan yaptırımlı sözleşme ise **SLA** olarak adlandırılır. SLO'nun izin verdiği hata payına **error budget** denir.
 
 ### SOAP *(Simple Object Access Protocol)*
 
@@ -396,6 +453,14 @@ Bir kullanıcının bir ürün veya hizmetle etkileşiminden elde ettiği genel 
 ### Vibe Coding
 
 Geliştiricinin üretilen kodun detaylarını gözden geçirmeden, yalnızca **"çalışıyor gibi görünmesine"** güvenerek yapay zeka aracıyla hızlıca ilerlediği, disiplinsiz bir geliştirme pratiğidir. Kısa vadede hız kazandırsa da mimari uyumsuzluk, güvenlik açığı ve teknik borç riskini artırır. Bu derste bunun yerine **Agentic Engineering** yaklaşımı önerilir.
+
+### V-Model
+
+Her geliştirme aşamasının karşısına bir doğrulama ve test aşaması koyan, Waterfall'un uzantısı olan yaşam döngüsü modelidir. Gereksinim-kabul testi, mimari tasarım-entegrasyon testi gibi eşleşmeler içerir. Otomotiv *(ISO 26262)* ve havacılık gibi emniyet kritik sektörlerde yaygındır.
+
+### Waterfall *(Şelale Modeli)*
+
+Yazılım yaşam döngüsü aşamalarının sırayla ve tek seferde işletildiği modeldir. Bir aşama tamamlanmadan diğerine geçilmez. Gereksinimlerin baştan net ve değişmez olduğu projelerde tercih edilir ancak değişime uyumu düşüktür.
 
 ### XSS *(Cross-Site Scripting)*
 

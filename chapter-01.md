@@ -3,7 +3,7 @@
 # Bölüm 01: Ders Hakkında, Yapay Zeka Terminolojisi ve İlk Uygulama
 
 <!-- nav:top:start -->
-[İçindekiler](README.md#top) · [Bölüm 02 →](chapter-02.md#top)
+[← Bölüm 00](chapter-00.md#top) · [İçindekiler](README.md#top) · [Bölüm 02 →](chapter-02.md#top)
 <!-- nav:top:end -->
 
 ## Önsöz
@@ -103,5 +103,5 @@ Nihai amacımız, orta ölçekte bir CV bankası uygulaması geliştirmek ve bu 
 
 | ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
 | :--- | :---: | ---: |
-|  | [İçindekiler](README.md#top) | [Bölüm 02: CV Bank Projesi için Prototip Geliştirme](chapter-02.md#top) |
+| [Bölüm 00: Klasik Yazılım Geliştirme Yaşam Döngüsü (SDLC) ve Temel Enstrümanları](chapter-00.md#top) | [İçindekiler](README.md#top) | [Bölüm 02: CV Bank Projesi için Prototip Geliştirme](chapter-02.md#top) |
 <!-- nav:bottom:end -->

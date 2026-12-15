@@ -20,6 +20,49 @@ Bu sayfada ders notlarında yararlanılan, atıfta bulunulan veya konuyu derinle
 
 ## Kısım I: Yazılım Geliştirmenin Temelleri
 
+### [Bölüm 00: Klasik Yazılım Geliştirme Yaşam Döngüsü (SDLC) ve Temel Enstrümanları](chapter-00.md)
+
+**Kitaplar ve Makaleler**
+
+1. Anderson, D. J. (2010). *Kanban: Successful evolutionary change for your technology business*. Blue Hole Press.
+2. Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (Eds.). (2016). *Site reliability engineering: How Google runs production systems*. O'Reilly Media.
+3. Boehm, B. W. (1988). A spiral model of software development and enhancement. *Computer, 21*(5), 61–72.
+4. Brooks, F. P., Jr. (1995). *The mythical man-month: Essays on software engineering* (Anniversary ed.). Addison-Wesley.
+5. Cohn, M. (2004). *User stories applied: For agile software development*. Addison-Wesley.
+6. Cohn, M. (2005). *Agile estimating and planning*. Prentice Hall.
+7. Crispin, L., & Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley.
+8. Forsgren, N., Humble, J., & Kim, G. (2018). *Accelerate: The science of lean software and DevOps*. IT Revolution Press.
+9. Humble, J., & Farley, D. (2010). *Continuous delivery: Reliable software releases through build, test, and deployment automation*. Addison-Wesley.
+10. Kim, G., Humble, J., Debois, P., & Willis, J. (2016). *The DevOps handbook: How to create world-class agility, reliability, and security in technology organizations*. IT Revolution Press.
+11. Pressman, R. S., & Maxim, B. R. (2019). *Software engineering: A practitioner's approach* (9th ed.). McGraw-Hill.
+12. Richards, M., & Ford, N. (2020). *Fundamentals of software architecture: An engineering approach*. O'Reilly Media.
+13. Royce, W. W. (1970). Managing the development of large software systems. *Proceedings of IEEE WESCON*, 1–9.
+14. Shostack, A. (2014). *Threat modeling: Designing for security*. Wiley.
+15. Sommerville, I. (2015). *Software engineering* (10th ed.). Pearson.
+16. Wiegers, K., & Beatty, J. (2013). *Software requirements* (3rd ed.). Microsoft Press.
+
+**Standartlar, Resmi Dokümanlar ve Web Kaynakları**
+
+- [Manifesto for Agile Software Development](https://agilemanifesto.org/) - Agile yaklaşımın dört değeri ve on iki prensibi.
+- [The Scrum Guide](https://scrumguides.org/) - Scrum çerçevesinin resmi tanımı *(Schwaber & Sutherland)*.
+- [Scaled Agile Framework (SAFe)](https://scaledagileframework.com/) - Ölçeklenmiş agile çerçevesi; ART ve PI planlama kavramları.
+- [Large-Scale Scrum (LeSS)](https://less.works/) - Çok takımlı Scrum için alternatif ölçekleme yaklaşımı.
+- [The C4 Model](https://c4model.com/) - Simon Brown'ın yazılım mimarisini görselleştirme modeli.
+- [Michael Nygard - Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) - ADR kavramını yaygınlaştıran yazı.
+- [ISO/IEC 25010](https://www.iso.org/standard/78176.html) - Yazılım ürün kalite modeli; fonksiyonel olmayan gereksinimlerin sınıflandırılması.
+- [ISTQB Certified Tester Foundation Level](https://www.istqb.org/) - Test süreçleri ve terminolojisi için temel müfredat.
+- [DORA Research](https://dora.dev/) - Yazılım teslim performansı metrikleri ve yıllık State of DevOps raporları.
+- [OWASP SAMM](https://owaspsamm.org/) - Yazılım güvenliği olgunluk modeli.
+- [NIST SP 800-218 - Secure Software Development Framework (SSDF)](https://csrc.nist.gov/pubs/sp/800/218/final) - Güvenli yazılım geliştirme pratikleri.
+- [ISO 26262 - Road vehicles: Functional safety](https://www.iso.org/standard/68383.html) - Otomotivde fonksiyonel güvenlik standardı.
+- [Automotive SPICE](https://vda-qmc.de/en/automotive-spice/) - Otomotiv yazılım süreçleri değerlendirme modeli.
+- [ISO/SAE 21434 - Road vehicles: Cybersecurity engineering](https://www.iso.org/standard/70918.html) - Araç siber güvenliği mühendisliği standardı.
+- [PCI Security Standards Council - PCI DSS](https://www.pcisecuritystandards.org/) - Kart verisi güvenlik standardı.
+- [BDDK - Mevzuat](https://www.bddk.org.tr/Mevzuat) - Bankaların Bilgi Sistemleri ve Elektronik Bankacılık Hizmetleri Hakkında Yönetmelik dahil bankacılık mevzuatı.
+- [EU Digital Operational Resilience Act (DORA)](https://eur-lex.europa.eu/eli/reg/2022/2554/oj) - AB finans sektörü için operasyonel dayanıklılık düzenlemesi.
+- [KVKK - 6698 Sayılı Kişisel Verilerin Korunması Kanunu](https://www.kvkk.gov.tr/) - Türkiye'de kişisel verilerin işlenmesine ilişkin kanun.
+- [ISO/IEC 27001](https://www.iso.org/standard/27001) - Bilgi güvenliği yönetim sistemi standardı.
+
 ### [Bölüm 01: Ders Hakkında, Yapay Zeka Terminolojisi ve İlk Uygulama](chapter-01.md)
 
 **Resmi Dokümanlar ve Web Kaynakları**
