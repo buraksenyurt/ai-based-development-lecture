@@ -3,7 +3,7 @@
 # Bölüm 00: Klasik Yazılım Geliştirme Yaşam Döngüsü (SDLC) ve Temel Enstrümanları
 
 <!-- nav:top:start -->
-[İçindekiler](README.md#top) · [Bölüm 01 →](chapter-01.md#top)
+[İçindekiler](README.md#top) · [Bölüm 01 ->](chapter-01.md#top)
 <!-- nav:top:end -->
 
 Yapay zeka araçları kod yazma hızını ciddi şekilde artırdı ancak bir yazılım ürününün hayata geçmesi kod yazmaktan çok daha fazlasıdır. Gereksinimin doğru anlaşılması, mimari kararların belgelenmesi, test edilmesi, güvenli şekilde canlıya alınması, regülasyonlara uyulması ve yıllarca işletilmesi gerekir. Bu bölümde, dersin geri kalanında sıkça atıfta bulunacağımız **klasik yazılım geliştirme yaşam döngüsünü *(Software Development Life Cycle - SDLC)*** ve bu döngüyü taşıyan temel enstrümanları kuş bakışı ele alıyoruz. Her konu başlı başına bir kitap konusu olduğundan amaç derinlemesine anlatım değil, bir harita çıkarmaktır. Anlatımı canlı tutmak için konuları **finans**, **otomotiv** ve **telekomünikasyon** sektörlerinden senaryolar üzerinden işleyeceğiz.
@@ -206,7 +206,7 @@ Güvenliği sürecin sonunda bir sızma testiyle kontrol etmek yerine yaşam dö
 ![day00_06](./images/day00_06.png)
 
 - **Tehdit modelleme:** **STRIDE** *(Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege)* gibi kategorilerle sistemin nereden saldırıya açık olduğunun tasarım aşamasında düşünüldüğü safhadır.
-- **SAST *(Static Application Security Testing)*:** Kaynak kodun çalıştırılmadan güvenlik açıklarına karşı tarandığı adımdır.
+- **SAST *(Static Application Security Testing)*:** Kaynak kodun çalıştırılmadan güvenlik açıklarına karşı tarandığı aşamadır.
 - **DAST *(Dynamic Application Security Testing)*:** Çalışan uygulamanın dışarıdan saldırı yapılıyormuş gibi test edildiği aşamadır.
 - **SCA *(Software Composition Analysis)* ve SBOM *(Software Bill of Materials)*:** Kullanılan üçüncü parti kütüphanelerin envanterinin çıkarıldığı ve bilinen açıklara karşı izlendiği aşamadır. Tedarik zinciri *(supply chain)* saldırıları nedeniyle giderek önem kazanmaktadır.
 - **Secret yönetimi:** Şifre ve anahtarların koda gömülmediği, **Vault** gibi araçlarda saklandığı aşamadır.
@@ -215,12 +215,132 @@ Bu sefer Finans sektöründen basit bir senaryo ile devam edelim. Kartlı ödeme
 
 > Günümüz iş modellerinin neredeyse tamamı internet üzerinden erişilen Web ve Mobil uygulamalarda yaşamaktadır. En yaygın riskler de **OWASP Top 10** sıralamalasında düzenlik olarak yayınlanır. Bu sıralamadaki bilgileri araştırmak iyi bir başlangıç noktasıdır. Yapay zeka araçlarının getirdiği yeni güvenlik riskleri de [Bölüm 19](chapter-19.md#top)'da kısaca ele alınmaktadır.
 
-// DEVAM EDECEK
+## Regülasyon ve Uyum
+
+Birçok sektörde yazılım geliştirme süreci, yasal düzenlemeler ve endüstri standartları tarafından şekillendirilir. Uyum *(compliance)* gereksinimleri çoğu zaman NFR *(Non-Functional Requirements)* 'ların en katı olanlarıdır ve denetlenebilir kanıt *(audit trail)* üretmeyi zorunlu kılar.
+
+| **Sektör** | **Standart / Düzenleme** | **SDLC'ye Etkisi** |
+| --- | --- | --- |
+| Finans | **PCI DSS** | Kart verisinin şifrelenmesi, ağ ayrımı, düzenli tarama ve sızma testi |
+| Finans | **BDDK** Bankaların Bilgi Sistemleri ve Elektronik Bankacılık Hizmetleri Hakkında Yönetmelik | Değişiklik yönetimi, görevler ayrılığı, iş sürekliliği, dış kaynak kullanımı kuralları |
+| Finans | **AB DORA** *(Digital Operational Resilience Act)* | AB'de faaliyet gösteren finans kuruluşları için operasyonel dayanıklılık ve BT risk yönetimi |
+| Otomotiv | **ISO 26262** | Emniyet kritik fonksiyonlar için risk sınıflandırması *(ASIL)*, izlenebilirlik, V-Model |
+| Otomotiv | **Automotive SPICE *(ASPICE)*** | Yazılım süreçlerinin olgunluk seviyesinin değerlendirilmesi |
+| Otomotiv | **ISO/SAE 21434**, **UNECE R155/R156** | Araç siber güvenliği ve yazılım güncelleme yönetimi |
+| Telekom | **3GPP / ETSI** standartları, **BTK** düzenlemeleri | Protokol uyumluluğu, şebeke güvenliği, abone verisinin korunması |
+| Genel | **KVKK** *(6698)*, **GDPR** | Kişisel verilerin işlenmesi, saklama süreleri, privacy by design |
+| Genel | **ISO/IEC 27001** | Bilgi güvenliği yönetim sistemi |
+
+> **Not:** Yazılım metriklerinde sıkça kullanılan **DORA metrikleri** *(DevOps Research and Assessment)* ile AB'nin **DORA** düzenlemesi *(Digital Operational Resilience Act)* aynı kısaltmayı kullanır ancak tamamen farklı kavramlardır.
+
+Regülasyonun yoğun olduğu sektörlerde **görevler ayrılığı *(segregation of duties)*** kavramı da sıklıkla rastlanan bir gerekliliktir. Kodu yazan kişi kendi kodunu onaylayıp üretim ortamına *alamamalıdır*. Pull request onay kuralları, korumalı dallar *(protected branches)* ve onaya tabii dağıtım adımları bu gerekliliğin teknik karşılığıdır.
+
+## Operasyon, Bakım ve SRE
+
+Canlıya çıkış bir son değil, kesinlikle bir başlangıçtır. Google'ın ortaya koyduğu **SRE *(Site Reliability Engineering)*** yaklaşımı, operasyonu bir yazılım mühendisliği problemi olarak ele alır ve güvenilirliği ölçülebilir hedeflere bağlar. Bu ölçütlere kabaca aşağıdaki gibidir.
+
+- **SLI *(Service Level Indicator)*:** Ölçülen gösterge. *"Başarılı transfer isteklerinin oranı."*
+- **SLO *(Service Level Objective)*:** Ekibin hedefi. *"Aylık %99.9 başarı oranı."*
+- **SLA *(Service Level Agreement)*:** Müşteriyle yapılan, ihlalinde yaptırımı olan sözleşme. Genellikle SLO'dan daha gevşek tutulur.
+- **Error Budget *(Hata Bütçesi)*:** %99.9 SLO, ayda yaklaşık 43 dakikalık bir kesinti payı demektir *(Sürelerin güncelliğini kontrol etmek gerekiyor)*. Bütçe bitmişse yeni özellik yerine güvenilirlik çalışmalarına öncelik verilir.
+
+![day00_07](./images/day00_07.png)
+
+Alarm genellikle bir SLO ihlalinden doğar ve nöbetçiye *(on-call)* ulaşır. Sonrasında önceliklendirilir *(P1/P2/P3)*, ilk müdahalede amaç kök nedeni bulmak değil, servisi hızla normale döndürmektir *(rollback, feature flag kapatma vb.)*. Kök neden analizi ise postmortem aşamasına bırakılır.
+
+Bu sefer telekom sektöründen örnek bir vaka ile devam edelim. Gece 03:00'da mobil veri paketlerinin tanımlandığı provizyon servisinde hata oranı yükselmeye başlar. **SLO** tabanlı alarm nöbetçi mühendisi derin uykusundan uyandırır. Dashboard'larda hatanın akşam yapılan bir konfigürasyon değişikliğinden sonra başladığı görülür ve geri alma operasyonu başlatılır. Ertesi gün yapılan **suçlamasız postmortem *(blameless postmortem)*** toplantısında soru **"Kim yaptı?"** değil **"Sistem bu hatanın üretim ortamına çıkmasına neden izin verdi?"** olur. Sonuç olarak konfigürasyon değişikliklerinin de kod gibi pipeline'dan geçmesi kararı alınır. Tabii gerçek hayat her zaman bu vakada anlatıldığı üzere sorunsuz ilerlemez. *(Derste gerçek hayat kırılma örneklerinden bahsedilir)*
+
+Bakım faaliyetleri genellikle dört grupta incelenir.
+
+- **Düzeltici** *(hata giderme)*
+- **Uyarlayıcı** *(yeni işletim sistemi, mevzuat değişikliği)*
+- **Geliştirici** *(yeni özellik)*
+- **Önleyici** *(refactoring, teknik borç azaltma)*
+
+Kurumsal ortamlarda olay ve değişiklik yönetimi için **ITIL *(Information Technology Infrastructure Library)*** çerçevesi de yaygın olarak kullanılır. Loglama, metrikler ve izleme konuları [Bölüm 04](chapter-04.md#top)'te uygulamalı olarak ele alınır.
+
+## Proje Yönetimi, Tahminleme ve Metrikler
+
+### Tahminleme
+
+Bir yazılımın geliştirilecek özelliklerinin büyüklüğünün tahminlemesi, işin ne kadar sürede bitebileceğinin ölçülmesi ya da takımın genel verimliliğinin değerlendirilmesi oldukça zordur. Bunları kolaylaştırmak ve daha çok ekibin algısını ortak bir zemine taşımak için çeşitli teknikler kullanılır.
+
+- **Story Point ve Planning Poker:** Takım üyelerinin işin göreceli büyüklüğünü *(genellikle Fibonacci serisiyle: 1, 2, 3, 5, 8, 13)* aynı anda oylaması. Farklı oylar, farklı anlayışları ortaya çıkarır.
+- **T-Shirt Sizing:** Yol haritası seviyesinde kaba tahminleme *(S-short, M-medium, L-large, XL-extra large)*.
+- **Velocity:** Takımın bir sprintte tamamladığı ortalama puanı ifade eder. Takımlar arası kıyaslama için değil, takımın kendi planlaması için kullanılır. Bu sayede bir takımın kapasitesi daha doğru tahmin edilebilir.
+
+Fred Brooks'un 1975 basımı The Mythical Man-Month kitabında ortaya koyduğu *"Geciken bir yazılım projesine insan eklemek onu daha da geciktirir (adding manpower to a late software project makes it later)"* şeklinde özetleyebileceğimiz **Brooks Yasası** hala geçerliliğini koruyan bir gözlemdir. Yeni kişilerin işe alışması ve iletişim kanallarının artması kısa vadede verimi düşürür.
+
+### DORA Metrikleri
+
+Bir uygulama geliştirilirken yazılımın teslim performansını ölçmek için en çok kabul gören metrik seti, **DORA *(DevOps Research and Assessment)*** araştırmalarından çıkmıştır. Bu teknik hız ve kararlılığı birlikte ölçer, böylece birini diğerine feda etmenin önüne geçer.
+
+| **Metrik** | **Ne Ölçer?** | **Grup** |
+| --- | --- | --- |
+| **Dağıtım Sıklığı *(Deployment Frequency)*** | Canlıya ne sıklıkla çıkılıyor? | Hız |
+| **Değişikliklerin Canlıya Ulaşma Süresi *(Lead Time for Changes)*** | Bir commit'in canlıya ulaşma süresi | Hız |
+| **Değişiklik Başarısızlık Oranı *(Change Failure Rate)*** | Canlıya çıkışların ne kadarı soruna yol açıyor? | Kararlılık |
+| **Hatalı Dağıtımın Kurtarılma Süresi *(Failed Deployment Recovery Time, MTTR)*** | Hatalı bir dağıtımdan sonra ne kadar sürede toparlanılıyor? | Kararlılık |
+
+Bunlara ek olarak kod kalitesi *(teknik borç, test kapsamı)*, akış metrikleri *(cycle time, WIP)* ve iş metrikleri *(dönüşüm oranı, müşteri memnuniyeti)* takip edilir. Ancak unutmamak gerekir ki **Goodhart Yasası'na göre bir ölçü hedef haline geldiğinde iyi bir ölçü olmaktan çıkar *(when a measure becomes a target, it ceases to be a good measure)***. Örneğin test kapsamı hedefe dönüşürse anlamsız testler yazılmaya başlanabilir. *(Derste gerçek hayat senaryolarından örnekler verilecektir)*
+
+## Uçtan Uca: Bir Özelliğin Yolculuğu
+
+Şimdiye kadar anlatılanları tek bir akışta birleştirebiliriz. Bir bankanın kredi kartı ekstresini taksitlendirme özelliğinin fikirden canlıya ve sonrasına yolculuğu kabaca aşağıdaki gibidir.
+
+1. [Fikir] Ürün Yöneticisi: "Müşteriler ekstrelerini uygulamadan taksitlendirebilsin"
+2. [Planlama] İş vakası, KPI hedefi, PI planlamasında bağımlılıklar *(SAFe)*
+3. [Gereksinim] User story + `Given-When-Then` + NFR (`p99 < 2 sn`, KVKK) *(INVEST, BDD)*
+4. [Tasarım] C4 diyagramı, ADR-012, tehdit modeli *(C4, ADR, STRIDE)*
+5. [Geliştirme] Kısa ömürlü dal -> Pull Request -> code review (görevler ayrılığı) *(Trunk-Based)*
+6. [CI] Build -> birim test -> SAST/SCA -> artifact *(CI/CD)*
+7. [Test] Entegrasyon, sözleşme, performans, UAT *(Test Piramidi)*
+8. [Dağıtım] Flag kapalı çıkış -> personel -> %5 -> %100 *(Feature Flag, Canary)*
+9. [Operasyon] SLO dashboard, alarm, olay yönetimi, postmortem *(SRE)*
+10. [Ölçüm] DORA metrikleri + iş KPI'ları -> yeni backlog maddeleri *(Geri Besleme)*
+
+## Yapay Zeka Bu Döngünün Neresine Dokunuyor?
+
+Yapay zeka araçları yukarıdaki döngüyü ortadan kaldırmaz. Her aşamayı hızlandırabilir ancak her aşamaya yeni riskler de ekler. Dersin geri kalanında bu aşamalarla ilişkili konuları da işleyeceğiz.
+
+| **SDLC Aşaması** | **Yapay Zekanın Olası Katkısı** | **Dikkat Edilmesi Gereken Risk** | **İlgili Bölümler** |
+| --- | --- | --- | --- |
+| **Gereksinim *(Requirement)*** | User story ve kabul kriteri taslakları, belirsizliklerin tespiti | Alan bilgisi olmadan üretilen yüzeysel gereksinimler | [01](chapter-01.md#top), [02](chapter-02.md#top), [15](chapter-15.md#top) |
+| **Tasarım *(Design)*** | Mimari alternatiflerin tartışılması, ADR taslakları | Bağlam dışı, aşırı karmaşık öneriler | [07](chapter-07.md#top), [08](chapter-08.md#top), [11](chapter-11.md#top) |
+| **Geliştirme *(Development)*** | Kod üretimi, refactoring, custom agent ve skill'ler | Kalitesiz kod, teknik borç, Vibe Coding tuzakları | [02](chapter-02.md#top), [05](chapter-05.md#top), [14](chapter-14.md#top), [15](chapter-15.md#top), [20](chapter-20.md#top) |
+| **Test *(Testing)*** | Test senaryosu ve test kodu üretimi, döngü mühendisliği | Uygulamayı tekrar eden anlamsız testler | [06](chapter-06.md#top), [16](chapter-16.md#top) |
+| **Güvenlik *(Security)*** | Kod taraması ve zafiyet analizi | Prompt injection, tool poisoning, malware injection | [19](chapter-19.md#top) |
+| **Operasyon *(Operations)*** | Log analizi, olay özetleme, MCP ile araç entegrasyonu | Hassas verilerin modele sızması | [04](chapter-04.md#top), [12](chapter-12.md#top), [13](chapter-13.md#top) |
+| **Bilgi Yönetimi *(Knowledge Management)*** | Kurumsal dokümanlar üzerinde RAG, model özelleştirme | Hallucination, güncel olmayan bilgi | [09](chapter-09.md#top), [10](chapter-10.md#top), [11](chapter-11.md#top), [18](chapter-18.md#top) |
+| **Yönetim ve Maliyet *(Management and Cost)*** | Token tüketiminin ve verimliliğin izlenmesi | Kontrolsüz maliyet artışı | [17](chapter-17.md#top) |
+
+## İleri Okuma Haritası
+
+Bu bölümde dokunulan her konu başlı başına bir uzmanlık alanıdır. Aşağıdaki tablo, derinleşmek isteyenler için başlangıç noktası olabilecek kaynakları özetler. Kaynakların tam künye bilgilerine [Kaynakça](References.md#bölüm-00-klasik-yazılım-geliştirme-yaşam-döngüsü-sdlc-ve-temel-enstrümanları) sayfasından ulaşabilirsiniz.
+
+| **Konu** | **Neden Önemli?** | **Önerilen Kaynak** | **İlgili Bölüm** |
+| --- | --- | --- | --- |
+| Yazılım mühendisliğinin temelleri | SDLC aşamalarının ve modellerinin bütüncül resmi | Sommerville - *Software Engineering*; Pressman & Maxim - *Software Engineering: A Practitioner's Approach* | 00 |
+| SDLC modellerinin tarihçesi | Waterfall ve Spiral modellerinin doğru anlaşılması | Royce (1970); Boehm (1988) - *A Spiral Model of Software Development and Enhancement* | 00 |
+| **Agile ve Scrum *(Agile and Scrum)*** | Günümüz ekiplerinin büyük çoğunluğunun çalışma biçimi | *Agile Manifesto*; Schwaber & Sutherland - *The Scrum Guide* | 00 |
+| **Kanban *(Kanban)*** | Akış odaklı çalışma ve WIP yönetimi | Anderson - *Kanban: Successful Evolutionary Change for Your Technology Business* | 00 |
+| **Ölçeklenmiş Agile *(Scaled Agile)*** | Çok takımlı kurumlarda koordinasyon | *SAFe* resmi dokümantasyonu; *LeSS* resmi dokümantasyonu | 00 |
+| **Gereksinim mühendisliği *(Requirements Engineering)*** | Yanlış gereksinim, en pahalı hata kaynaklarından biridir | Wiegers & Beatty - *Software Requirements*; Cohn - *User Stories Applied*; `ISO/IEC 25010` | 00, 02 |
+| **Yazılım mimarisi *(Software Architecture)*** | Geri dönülmesi zor kararların doğru alınması | Richards & Ford - *Fundamentals of Software Architecture*; Michael Nygard - *Documenting Architecture Decisions*; [c4model.com](https://c4model.com/) | 07, 08 |
+| **Test ve Kalite Güvence *(Testing and Quality Assurance)*** | Hataların erken ve ucuz yakalanması | Lisa Crispin ve Janet Gregory - *Agile Testing*; ISTQB Foundation Level müfredatı | 05, 06 |
+| **CI/CD ve DevOps *(CI/CD and DevOps)*** | Hızlı ve güvenli teslimat | Jez Humble ve David Farley - *Continuous Delivery*; Gene Kim, Jez Humble, Patrick Debois ve John Willis - *The DevOps Handbook* | 00 |
+| **Teslimat metrikleri *(Delivery Metrics)*** | Hız ve kararlılığın ölçülmesi | Nicole Forsgren, Jez Humble ve Gene Kim - *Accelerate*; dora.dev | 00, 17 |
+| **DevSecOps *(DevSecOps)*** | Güvenliğin yaşam döngüsünün her aşamasına yayılması | Adam Shostack - *Threat Modeling*; OWASP Top 10, OWASP SAMM; NIST SSDF *(SP 800-218)* | 19 |
+| **Otomotiv yazılım uyumu *(Automotive Software Compliance)*** | Emniyet kritik ve regüle yazılım geliştirme | ISO 26262; Automotive SPICE; ISO/SAE 21434 | 00 |
+| **Finans yazılım uyumu *(Financial Software Compliance)*** | Kart verisi, bankacılık ve operasyonel dayanıklılık | PCI DSS; BDDK Bilgi Sistemleri Yönetmeliği; AB DORA düzenlemesi | 00 |
+| **Kişisel veri ve bilgi güvenliği *(Personal Data and Information Security)*** | Yasal yükümlülükler ve güven | KVKK *(6698)*; GDPR; ISO/IEC 27001 | 00, 19 |
+| **SRE ve operasyon *(SRE and Operations)*** | Canlıdaki sistemin ölçülebilir güvenilirliği | Beyer ve diğerleri - *Site Reliability Engineering*; ITIL | 04 |
+| **Proje yönetimi ve tahminleme *(Project Management and Estimation)*** | Gerçekçi planlama ve beklenti yönetimi | Brooks - *The Mythical Man-Month*; Mike Cohn - *Agile Estimating and Planning* | 00 |
 
 <!-- nav:bottom:start -->
 ---
 
-| ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
+| ← Önceki Bölüm | İçindekiler | Sonraki Bölüm -> |
 | :--- | :---: | ---: |
 |  | [İçindekiler](README.md#top) | [Bölüm 01: Ders Hakkında, Yapay Zeka Terminolojisi ve İlk Uygulama](chapter-01.md#top) |
 <!-- nav:bottom:end -->
