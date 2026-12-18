@@ -8,6 +8,17 @@
 
 > **Örnek uygulama:** [`lesson00`](apps/lesson00/) *(CV verisini JSON, XML ve HTML olarak sunan Node.js örneği)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Dersin amacını ve dönem boyunca cevabını arayacağımız temel soruları **açıklayabilmeli**,
+- Yapay zeka periyodik tablosundaki grupları ve kategorileri kullanarak **prompt**, **embedding**, **RAG**, **guardrail** gibi kavramları **sınıflandırabilmeli**,
+- Bir yapay zeka asistanıyla küçük bir uygulama geliştirip çalışma zamanında karşılaşılan hataları prompt'larla **çözebilmeli**,
+- Üretilen kodu güvenlik, paket bağımlılıkları ve mimariye uygunluk açısından **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 00](chapter-00.md#top) *(yazılım geliştirme yaşam döngüsü)*. Uygulama için Node.js ve npm ile bir yapay zeka asistanı *(Claude, GitHub Copilot vb)*.
+
 ## Önsöz
 
 Yapay zeka araçları günümüzün en popüler konularından biri olsa da, bu araçların yazılım geliştirme süreçlerine entegrasyonu henüz tam olarak anlaşılmış değil. Bu dersin amacı, yapay zeka destekli yazılım geliştirme süreçlerini anlamak ve bu süreçlerde karşılaşılabilecek zorlukları ele almaktır. Ders boyunca, yapay zeka araçlarının yazılım geliştirme süreçlerine nasıl entegre edileceği, avantajları/dezavantajları ve bu araçların kullanımı sırasında karşılaşılabilecek zorluklar üzerinde durulacaktır. Ayrıca, yapay zeka destekli yazılım geliştirme süreçlerinde güvenlik, teknik borç ve proje mimarisi gibi önemli konulara da değinilecektir. Dönem boyunca aşağıdaki soruların cevaplarını arayacağız:
@@ -90,15 +101,23 @@ Nihai amacımız, orta ölçekte bir CV bankası uygulaması geliştirmek ve bu 
 
 ![High Level Diagram](./images/CvBankHighLevelDiagram.png)
 
-**Ödev:** Amacımız bu diyagrama göre projemizi bir adım daha ileri götürmek. Nereden başlarsınız ve Agent'a nasıl bir prompt verirsiniz?
-
-### Bu çalışmadan çıkarılması gereken dersler
+## Bu Bölümden Çıkarılacak Dersler
 
 - Hayata geçirmek istediğimiz proje fikri için hakim olduğumuz programlama dili ve framework'leri tercih etmeliyiz.
 - AI agent'ları ile çalışırken açık ve net prompt'lar vermeliyiz.
 - Üretilen kodların herhangi bir güvenlik açığı içermediğinden, teknik borç oluşturmadığından ve projenin genel mimarisine uygun olduğundan emin olmalıyız.
 - Üretilen programda harici paket bağımlılıkları varsa, bu paketlerin güvenilir ve güncel olduğundan emin olmalıyız. Güvenlik açıkları içerebilecek eski paketlerden kaçınmalıyız.
 - Komple bir proje yazdırmak yerine küçük parçalar halinde kod üretmenin daha verimli olabileceğini göz önüne alarak ilerlemeliyiz.
+
+## Alıştırmalar
+
+**Alıştırma 1 - CV Bank'ı bir adım ileri götürmek:** Amacımız yukarıdaki diyagrama göre projemizi bir adım daha ileri götürmek. Nereden başlarsınız ve Agent'a nasıl bir prompt verirsiniz? Prompt'unuzu yazarken hangi kararları *(dil, framework, veri saklama yöntemi)* ajana bıraktığınızı, hangilerini kendinizin verdiğini ayrıca not edin.
+
+**Alıştırma 2 - Kavramları tabloya yerleştirmek:** Aşağıdaki kavramların her birinin yapay zeka periyodik tablosunda hangi gruba *(Reactive, Retrieval, Orchestration, Validation, Models)* ve hangi kategoriye *(Primitives, Compositions, Emerging)* ait olduğunu kendiniz belirleyin. Ardından aynı soruyu bir yapay zeka asistanına sorun ve iki cevap arasındaki farkları gerekçeleriyle tartışın.
+
+- Prompt, Embedding, Vektör veritabanı, Function calling, RAG, Guardrail, Red Teaming, Multi-agent sistemler, Reasoning modelleri
+
+**Alıştırma 3 - Hatayı anlamak:** Bu bölümde aldığımız CORS *(Cross-Origin Resource Sharing)* hatasını yapay zeka asistanının önerdiği çözümü uygulamadan önce kendiniz araştırın. Hatanın neden `file://` protokolünden kaynaklandığını kısaca açıklamaya çalışın. Ardından [`lesson00`](apps/lesson00/) klasöründe `npm audit` komutunu çalıştırarak ajanın eklediği paketlerin güncel ve güvenli olup olmadığını kontrol edin.
 
 <!-- nav:bottom:start -->
 ---
