@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`lesson05`](apps/lesson05/) *(alıştırmanın başlangıç noktası olan BookApp)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Yerel bir metot çağrısı ile ağ üzerinden yapılan bir çağrı arasındaki farkları **Dağıtık Sistemlerin Yanılgıları** üzerinden **açıklayabilmeli**,
+- **CAP Teoremi** çerçevesinde bir servis için **CP** ya da **AP** tercihini senaryoya göre **gerekçelendirebilmeli**,
+- Senkron ve asenkron iletişimin tutarlılık ve zincirleme hata *(cascading failure)* üzerindeki etkisini **karşılaştırabilmeli**,
+- **Retry**, **Circuit Breaker**, **Idempotency**, **Saga** ve **Load Balancing** desenlerini çözdükleri sorunlarla **eşleştirebilmeli**,
+- Yapay zeka ajanının ürettiği dayanıklılık kodunu parametre seçimleri ve gereksiz karmaşıklık açısından **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 07](chapter-07.md#top) *(mimari karşılaştırma tablosu ve BookApp çözümü)*. Alıştırmalar için .NET SDK ve bir kodlama ajanı *(GitHub Copilot, Claude Code vb)*.
+
 Bir önceki derste ele aldığımız bayi otomasyon senaryosuna tekrar dönersek; bir bayi yedek parça siparişi verir, sistem stok durumunu kontrol eder, yeterli stok yoksa tedarikçiye otomatik sipariş kaydı açılır. [Bölüm 07](chapter-07.md#top)'deki mimari karşılaştırma tablosu açısından bakarsak bu senaryoyu **Layered** veya **Event-Driven** bir yaklaşım içerisinde ele almamız mümkündür. Ancak mimari karar tablosunu dikkatlice incelediğimizde ilginç bir gerçek fark edilir; **Elasticity**, **Fault Tolerance** ve **Evolutionary** gibi kriterlerde en yüksek puanı alan mimariler *(Event-Driven, Space-Based, Microservices)*, aynı zamanda **Overall Cost** ve **Simplicity** kriterlerinde en düşük puanı alan mimarilerdir. Bu son derece normaldir zira bu mimarilerin tamamı tek bir uygulama süreci *(process)* sınırının dışına çıkarak birden fazla bağımsız düğümün *(node)* ağ üzerinden iş birliği yapmasını gerektirir. İşte bu noktada **dağıtık sistemler** *(distributed systems)* disiplini devreye girer.
 
 Bir sistemi dağıtık hale getirmek kodu birden fazla process'e bölmekten ibaret değildir. Aynı process içinde bir metot çağırmakla, ağ üzerinden başka bir servise istek göndermek arasında köklü farklar vardır. Yerel bir çağrı neredeyse anında sonuçlanır, her zaman bir yanıt döner ve bellek doğrudan paylaşılır. Ağ üzerinden yapılan bir çağrıda ise gecikme *(latency)* kaçınılmazdır. İsteğin karşı tarafa hiç ulaşmaması ya da ulaştığı halde yanıtın hiç dönmemesi gibi ihtimaller vardır ve iki taraf arasında paylaşılan bir bellek bloğu da fiziksel olarak yoktur.
@@ -35,7 +47,21 @@ Servisler arası iletişim biçimi de bu tercihi doğrudan etkiler. Önceden de 
 | **Saga Pattern** | Çok adımlı dağıtık işlemlerde bir adım başarısız olursa önceki adımları telafi eder. | Stok düşüldükten sonra tedarikçi onayı gelmezse stok miktarı tekrar geri artırılır ve bir önceki değerine döner. |
 | **Load Balancing** | Gelen trafiği birden fazla servis örneği arasında dağıtır. | Kampanya döneminde Sipariş Servisi'nin birden fazla kopyası arasında istekler paylaştırılır. Hangi kopyanın ayakta olduğu **Service Discovery** ile takip edilir. |
 
-**Alıştırma:** [Bölüm 07](chapter-07.md#top)'de oluşturduğumuz 3-tier çözümü *(bknz. [lesson05](./apps/lesson05))* baz alarak bir yapay zeka ajanına aşağıdakine benzer bir prompt verip sonucu inceleyebilirsiniz. Çıktıyı değerlendirirken sadece derlenmiş ve çalışan bir çözüm olarak değerlendirmeyin. Bunun yerine ajanın **Retry** ve **Circuit Breaker** için hangi kütüphaneyi *(örneğin .NET tarafında **Polly**)* seçtiğini, bu kararın gerekçesini açıklayıp açıklamadığını ve senaryonun gerçekten bu karmaşıklığı hak edip etmediğini tartışın.
+> Dağıtık sistemlere geçiş her zaman doğru karar değildir. Bir mesaj kuyruğu, bir service discovery mekanizması ya da bir circuit breaker kütüphanesi eklemek yapay zeka araçlarıyla birkaç dakika içerisinde halledilebilir ancak bu kolaylık, söz konusu karmaşıklığın gerçekten gerekip gerekmediği sorusunu ortadan kaldırmaz.
+>
+> Küçük ölçekli, düşük trafikli bir uygulamada dağıtık mimariye erken geçmek, daha önceden bahsettiğimiz teknik borcun bir başka türüdür: **gereksiz karmaşıklık borcu**. Ajana "bunu dağıtık sistem topolojisine uygun hale getir" demeden önce, projenin gerçekten bu ölçeklenebilirliğe ihtiyaç duyup duymadığını sorgulamak en azından bunun farkında olabilmek önemlidir.
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Ağ *(network)* her zaman güvenilir *(reliable)* değildir. Dolayısıyla kod bu varsayımla değil hata ihtimali göz önünde bulundurularak yazılmalıdır.
+- Senkron ve asenkron iletişim arasındaki tercih, projenin tutarlılık *(consistency)* ve erişilebilirlik *(availability)* önceliklerine göre bilinçli şekilde yapılmalıdır.
+- Yapay zeka ajanları **Retry**, **Circuit Breaker** gibi dayanıklılık stratejilerini hızla üretebilir ancak kullanılan parametrelerin *(deneme sayısı, bekleme süresi, eşik değerleri)* senaryoya uygunluğu mutlaka gözden geçirilmelidir. *(Bu noktada ölçümlemeler yapıp sonuçları değerlendirmek faydalı olabilir.)*
+- Her uygulama dağıtık bir mimariye ihtiyaç duymaz. Basit ve düşük trafikli sistemlerde `monolitik/layered` bir yaklaşım hem daha az maliyetli olur hem de daha az hataya gebedir.
+- Dağıtık sistemlerde gözlemlenebilirlik *(observability)* kritik önem taşır. Bir isteğin hangi servislerden geçtiğini izleyemiyorsak hata ayıklamak neredeyse imkansız hale gelir *(Bknz: [Bölüm 17 - Token Kullanımlarını Open Telemetry ve Aspire Dashboard ile İzlemek](chapter-17.md#top))*.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Dayanıklı bir servis senaryosunu ajana yazdırmak:** [Bölüm 07](chapter-07.md#top)'de oluşturduğumuz 3-tier çözümü *(bknz. [lesson05](./apps/lesson05))* baz alarak bir yapay zeka ajanına aşağıdakine benzer bir prompt verip sonucu inceleyebilirsiniz. Çıktıyı değerlendirirken sadece derlenmiş ve çalışan bir çözüm olarak değerlendirmeyin. Bunun yerine ajanın **Retry** ve **Circuit Breaker** için hangi kütüphaneyi *(örneğin .NET tarafında **Polly**)* seçtiğini, bu kararın gerekçesini açıklayıp açıklamadığını ve senaryonun gerçekten bu karmaşıklığı hak edip etmediğini tartışın.
 
 ```text
 lesson05 altındaki BookApp çözümünü referans alarak Sipariş, Stok ve Tedarikçi servislerinden oluşan basit bir senaryo tasarla.
@@ -46,15 +72,9 @@ lesson05 altındaki BookApp çözümünü referans alarak Sipariş, Stok ve Teda
 - Aynı sipariş isteği tekrar gönderilirse mükerrer kayıt oluşmasını engelle (idempotency).
 ```
 
-> Dağıtık sistemlere geçiş her zaman doğru karar değildir. Bir mesaj kuyruğu, bir service discovery mekanizması ya da bir circuit breaker kütüphanesi eklemek yapay zeka araçlarıyla birkaç dakika içerisinde halledilebilir ancak bu kolaylık, söz konusu karmaşıklığın gerçekten gerekip gerekmediği sorusunu ortadan kaldırmaz. Küçük ölçekli, düşük trafikli bir uygulamada dağıtık mimariye erken geçmek, daha önceden bahsettiğimiz teknik borcun bir başka türüdür: **gereksiz karmaşıklık borcu**. Ajana "bunu dağıtık hale getir" demeden önce, projenin gerçekten bu ölçeklenebilirliğe ihtiyaç duyup duymadığını sorgulamak en azından bunun farkında olabilmek önemlidir.
+**Alıştırma 2 - Yanılgı avı:** Alıştırma 1'de üretilen kodu **Dağıtık Sistemlerin Yanılgıları *(Fallacies of Distributed Systems)*** listesiyle yan yana koyun. Her servis çağrısı için şu sorulara cevap arayın; Bir zaman aşımı *(timeout)* tanımlanmış mı? Retry sayısı ve bekleme süresi sınırlı mı? Kuyruğa bırakılan mesaj kaybolursa ne olur? En nihayetinde kodun hangi satırının hangi yanılgıyı varsaydığını gösteren kısa bir tablo hazırlamaya çalışın.
 
-## Dağıtık Sistemlerde Dikkat Edilmesi Gereken Bazı Hususlar
-
-- Ağ her zaman güvenilir değildir. Dolayısıyla kod bu varsayımla değil hata ihtimali göz önünde bulundurularak yazılmalıdır.
-- Senkron ve asenkron iletişim arasındaki tercih, projenin tutarlılık ve erişilebilirlik önceliklerine göre bilinçli şekilde yapılmalıdır.
-- Yapay zeka ajanları **Retry**, **Circuit Breaker** gibi dayanıklılık stratejilerini hızla üretebilir ancak kullanılan parametrelerin *(deneme sayısı, bekleme süresi, eşik değerleri)* senaryoya uygunluğu mutlaka gözden geçirilmelidir. *(Bu noktada ölçümlemeler yapıp sonuçları değerlendirmek faydalı olabilir.)*
-- Her uygulama dağıtık bir mimariye ihtiyaç duymaz. Basit ve düşük trafikli sistemlerde monolitik/layered bir yaklaşım hem daha az maliyetli olur hem de daha az hataya açıktır.
-- Dağıtık sistemlerde gözlemlenebilirlik *(observability)* kritik önem taşır. Bir isteğin hangi servislerden geçtiğini izleyemiyorsak hata ayıklamak neredeyse imkansız hale gelir *(Bknz: [Bölüm 17 - Token Kullanımlarını Open Telemetry ve Aspire Dashboard ile İzlemek](chapter-17.md#top))*.
+**Alıştırma 3 - CP mi, AP mi?:** Bayi senaryosuna iki yeni servis eklendiğini düşünelim: bayilere kampanya duyurularını gösteren bir **Duyuru Servisi** ve bayinin cari bakiyesini tutan bir **Cari Hesap Servisi**. Sipariş, Stok, Tedarikçi ve bu iki yeni servis için ağ bölünmesi anında hangi tercihi yapacağınızı ve nedenini bir tablo ile göstermeyi deneyin.
 
 <!-- nav:bottom:start -->
 ---
