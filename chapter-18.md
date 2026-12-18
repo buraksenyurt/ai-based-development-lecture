@@ -6,13 +6,15 @@
 [← Bölüm 17](chapter-17.md#top) · [İçindekiler](README.md#top) · [Bölüm 19 →](chapter-19.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`Lesson11/LoRA`](apps/Lesson11/LoRA/), [`Lesson11/LoRA2`](apps/Lesson11/LoRA2/) *(Steam oyunları veri seti)*
+
 Yapay zeka modellerini yeniden eğitmen yerine, çok daha az parametre ekleyerek yeni özellikler kazandırmak için kullanılan Fine Tuning tekniklerinden birisi de **LoRA (Low-Rank Adaptation)**'dır. LoRA, modelin ağırlıklarını değiştirmek yerine, modelin belirli katmanlarına düşük dereceli matrisler ekleyerek yeni görevlere adapte olmasını sağlar. Çalışma mantığı basittir; ana modelin ağırlıkları tamamen dondurulur ve düşük dereceli ek matrisler eklenir ve sadece bu ek matrisler eğitilir. Bu teknik belli avantajlar sağlar; modelin fiziksel boyutu ve eğitim süresi önemli ölçüde azalır, aynı zamanda ana modelin genel yetenekleri korunur. LoRA, özellikle büyük dil modelleri için etkili bir yöntemdir ve belirli görevler veya domainler için hızlı ve verimli bir şekilde özelleştirme imkanı sunar.
 
 Yerel bilgisayarda LoRA tekniğine göre çalışmak için yine de NVIDIA tabanlı iyi bir GPU'ya sahip olmak gerekebilir. Zira [NVIDIA Cuda Toolkit](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) gereklidir. Ancak alternatif bir yöntem olarak bulut tabanlı GPU hizmetlerinden yararlanmak da mümkündür. Örneğin [Google Colab](https://colab.research.google.com/), [Kaggle](https://www.kaggle.com/) veya [RunPod.ai](https://www.runpod.io/) gibi platformlar, LoRA tabanlı model özelleştirme işlemlerini gerçekleştirmek için kullanılabilir. Krikik noktalardan birisi model eğitimi için iyi bir veri setine sahip olmaktır.
 
 ## RunPod.ai ile LoRA Denemesi
 
-`lesson11/LoRA` klasöründe bu konu ile ilgili örnek bir çalışma yer almaktadır.
+[`Lesson11/LoRA`](apps/Lesson11/LoRA/) klasöründe bu konu ile ilgili örnek bir çalışma yer almaktadır.
 
 `trainer.py` dosyasında python ile yazılmış bir eğitim betiği yer almaktadır. Kod basitçe `dataSet.json` dosyasındaki verileri baz alarak bir model eğitimi gerçekleştirir. Örneği yerel bilgisayarda çalıştırmak yerine `RunPod.ai` üzerinde çalıştırmak için aşağıdaki adımlar izlenebilir.
 
@@ -20,7 +22,7 @@ Yerel bilgisayarda LoRA tekniğine göre çalışmak için yine de NVIDIA tabanl
 - Kısa süreli bir çalışma için kredi yüklemek gerekecektir. Minimum 10$ civarında bir kredi yüklemesi yeterli olur.
 - Yeni bir **Pod** oluşturmamız gerekiyor. Örneğin denediğimiz tarih itibariyle **RTX 3090** GPU'suna sahip bir pod seçebiliriz. Bu pod, LoRA tabanlı model eğitimi için yeterli olacaktır.
 - Pod için gerekli ayarları yaptıktan sonra **Deploy** etmek gerekir. Böylece elimizde uzaktan bağlanıp üzerinde çalışabileceğimi bir sunucu ortamı oluşur.
-- Pod açıldıktan sonra büyük ihtimalle varsayılan şablonda yer alan **Jupyter Notebook** ortamı da hazır olacaktır. Bu ortam üzerinden `lesson11/LoRA` klasöründeki dosyaları yükleyebilir ve `trainer.py` dosyasını çalıştırabilirsiniz. Çalıştırma sırasında model eğitimi başlar ve eğitim süreci boyunca ilerleme durumu ekranda görüntülenir.
+- Pod açıldıktan sonra büyük ihtimalle varsayılan şablonda yer alan **Jupyter Notebook** ortamı da hazır olacaktır. Bu ortam üzerinden `Lesson11/LoRA` klasöründeki dosyaları yükleyebilir ve `trainer.py` dosyasını çalıştırabilirsiniz. Çalıştırma sırasında model eğitimi başlar ve eğitim süreci boyunca ilerleme durumu ekranda görüntülenir.
 
 **Jupyter Notebook** ortamında çalışırken, eğitim sürecini başlatmak için aşağıdaki komutu kullanabilirsiniz.
 

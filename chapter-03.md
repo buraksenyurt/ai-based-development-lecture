@@ -6,6 +6,8 @@
 [← Bölüm 02](chapter-02.md#top) · [İçindekiler](README.md#top) · [Bölüm 04 →](chapter-04.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson02/ExcpHandling`](apps/lesson02/ExcpHandling/) *(.NET istisna yönetimi)*, [`lesson01`](apps/lesson01/) *(call stack ve debugging için kullanılan CV Bank API'si)*
+
 Bu derste **Swagger** üzerinden yaptığımız API testleri sırasında aldığımız çalışma zamanı hatalarına istinaden **.NET** gibi yönetimli ortamlarda *(Managed Environment)* istisna/hata yönetiminin nasıl ele alındığına değindik. Özellikle **Exception** mesajlarındaki **Call Stack log'larının** nasıl okunması gerektiğine baktık ki gözlerimizi acıtan **Call Stack** içeriği de aşağıdaki gibiydi; ancak satır satır yorumladık.
 
 ```text

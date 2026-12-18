@@ -6,6 +6,8 @@
 [← Bölüm 05](chapter-05.md#top) · [İçindekiler](README.md#top) · [Bölüm 07 →](chapter-07.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson04`](apps/lesson04/) *(DeppoApp ve test projeleri)*
+
 ![Day 04](./images/day04_00.png)
 
 Yazılım geliştirme süreçlerinde testin önemli bir yeri vardır. Yazılan kodun beklentiler doğrultusunda çalıştığından emin olmak, hataları erken aşamada tespit etmek ve düzeltmek, kodun bakımını kolaylaştırmak gibi birçok avantaj sunar. Kodun kalitesinin artırılması açısından da biçilmiş kaftandır. Özellikle yapay zeka araçlarını veya metodolojilerini kullanarak kod üretirken, çıktıların beklediğimiz şekilde olduğundan emin olmak için de testlere başvurabiliriz. Günümüz yapay zeka asistanları koda bakarak eksik testleri yazabilmekte, var olan testleri analiz ederek kodun hangi bölümlerinin yeterince test edilmediğini tespit edebilmektedir. Ancak bu şekilde ilerliyor olsak da mutlaka yazılan testlerin anlamlı olup olmadığını gözden geçirmeliyiz.

@@ -6,6 +6,8 @@
 [← Bölüm 12](chapter-12.md#top) · [İçindekiler](README.md#top) · [Bölüm 14 →](chapter-14.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson10`](apps/lesson10/) *(Weather API ve Weather MCP Server)*, [`log-mcp-lab`](apps/log-mcp-lab/) *(Loki log analizi MCP sunucusu)*
+
 ![day 10_00](./images/day_10_00.png)
 
 [Nodejs tabanlı API Servisi](apps/lesson10/WeatherApi/WeatherStatisticApiDesign.md) ve bunu oluşturmak için kullanılan prompt *(Plan modu. Attachment olarak tasarım dokümanı eklenmiştir)*

@@ -6,6 +6,8 @@
 [← Bölüm 03](chapter-03.md#top) · [İçindekiler](README.md#top) · [Bölüm 05 →](chapter-05.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson02/error-handling`](apps/lesson02/error-handling/) *(Rust ve Python sipariş servisleri, Prometheus, Loki ve Alloy)*
+
 Yazılım uygulamalarında hata yönetimi sadece .Net ve Java dillerinde olduğu gibi Exception yönetiminden ibaret değildir. Bu bölümde, farklı dillerde ve platformlarda hata yönetimi, loglama ve izleme konularına yer veriliyor. Hata yönetimi *(Error Handling)* konusundaki yanılgılardan birisi tüm hataların aynı şekilde ele alınması gerektiği düşüncesidir. Örneğin bir kullanıcının yanlış girdiği form alanı sonucu oluşan hata ile bir dizinin sınırlarının dışına çıkılması sonucu oluşan hata aynı kategoride değerlendirilmemelidir. Bu anlamda aşağıdaki tabloyu bilgi amaçlı kullanabiliriz.
 
 | **Kategori** | **Örnek** | **Kimin Hatası?** | **Ne Yapmalı?** |

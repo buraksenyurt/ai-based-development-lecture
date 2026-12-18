@@ -6,6 +6,8 @@
 [← Bölüm 18](chapter-18.md#top) · [İçindekiler](README.md#top) · [Bölüm 20 →](chapter-20.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson13`](apps/lesson13/) *(sandbox PoC ve SandboxDemo)*
+
 Deterministik bir yaklaşıma sahip olmayan yapay zeka araçlarıyla çalışırken güvenlik her zaman ön planda tutulması gereken bir konudur. Geliştirdiğimiz yapay zeka destekli uygulamalarda yetkilendirmelere, erişim kontrollerine, veri gizliliği ve güvenli kodlama pratiklerine özellikle dikkat etmek gerekir.
 
 Kötü niyetli kullanıcılar yapay zeka araçlarını çeşitli taktikler ile suistimal edebilirler. **Prompt Injection** saldırıları, kötü niyetli kullanıcıların yapay zeka modeline zararlı komutlar enjekte ederek beklenmedik veya istenmeyen çıktılar üretmesine neden olabilir. **Tool Poisoning** saldırıları, yapay zeka araçlarının erişebileceği harici araçlara yönelik saldırılardır. Örneğin, bir saldırgan bir MCP sunucusuna zararlı bir araç ekleyebilir ve yapay zeka modelinin bu aracı kullanarak kötü amaçlı işlemler gerçekleştirmesine neden olabilir. **Malware Injection** saldırıları ise yapay zeka araçlarının çalıştırabileceği kod parçalarına zararlı kod enjekte edilmesiyle gerçekleşir. Bu tür saldırılar, yapay zeka destekli uygulamalarda ciddi güvenlik risklerine yol açabilir.

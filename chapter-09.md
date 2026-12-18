@@ -6,6 +6,8 @@
 [← Bölüm 08](chapter-08.md#top) · [İçindekiler](README.md#top) · [Bölüm 10 →](chapter-10.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson07`](apps/lesson07/) *(doküman embedding aracı, LM Studio ve Qdrant)*
+
 Yapay zeka tabanlı süreçlerde klasik akış aşağıdaki şekilde görüldüğü gibidir. Kullanıcılar bir **prompt** hazırlar ve yapay zeka modeline gönderirler. Model, verilen prompt'a göre bir çıktı üretir ve bu çıktı kullanıcıya geri döner. Günümüz yapay zeka modellerinin çoğu ön tarafta bir arayüz sağlar. Bu, basit bir chat penceresi olabileceği gibi geliştirme ortamındaki bir eklenti de olabilir. Tüm bu araçlar, kullanıcı ve yapay zeka dil modeli arasındaki oturum *(session)* sırasında sürece farklı materyallerin eklenmesine de olanak tanır. **Context** olarak da ifade edebileceğimiz bu bölümde yardımcı belgeler prompt ile birlikte dil modeline ulaşır.
 
 ![RAG 00](./images/day07_00.png)
