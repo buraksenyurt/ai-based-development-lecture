@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`lesson02/ExcpHandling`](apps/lesson02/ExcpHandling/) *(.NET istisna yönetimi)*, [`lesson01`](apps/lesson01/) *(call stack ve debugging için kullanılan CV Bank API'si)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Bir **call stack** çıktısını okuyarak hatanın oluştuğu yeri ve kök nedenini **tespit edebilmeli**,
+- Hangi durumlarda istisna fırlatmak, hangi durumlarda kontrol ederek ilerlemek gerektiğini **ayırt edebilmeli**,
+- Tarayıcı **Developer Tools** ve HTTP durum kodları yardımıyla istek ve yanıt akışını **inceleyebilmeli**,
+- **Docker** ve **docker-compose** ile uygulamanın ihtiyaç duyduğu servisleri **ayağa kaldırıp yönetebilmeli**,
+- Hata bilgisini yapay zeka asistanına bağlamıyla birlikte aktararak teşhis sürecini **hızlandırabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 02](chapter-02.md#top) *(CV Bank API'si)*. Uygulama için .NET 10 SDK, Docker *(Docker Desktop veya Docker Engine)* ve docker-compose.
+
 Bu derste **Swagger** üzerinden yaptığımız API testleri sırasında aldığımız çalışma zamanı hatalarına istinaden **.NET** gibi yönetimli ortamlarda *(Managed Environment)* istisna/hata yönetiminin nasıl ele alındığına değindik. Özellikle **Exception** mesajlarındaki **Call Stack log'larının** nasıl okunması gerektiğine baktık ki gözlerimizi acıtan **Call Stack** içeriği de aşağıdaki gibiydi; ancak satır satır yorumladık.
 
 ```text
@@ -140,9 +152,28 @@ fail: CvApp.Api.Filters.ApiExceptionFilterAttribute[0]
       MongoDB.Driver.MongoCommandException: Command find failed: Command find requires authentication.
 ```
 
-## Dikkat Edilmesi Gereken Noktalar
+## Bu Bölümden Çıkarılacak Dersler
 
-Bknz: [Aman Dikkat](README.md#aman-dikkat)
+- **Call stack** satır satır yukarıdan aşağı okunmaz. Önce en içteki *(inner)* istisna ile gerçek nedeni, sonra kendi kodumuza ait ilk satırı buluruz. Örnekteki zaman aşımının asıl nedeni, MongoDB'nin çalışmadığını gösteren bağlantı reddidir.
+- Her hata durumu istisna fırlatmayı *(exception throw)* gerektirmez. Öngörülebilir durumlar kontrol edilerek yönetilebilir, istisnalar gerçekten istisnai durumlar için kullanılmalıdır.
+- Yapay zeka asistanına hatayı aktarırken ne yaptığımızı, hangi isteği gönderdiğimizi ve hatanın tam metnini birlikte vermek doğru teşhisi hızlandırır.
+- Docker, bağımlı servisleri yerel kurulum yapmadan ve tekrar üretilebilir şekilde çalıştırmamızı sağlar. Ancak ajanın ürettiği compose dosyaları gizli bilgiler ve imaj sürümleri açısından mutlaka gözden geçirilmelidir.
+- Genel uyarılar için [Aman Dikkat](README.md#aman-dikkat) bölümüne bakmanızı tavsiye ederim.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Call stack okumak:** Bu bölümdeki MongoDB call stack çıktısında hatanın kök nedenini gösteren satırı ve kendi kodumuza *(CvApp)* ait ilk satırı bulun. Ardından aynı çıktıyı bir yapay zeka asistanına yorumlatın ve kendi okumanızla karşılaştırın. Asistan sorunun nedenini mi, yoksa yalnızca belirtisini mi açıkladı?
+
+**Alıştırma 2 - İstisna mı, kontrol mü?:** [`ExcpHandling`](apps/lesson02/ExcpHandling/Program.cs) örneğindeki `Divide` ve `ReadFileContent` metotları iki farklı yaklaşım kullanıyor. `Divide` metodu `double` türüyle çalışırken sıfıra bölme kontrolünü kaldırsaydık .NET çalışma zamanı nasıl bir sonuç üretirdi? `ReadFileContent` metodunun `null` dönmesi, onu çağıran kodlar için nasıl bir risk taşır? Her iki metot için daha iyi bir alternatif bulmayı deneyin.
+
+**Alıştırma 3 - Ajanın ürettiği compose dosyasını gözden geçirmek:** Kök dizindeki [docker-compose](./docker-compose.yml) dosyasının **MongoDB** servisini ve argümanlarını inceleyin. `latest` etiketli bir imaj kullanmanın ve kullanıcı adı ile şifreyi dosyaya açık olarak yazmanın ne gibi riskleri olabilir? Bu sorunları gideren bir prompt yazın ve ajanın önerdiği çözümü değerlendirmeye çalışın.
+
+```text
+docker-compose.yml dosyasındaki mongodb servisini gözden geçir.
+- İmaj için sabit bir sürüm etiketi kullan.
+- Kullanıcı adı ve şifreyi dosyadan çıkar ve bir `.env` dosyasından çek.
+- `.env` dosyasının repoya eklenmemesi için gereken adımı da belirt.
+```
 
 <!-- nav:bottom:start -->
 ---
