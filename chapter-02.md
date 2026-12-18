@@ -6,6 +6,8 @@
 [← Bölüm 01](chapter-01.md#top) · [İçindekiler](README.md#top) · [Bölüm 03 →](chapter-03.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson01`](apps/lesson01/) *(CV Bank / İK Portalı prototipi ve spec dokümanları)*
+
 İkinci dersimizde en temel seviyede mimari özet ve domain bilgileri içeren temel dokümanlar hazırlayarak ilerledik. [Lesson01](./apps/lesson01/docs/) klasöründen bu dokümanlara erişebilirsiniz.
 
 YZ modeli olarak Claude Sonnet 4.6'yı kullandık. Prompt oturumuna [00-architecture-overiview](./apps/lesson01/docs/00-architecture-overiview.md) ve [01-domain-design](./apps/lesson01/docs/01-domain-design.md) dokümanlarını ekledik. Ardından aşağıdaki prompt'u işlettik.

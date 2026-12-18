@@ -37,6 +37,35 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 19: Yapay Zeka Destekli Yazılım Geliştirmede Güvenlik](chapter-19.md) | Prompt injection, dolaylı prompt injection, tool poisoning ve malware injection riskleri. Otonom DevOps ajanı senaryosu ve Docker sandbox ile güvenli kod çalıştırma PoC'si. | `prompt-injection` `tool-poisoning` `malware-injection` `sandbox` `ai-security` |
 | [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md) | Yapay zeka destekli yazılım geliştirme süreçlerinde sıkça karşılaşılan anti-pattern'ler ve bunlardan kaçınma yolları. | `anti-pattern` `golden-prompt-hammer` `haystack-prompting` `groundhog-day-prompting` `gold-plated-inference` `echo-chamber-review` `laptop-lock-in` |
 
+## Bölüm - Örnek Uygulama Eşlemesi
+
+`apps/` altındaki klasör adları dersin ilk dönemindeki gün numaralarından gelir ve bölüm numaralarıyla birebir örtüşmez. Aşağıdaki tablo hangi bölümün hangi örnek uygulamayı kullandığını gösterir.
+
+| **Bölüm** | **Konu** | **Örnek Uygulama** |
+| --- | --- | --- |
+| [Bölüm 00](chapter-00.md#top) | Klasik SDLC | — |
+| [Bölüm 01](chapter-01.md#top) | Ders Hakkında ve İlk Uygulama | [`lesson00`](apps/lesson00/) |
+| [Bölüm 02](chapter-02.md#top) | CV Bank Prototipi | [`lesson01`](apps/lesson01/) |
+| [Bölüm 03](chapter-03.md#top) | Exception Handling ve Debugging | [`lesson02/ExcpHandling`](apps/lesson02/ExcpHandling/), [`lesson01`](apps/lesson01/) |
+| [Bölüm 04](chapter-04.md#top) | Hata Yönetimi, Loglama ve İzleme | [`lesson02/error-handling`](apps/lesson02/error-handling/) |
+| [Bölüm 05](chapter-05.md#top) | Bağımlılıklar ve Kod Kalitesi | [`lesson03`](apps/lesson03/) |
+| [Bölüm 06](chapter-06.md#top) | Test | [`lesson04`](apps/lesson04/) |
+| [Bölüm 07](chapter-07.md#top) | Yazılım Mimarileri | [`lesson05`](apps/lesson05/) |
+| [Bölüm 08](chapter-08.md#top) | Dağıtık Sistemler | [`lesson05`](apps/lesson05/) *(alıştırma)* |
+| [Bölüm 09](chapter-09.md#top) | RAG I | [`lesson07`](apps/lesson07/) |
+| [Bölüm 10](chapter-10.md#top) | RAG II | [`lesson08`](apps/lesson08/) *([`lesson07`](apps/lesson07/) gerektirir)* |
+| [Bölüm 11](chapter-11.md#top) | Graph RAG, CAG ve KAG | — |
+| [Bölüm 12](chapter-12.md#top) | MCP Server Yazmak | [`lesson09/MCPWorkshop`](apps/lesson09/MCPWorkshop/) |
+| [Bölüm 13](chapter-13.md#top) | MCP Server'lar ile Çalışmak | [`lesson10`](apps/lesson10/), [`log-mcp-lab`](apps/log-mcp-lab/) |
+| [Bölüm 14](chapter-14.md#top) | Custom Agent, Skill ve Plugin | [`IdeasPool`](apps/IdeasPool/) |
+| [Bölüm 15](chapter-15.md#top) | Vibe Coding ve Agentic Coding | — |
+| [Bölüm 16](chapter-16.md#top) | Döngü Mühendisliği | [`loop-engineering`](apps/loop-engineering/), [`loop-acceptance-lab`](apps/loop-acceptance-lab/) |
+| [Bölüm 17](chapter-17.md#top) | Token İzleme *(OpenTelemetry, Aspire)* | — *(kök dizindeki `docker-compose.yml`)* |
+| [Bölüm 18](chapter-18.md#top) | LoRA | [`Lesson11/LoRA`](apps/Lesson11/LoRA/), [`Lesson11/LoRA2`](apps/Lesson11/LoRA2/) |
+| [Bölüm 19](chapter-19.md#top) | Güvenlik | [`lesson13`](apps/lesson13/) |
+| [Bölüm 20](chapter-20.md#top) | Anti-Pattern'ler | — |
+| [Ders Rehberi](course-guide.md) | Dönem projelerinin öğrencilere dağıtılması | [`ProjectRouter`](apps/ProjectRouter/) *(bknz. [docs/project-router.md](docs/project-router.md))* |
+
 ## Ek Kaynaklar
 
 - [Ders Rehberi: Değerlendirme Kriterleri ve Proje Önerileri](course-guide.md)

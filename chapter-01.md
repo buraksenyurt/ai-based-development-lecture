@@ -6,6 +6,8 @@
 [← Bölüm 00](chapter-00.md#top) · [İçindekiler](README.md#top) · [Bölüm 02 →](chapter-02.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson00`](apps/lesson00/) *(CV verisini JSON, XML ve HTML olarak sunan Node.js örneği)*
+
 ## Önsöz
 
 Yapay zeka araçları günümüzün en popüler konularından biri olsa da, bu araçların yazılım geliştirme süreçlerine entegrasyonu henüz tam olarak anlaşılmış değil. Bu dersin amacı, yapay zeka destekli yazılım geliştirme süreçlerini anlamak ve bu süreçlerde karşılaşılabilecek zorlukları ele almaktır. Ders boyunca, yapay zeka araçlarının yazılım geliştirme süreçlerine nasıl entegre edileceği, avantajları/dezavantajları ve bu araçların kullanımı sırasında karşılaşılabilecek zorluklar üzerinde durulacaktır. Ayrıca, yapay zeka destekli yazılım geliştirme süreçlerinde güvenlik, teknik borç ve proje mimarisi gibi önemli konulara da değinilecektir. Dönem boyunca aşağıdaki soruların cevaplarını arayacağız:

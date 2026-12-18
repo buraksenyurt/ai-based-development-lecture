@@ -6,6 +6,8 @@
 [← Bölüm 11](chapter-11.md#top) · [İçindekiler](README.md#top) · [Bölüm 13 →](chapter-13.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson09/MCPWorkshop`](apps/lesson09/MCPWorkshop/) *(Stdio ve SSE/Streamable HTTP MCP sunucuları)*
+
 Klasik bir Web API hizmetini göz önüne alalım. Bu senaryoda bir istemcinin JSON, XML gibi standart formatlarda veri gönderip alması söz konusudur. İstemci *(client)* ve sunucu *(server)* arasındaki iletişim genellikle HTTP protokolü üzerinden gerçekleşir. İstemciler sunucu üzerindeki belirli endpoint'lere istek gönderir. REST mimarisi açısından bakıldığında bu endpoint'ler genellikle kaynaklara karşılık gelir ve HTTP metodlarıyla *(GET, POST, PUT, DELETE gibi)* işlem yapılır. Bu süreçte istemciler genellikle sunucunun sunduğu API'leri keşfetmek ve kullanmak için dokümantasyonlara başvururlar.
 
 Yapay zeka asistanları da benzer bir şekilde harici araçlara erişmek istediklerinde, bu araçların nasıl kullanılacağını anlamak için keşifte bulunmak durumundadırlar. Bu keşifle hangi araçları kullanabileceklerini ve bu araçlarla nasıl etkileşim kurabileceklerini öğrenirler. İşte bu noktada **Model Context Protocol (MCP)** devreye girmektedir.

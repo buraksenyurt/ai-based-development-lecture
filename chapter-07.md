@@ -6,6 +6,8 @@
 [← Bölüm 06](chapter-06.md#top) · [İçindekiler](README.md#top) · [Bölüm 08 →](chapter-08.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`lesson05`](apps/lesson05/) *(BookApp, 3 katmanlı mimari ve ADR dokümanları)*
+
 Bu dersimizde yazılım mimarileri konusunda genel ve yüzeysel bilgiler vermeye çalıştık. Konuya bir bayi otomasyon sisteminde yedek parça sipariş formu açılmasına ait ve aşağıdaki high-level diyagramda görülen örnek senaryo ile başladık.
 
 ![day_05_00](./images/day05_00.png)

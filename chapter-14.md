@@ -6,6 +6,8 @@
 [← Bölüm 13](chapter-13.md#top) · [İçindekiler](README.md#top) · [Bölüm 15 →](chapter-15.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`IdeasPool`](apps/IdeasPool/) *(agent, skill ve hook içeren Claude plugin örneği)*
+
 Yapay zeka destekli yazılım geliştirme süreçlerinde kullandığımız birçok teknik ve araç vardır. Sadece prompt girerek ilerlemek, yüksek kapasiteleri context pencerelerine sahip modellerle çalışırken yeterli olabilir. Ancak daha karmaşık senaryolarda, yapay zeka asistanlarının yeteneklerini genişletmek ve bağlamı zenginleştirmek için farklı araçlara ve tekniklere ihtiyaç duyulur. **MCP *(Model Context Protocol)*** sunucularından yararlanmak, **RAG *(Retrieval Augmented Generation)*** tabanlı geliştirme hatları tesis etmek, **Fine-Tuning** ile domain özel eğitilmiş modelleri kullanmak bunlardan bazılarıdır. Diğer yandan kendi özelleştirdiğimiz ajanları *(Custom Agents)* ve yetenek setlerini *(Skills)* geliştirmek de mümkündür ve giderek daha çok senaryoda tercih edilmektedir.
 
 Yapay zeka ajanları ile insan belleğinin çalışma şekli arasında da yakın ilişkiler kurmak mümkündür. Burada insan belleğinin üç farklı katmanı ele alınabilir;

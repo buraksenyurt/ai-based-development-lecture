@@ -6,6 +6,8 @@
 [← Bölüm 15](chapter-15.md#top) · [İçindekiler](README.md#top) · [Bölüm 17 →](chapter-17.md#top)
 <!-- nav:top:end -->
 
+> **Örnek uygulama:** [`loop-engineering`](apps/loop-engineering/) *(LoopLab)*, [`loop-acceptance-lab`](apps/loop-acceptance-lab/) *(LibraryLab)*
+
 Sürekli gelişmekte olan yapay zeka mühendisliğinin önemli konularından birisi de `Loop Engineering`'dir. Temelde ajanların her adımda bizden komut alarak ilerlediği klasik prompt mühendisliği yaklaşımı yerine bu teknikte bir hedefe göre güdümlenen ajan, görev icra eder, çıktıları değerlendirir, kontrol eder ve gerekiyorsa bir sonraki adıma karar verip süreci tekrarlar. Yani en iyi promptu yazmak yerine bir ajanı ölçülebilir bir hedefe götüren döngünün tasarlanması ve optimize edilmesi ön plana çıkar. Aslında Loop Engineering öncelikleri ortadan kaldırmaz, onları sarmalar ve sürekli iyileştirme döngüsü ile hedefe ulaşmayı kolaylaştırır. Her katman bir alttakini içerir. Bunu aşağıdaki tablo ile özetleyebiliriz.
 
 | **Katman** | **Neyi Tasarlarız?** | **İnsan Rolü** | **Beklenen Çıktı** |
