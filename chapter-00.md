@@ -6,6 +6,18 @@
 [İçindekiler](README.md#top) · [Bölüm 01 ->](chapter-01.md#top)
 <!-- nav:top:end -->
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- SDLC aşamalarını ve **Waterfall**, **V-Model**, **Spiral** ile **Agile** modelleri arasındaki farkları **açıklayabilmeli**,
+- **Scrum**, **Kanban** ve **SAFe** yaklaşımlarının hangi ekip ve kurum yapılarına uygun olduğunu **karşılaştırabilmeli**,
+- Bir özellik için **user story**, `Given-When-Then` formatında kabul kriteri ve fonksiyonel olmayan gereksinimler *(NFR)* **yazabilmeli**,
+- `CI/CD`, DevSecOps, regülasyon ve SRE *(Site Reliability Engineering)* pratiklerinin bir özelliğin *(feature)* üretim ortamına çıkış yolculuğundaki yerini **açıklayabilmeli**,
+- Yapay zekanın SDLC aşamalarına katkılarını ve getirdiği riskleri **eşleştirebilmeliyiz**.
+
+**Ön koşullar:** Yok. Bu bölüm, dersin geri kalanında atıfta bulunacağımız ortak zemini oluşturur.
+
 Yapay zeka araçları kod yazma hızını ciddi şekilde artırdı ancak bir yazılım ürününün hayata geçmesi kod yazmaktan çok daha fazlasıdır. Gereksinimin doğru anlaşılması, mimari kararların belgelenmesi, test edilmesi, güvenli şekilde canlıya alınması, regülasyonlara uyulması ve yıllarca işletilmesi gerekir. Bu bölümde, dersin geri kalanında sıkça atıfta bulunacağımız **klasik yazılım geliştirme yaşam döngüsünü *(Software Development Life Cycle - SDLC)*** ve bu döngüyü taşıyan temel enstrümanları kuş bakışı ele alıyoruz. Her konu başlı başına bir kitap konusu olduğundan amaç derinlemesine anlatım değil, bir harita çıkarmaktır. Anlatımı canlı tutmak için konuları **finans**, **otomotiv** ve **telekomünikasyon** sektörlerinden senaryolar üzerinden işleyeceğiz.
 
 - [SDLC Nedir?](#sdlc-nedir)
@@ -21,6 +33,8 @@ Yapay zeka araçları kod yazma hızını ciddi şekilde artırdı ancak bir yaz
 - [Proje Yönetimi, Tahminleme ve Metrikler](#proje-yönetimi-tahminleme-ve-metrikler)
 - [Uçtan Uca: Bir Özelliğin Yolculuğu](#uçtan-uca-bir-özelliğin-yolculuğu)
 - [Yapay Zeka Bu Döngünün Neresine Dokunuyor?](#yapay-zeka-bu-döngünün-neresine-dokunuyor)
+- [Bu Bölümden Çıkarılacak Dersler](#bu-bölümden-çıkarılacak-dersler)
+- [Alıştırmalar](#alıştırmalar)
 - [İleri Okuma Haritası](#i̇leri-okuma-haritası)
 
 ## SDLC Nedir?
@@ -313,6 +327,34 @@ Yapay zeka araçları yukarıdaki döngüyü ortadan kaldırmaz. Her aşamayı h
 | **Operasyon *(Operations)*** | Log analizi, olay özetleme, MCP ile araç entegrasyonu | Hassas verilerin modele sızması | [04](chapter-04.md#top), [12](chapter-12.md#top), [13](chapter-13.md#top) |
 | **Bilgi Yönetimi *(Knowledge Management)*** | Kurumsal dokümanlar üzerinde RAG, model özelleştirme | Hallucination, güncel olmayan bilgi | [09](chapter-09.md#top), [10](chapter-10.md#top), [11](chapter-11.md#top), [18](chapter-18.md#top) |
 | **Yönetim ve Maliyet *(Management and Cost)*** | Token tüketiminin ve verimliliğin izlenmesi | Kontrolsüz maliyet artışı | [17](chapter-17.md#top) |
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Bir yazılım ürününü hayata geçirmek kod yazmaktan ibaret değildir. Gereksinim, tasarım, test, dağıtım, uyum ve operasyon aşamalarının her biri ayrı bir disiplindir.
+- Tek bir doğru SDLC modeli yoktur. Emniyet kritik ve regüle alanlarda V-Model gibi disiplinli yaklaşımlar öne çıkarken, belirsizliğin yüksek olduğu ürünlerde Agile yaklaşımlar daha uygundur.
+- Yanlış anlaşılmış bir gereksinim, düzeltilmesi en pahalı hatalardan biridir. Kabul kriterleri ve NFR'lar ölçülebilir şekilde yazılmalıdır.
+- Güvenlik ve uyum sürecin sonuna eklenen bir kontrol değil, yaşam döngüsünün her aşamasına yayılan bir sorumluluktur.
+- Metrikler yön göstermek içindir. Goodhart Yasası'nın hatırlattığı gibi hedefe dönüşen bir ölçü anlamını yitirir.
+- Yapay zeka araçları bu döngüyü ortadan kaldırmaz. Her aşamayı hızlandırabilir ama her aşamaya yeni riskler de ekler.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Doğru modeli seçmek:** Aşağıdaki üç proje için hangi SDLC modelini ve hangi çalışma biçimini *(Scrum, Kanban, SAFe vb)* önereceğinizi gerekçeleriyle birlikte bir tabloda gösterin.
+
+- Bir otomobil üreticisi için fren kontrol ünitesi yazılımı
+- Üç kişilik bir girişimin ilk ürünü *(MVP)*
+- On iki takımın aynı mobil bankacılık uygulaması üzerinde çalıştığı bir banka
+
+**Alıştırma 2 - Yapay zekaya gereksinim yazdırmak:** Dönem projenizden bir özellik seçin ve bir yapay zeka aracından bu özellik için user story, `Given-When-Then` formatında kabul kriterleri ve NFR'lar üretmesini isteyin. Çıktıyı **INVEST** ölçütlerine göre değerlendirin. Ölçülemeyen ifadeleri, alan bilgisi eksikliğinden kaynaklanan yüzeysel maddeleri ve gözden kaçan NFR'ları *(performans, güvenlik, KVKK vb)* işaretleyin.
+
+```text
+Aşağıda tarif ettiğim özellik için bir user story yaz.
+- Kabul kriterlerini Given-When-Then formatında ver.
+- Performans, güvenlik ve kişisel veri ile ilgili fonksiyonel olmayan gereksinimleri ölçülebilir şekilde listele.
+- Emin olmadığın ya da benden bilgi alman gereken noktaları ayrıca belirt.
+```
+
+**Alıştırma 3 - Bir özelliğin yolculuğu:** [Uçtan Uca: Bir Özelliğin Yolculuğu](#uçtan-uca-bir-özelliğin-yolculuğu) kısmındaki on adımlık akışı dönem projenizdeki bir özellik için yeniden yazın. Küçük bir projede hangi adımları sadeleştirebileceğinizi, hangilerinden asla vazgeçmemeniz gerektiğini ve nedenini belirtin.
 
 ## İleri Okuma Haritası
 
