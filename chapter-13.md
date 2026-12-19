@@ -8,6 +8,17 @@
 
 > **Örnek uygulama:** [`lesson10`](apps/lesson10/) *(Weather API ve Weather MCP Server)*, [`log-mcp-lab`](apps/log-mcp-lab/) *(Loki log analizi MCP sunucusu)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Tasarım dokümanlarından yola çıkarak bir REST API ve onu kullanan bir MCP sunucusunu yapay zeka ajanıyla **geliştirebilmeli**,
+- **Streamable HTTP** ile çalışan bir MCP sunucusunu VS Code'a `mcp.json` üzerinden **tanıtabilmeli**,
+- Ajanın bir soruyu cevaplarken hangi araçları ve hangi parametreleri kullandığını **izleyebilmeli**,
+- Ajanın MCP üzerinden ürettiği cevapların doğruluğunu kaynak veriyle karşılaştırarak **doğrulayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 12](chapter-12.md#top) *(MCP kavramı ve transport mekanizmaları)*. Uygulama için `Node.js`, Python 3.10 veya üstü, VS Code ile GitHub Copilot ya da başka bir MCP istemcisi. `log-mcp-lab` için ayrıca Docker.
+
 ![day 10_00](./images/day_10_00.png)
 
 [Nodejs tabanlı API Servisi](apps/lesson10/WeatherApi/WeatherStatisticApiDesign.md) ve bunu oluşturmak için kullanılan prompt *(Plan modu. Attachment olarak tasarım dokümanı eklenmiştir)*
@@ -54,6 +65,21 @@ Sonrasında herhangi bir ajanı kullanarak bu MCP sunucusunu keşfedebilir ve ku
 ![day 10_02](./images/day_10_02.png)
 
 > Bir başka MCP server örneği de [Log Loki MCP Server](apps/log-mcp-lab/docs/mcp-server.md) olabilir. İlgili klasörde örnek uygulama, setup düzeneği ve çıktılara da yer verilmektedir.
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Önce tasarım dokümanını yazmak, hem API'nin hem de MCP sunucusunun ajana daha tutarlı şekilde yazdırılmasını sağlar.
+- MCP sunucusu, kullandığı API servisinin yeteneklerini aşamaz. API'nin cevaplayamadığı bir soruyu ajan da doğru cevaplayamaz, ancak bunu söylemek yerine tahmin yürütebilir.
+- Ajanın hangi aracı hangi parametrelerle çağırdığını izlemek, cevabın neye dayandığını anlamanın en kısa yoludur.
+- MCP sunucularından gelen analizler de bir yapay zeka çıktısıdır. Kritik sonuçlar kaynak veri üzerinden doğrulanmalıdır.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Araç çağrılarını izlemek:** WeatherApi ve Weather MCP Server'ı çalıştırıp ajana üç farklı soru sorun. Her soru için hangi aracın hangi parametrelerle çağrıldığını not edin. Ardından API'nin veri sağlamadığı bir soru sorun *(örneğin gelecek haftanın hava tahmini)*. Ajan veri olmadığını mı söylüyor, yoksa bir tahmin mi üretiyor kontrol edin.
+
+**Alıştırma 2 - Tasarımdan araca:** [`WeatherStatisticApiDesign.md`](apps/lesson10/WeatherApi/WeatherStatisticApiDesign.md) dokümanına yeni bir endpoint ekleyin ve ajana önce API'yi, sonra MCP sunucusunu güncellettirin. MCP sunucusundaki `discover_weather_api_tools` aracı yeni endpoint'i kendiliğinden fark etti mi, yoksa kodda bir değişiklik gerekti mi?
+
+**Alıştırma 3 - Log analizini doğrulamak:** [`log-mcp-lab`](apps/log-mcp-lab/) klasöründeki kurulum adımlarını takip edin ve ajandan loglardaki anomalileri bulmasını isteyin. Ajanın tespit ettiği en az bir bulguyu Grafana üzerinden LogQL sorgusuyla kendiniz doğrulamaya çalışın. Ajanın atladığı ya da abarttığı bir bulgu var mı değerlendirin.
 
 <!-- nav:bottom:start -->
 ---

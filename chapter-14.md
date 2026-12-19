@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`IdeasPool`](apps/IdeasPool/) *(agent, skill ve hook içeren Claude plugin örneği)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- İnsan belleğinin katmanları ile RAG, custom agent ve skill gibi yapılar arasındaki ilişkiyi **açıklayabilmeli**,
+- **Frontmatter** ve **body** bölümleriyle bir **custom agent** ve bir **skill** tanımı **yazabilmeli**,
+- MCP, RAG, fine-tuning, skill ve custom agent kavramlarını sağladıkları imkanlara göre **ayırt edebilmeli**,
+- Skill, agent ve hook'ları bir **Claude plugin** olarak **paketleyebilmeli**,
+- Ajanlara verilen araç yetkilerini en az yetki ilkesine göre **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 09](chapter-09.md#top) *(RAG)* ve [Bölüm 12](chapter-12.md#top) *(MCP)*. Uygulama için Claude Code ve Node.js *(hook betiği için)*.
+
 Yapay zeka destekli yazılım geliştirme süreçlerinde kullandığımız birçok teknik ve araç vardır. Sadece prompt girerek ilerlemek, yüksek kapasiteleri context pencerelerine sahip modellerle çalışırken yeterli olabilir. Ancak daha karmaşık senaryolarda, yapay zeka asistanlarının yeteneklerini genişletmek ve bağlamı zenginleştirmek için farklı araçlara ve tekniklere ihtiyaç duyulur. **MCP *(Model Context Protocol)*** sunucularından yararlanmak, **RAG *(Retrieval Augmented Generation)*** tabanlı geliştirme hatları tesis etmek, **Fine-Tuning** ile domain özel eğitilmiş modelleri kullanmak bunlardan bazılarıdır. Diğer yandan kendi özelleştirdiğimiz ajanları *(Custom Agents)* ve yetenek setlerini *(Skills)* geliştirmek de mümkündür ve giderek daha çok senaryoda tercih edilmektedir.
 
 Yapay zeka ajanları ile insan belleğinin çalışma şekli arasında da yakın ilişkiler kurmak mümkündür. Burada insan belleğinin üç farklı katmanı ele alınabilir;
@@ -157,6 +169,22 @@ ideas:idea-reviewer Bütün fikirleri değerlendir.
 ```
 
 ![Claude plugin 03](./images/claude_plugin_03.png)
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Custom agent'lar tekrarlayan görevleri, domain uzmanlığını ve kurum standartlarını tek bir yerde toplayabilir. Bağlamı daraltarak daha tutarlı çıktılar alınmasını sağlanabilir.
+- Skill'ler progressive disclosure tekniği ile çalışır. Ajan önce frontmatter'a bakar, içeriğin geri kalanını ihtiyaç duyduğunda yükler. Bu yüzden iyi bir açıklama *(description)* yazmak kritiktir.
+- Skill'ler dosya sistemine erişebilir ve kod çalıştırabilir. Güvenilmeyen kaynaklardan alınan skill'ler prompt injection ve malware injection gibi kritik açıklara sebebiyet verebilir.
+- Bir ajana yalnızca görevinin gerektirdiği araçlara erişim verilmelidir.
+- Plugin yapısı, birbirini tamamlayan skill, agent ve hook'ların birlikte paylaşılmasını ve sürümlenmesini kolaylaştırır.
+
+## Alıştırmalar
+
+**Alıştırma 1 - En az yetki ilkesi:** [`idea-reviewer`](apps/IdeasPool/plugins/ideas/agents/idea-reviewer.md) ajanının görevi fikirleri değerlendirmektir, ama frontmatter'ında `Read` ile birlikte `Edit` aracına da erişimi vardır. Ajanın görevini yerine getirmesi için `Edit` yetkisi gerçekten gerekli midir? Gerekliyse hangi riskleri beraberinde getirir? Buna göre ajan tanımını yeniden düzenlemek isterseniz neleri değiştirirdiniz açıklamaya çalışın.
+
+**Alıştırma 2 - Plugin'e yeni bir skill eklemek:** IdeasPool plugin'ine bir fikri arşive taşıyan ya da durumunu güncelleyen yeni bir skill ekleyin. [`add`](apps/IdeasPool/plugins/ideas/skills/add/SKILL.md) skill'indeki frontmatter yapısını örnek alın ve `disable-model-invocation` alanının ne işe yaradığını araştırın. Skill'i yazdıktan sonra `claude --plugin-dir` ile deneyin.
+
+**Alıştırma 3 - Kendi projeniz için bir ajan:** Dönem projeniz için bölümdeki örnek senaryolardan birine benzeyen bir custom agent tasarlayın *(Code Reviewer, Test Engineer vb)*. Ajanın hangi araçlara erişeceğini, hangi kurallara uyacağını ve hangi durumlarda devreye gireceğini tanımlayın. Ardından ajanı gerçek bir görevde çalıştırıp çıktısını analiz edin.
 
 <!-- nav:bottom:start -->
 ---
