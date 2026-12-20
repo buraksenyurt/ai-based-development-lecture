@@ -35,7 +35,7 @@ Yapay zeka araçları kod yazma hızını ciddi şekilde artırdı ancak bir yaz
 - [Yapay Zeka Bu Döngünün Neresine Dokunuyor?](#yapay-zeka-bu-döngünün-neresine-dokunuyor)
 - [Bu Bölümden Çıkarılacak Dersler](#bu-bölümden-çıkarılacak-dersler)
 - [Alıştırmalar](#alıştırmalar)
-- [İleri Okuma Haritası](#i̇leri-okuma-haritası)
+- [İleri Okuma Haritası](#ileri-okuma-haritasi)
 
 ## SDLC Nedir?
 
@@ -355,6 +355,8 @@ Aşağıda tarif ettiğim özellik için bir user story yaz.
 ```
 
 **Alıştırma 3 - Bir özelliğin yolculuğu:** [Uçtan Uca: Bir Özelliğin Yolculuğu](#uçtan-uca-bir-özelliğin-yolculuğu) kısmındaki on adımlık akışı dönem projenizdeki bir özellik için yeniden yazın. Küçük bir projede hangi adımları sadeleştirebileceğinizi, hangilerinden asla vazgeçmemeniz gerektiğini ve nedenini belirtin.
+
+<a id="ileri-okuma-haritasi"></a>
 
 ## İleri Okuma Haritası
 
