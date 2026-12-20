@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`lesson08`](apps/lesson08/) *(RAG chatbot)*. Önce [`lesson07`](apps/lesson07/) ile dokümanların indekslenmesi gerekir.
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Bir RAG istemcisinin adımlarını *(sorgunun vektöre çevrilmesi, parça getirme, bağlam içeriğine ekleme, cevap üretme)* **açıklayabilmeli**,
+- Yerel modeller ve Qdrant ile çalışan bir RAG chatbot'unu **tanımlayabilmeli**,
+- Ajanın **plan** modunda sorduğu soruların tasarım kararlarına etkisini **değerlendirebilmeli**,
+- Çalışma zamanı hatalarını loglar ve hata mesajlarıyla birlikte modele aktararak **çözebilmeli**,
+- Vektör RAG, Graph RAG ve Agentic RAG yaklaşımları arasındaki temel farkı **açıklayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 09](chapter-09.md#top) *(embedding, parçalama ve `lesson07` ile indekslenmiş bir Qdrant koleksiyonu)*. Uygulama için Python 3.10 veya üstü, LM Studio *(bir embedding ve bir sohbet modeli yüklü olarak)* ve Docker ile çalışan Qdrant.
+
 Bir RAG *(Retrieval Augmented Generation)* uygulaması yazmak için öncelikle bir bilgi deposu oluşturulması gerekir. Bu bilgi deposu, modelin muhakeme sürecine dahil edeceği parçaların saklandığı yerdir. Parçaların vektörel olarak ifade edilmesi ve bir veritabanına kaydedilmesinden sonra, kullanıcıların sorularını iletebileceği bir istemci uygulaması geliştirilir. Bu istemci *(Client App)*, kullanıcılardan gelen prompt'ları alır, bu prompt'lar için vektör hesaplaması yapar ve bilgi deposundan ilgili parçaları çekerek modelin muhakeme sürecine dahil eder *(Context Injection)*. Son aşamada modelin ürettiği çıktılar kullanıcıya döndürülür. Bu süreçte, modelin bilgi deposundan çektiği parçaların kalitesini ölçmek, hassas bilgilerin istemeden de olsa gönderilmesini engellemek, modelin bu parçaları nasıl kullandığını izlemek gibi önlemler alınabilir *(Guardrails)*. Bu sayede, RAG yaklaşımının avantajlarından yararlanırken ortaya çıkabilecek risklerin de önüne geçilebilir.
 
 Bu dersimizde bir önceki derste geliştirilen **python** uygulamasını baz alarak bir istemci chatbot yazmaya çalıştık. Text embedding ve dil modeli için yine local ortamda çalışan **LM Studio** ortamına yüklenen modelleri kullandık. Vektör veritabanı olarak da yine docker üzerinden ayağa kaldırdığımız **Qdrant**'ı tercih ettik. Amacımız istemci tarafındaki setup'ı tamamlayarak, kullanıcıların sorularını alıp, bu sorulara göre bilgi deposundan ilgili parçaları çekip, modelin muhakeme sürecine dahil edip çıktılar üretmesini sağlamaktı. Yerel dil modellerimiz düşük kalitede ve kaynak olarak sadece bir markdown dosyası kullandığımız için sorulara verilen cevapların kalitesini görmezden geldik.
@@ -67,6 +79,22 @@ python main.py --model "qwen/qwen3-14bs"
 RAG, yapay zeka modellerini bağlam kapsamında zenginleştirmenin yollarından sadece birisidir ve farklı türevleri vardır. Bu bölümde değerlendirdiğimiz klasik yaklaşım Vektör RAG olarak da bilinir. Bir diğer türü ise **Graph RAG** olarak geçmektedir. Diğer yandan yapay zeka ajanlarının bir RAG hattı ile ilişkilendirildiği **Agentic RAG** yaklaşımı da söz konusudur. Süre gelen gelişmeler düşünüldüğünde farklı mimari çözümlerin de ortaya çıkması muhtemeldir. Ancak tüm bu yaklaşımlarda temel odak noktası, dil modelinin bağlam *(context)* kapsamını zenginleştirerek daha kaliteli çıktılar üretmesini sağlamaktır.
 
 - Bknz: [Bölüm 11 - Klasik RAG, Graph RAG ve Knowledge Graph'ler](chapter-11.md#klasik-rag-graph-rag-ve-knowledge-graphler)
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Bir RAG uygulamasının başarısı, kaynak olarak kullanılan bilgi deposunun kalitesine ve doğru parçaların getirilebilmesine bağlıdır. Kaynak az ve modeller küçükse cevaplar da sınırlı kalabilir.
+- Plan modunda ajanın sorduğu sorular, prompt'ta belirsiz bıraktığımız kararları görünür hale getirir.
+- Hata çözümünde log içeriğini, hata mesajını ve kullanılan model gibi detayları birlikte vermek, modelin doğru teşhiste bulunmasını kolaylaştırır.
+- Sürümü sabitlenmemiş bağımlılılar *(dependencies)*, dün çalışan kodun bugün bozulmasına yol açabilir. Paketlerin API'leri zaman içinde değişir.
+- Sistem prompt'una "sadece bağlamdaki bilgiyi kullan" yazmak iyi bir başlangıçtır ama modelin bu talimata gerçekten uyduğu test edilmelidir.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Bağlam dışı sorular:** [`lesson08`](apps/lesson08/main.py) uygulamasındaki sistem prompt'u modelden yalnızca bağlamdaki bilgiyi kullanmasını ve kaynak dosya adını belirtmesini istiyor. İndekslediğiniz dokümanlarda cevabı olan ve olmayan ikişer soru hazırlayın. Model bağlamda olmayan sorular için bilmediğini söylüyor mu, yoksa bir cevap uyduruyor mu kontrol edin. Aynı denemeyi `TOP_K` değerini 1 ve 10 yaparak tekrarlayın ve sonuçları karşılaştırın.
+
+**Alıştırma 2 - Plan moduna farklı cevaplar vermek:** Bölümdeki prompt'u plan modunda yeni bir oturumda tekrar çalıştırın. Ajanın sorduğu sorulara bu kez farklı cevaplar verin *(örneğin konuşma geçmişini tutmayan ya da model adını sabit kodlayan bir istemci)*. Ortaya çıkan iki kodu iskelet yapısı ve kullanılabilirlik açısından karşılaştırın.
+
+**Alıştırma 3 - Bağımlılıkları sabitlemek:** Bu bölümde karşılaştığımız `'QdrantClient' object has no attribute 'search'` hatasının kök nedenini [`requirements.txt`](apps/lesson08/requirements.txt) dosyasındaki sürüm tanımıyla ilişkilendirmeyi deneyin. Çalışan ortamınızdaki paket sürümlerini sabitleyen bir `requirements.txt` içeriği hazırlayın. Hatayı çözerken ajanın sürüm sabitlemeyi önerip önermediğine dikkat edin.
 
 <!-- nav:bottom:start -->
 ---

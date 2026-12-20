@@ -6,6 +6,17 @@
 [← Bölüm 14](chapter-14.md#top) · [İçindekiler](README.md#top) · [Bölüm 16 →](chapter-16.md#top)
 <!-- nav:top:end -->
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- **Vibe Coding** ve **Agentic Coding** yaklaşımlarını temel döngü, insan katılımı, bağlam yönetimi ve hedef çıktı açısından **karşılaştırabilmeli**,
+- Bir görevin risk düzeyine bakarak hangi yaklaşımın uygun olduğuna gerekçeli bir **karar verebilmeli**,
+- Alt ajanların *(sub-agents)* ve odaklanmış bağlamın *(focused context)* neden kullanıldığını **açıklayabilmeli**,
+- Ajan özerkliği arttığında gereken beş kontrol mekanizmasını *(test, yönetişim, gözlemlenebilirlik, geri alma, korkuluklar)* kendi projemizde nasıl uygulayacağımızı **tasarlayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 05](chapter-05.md#top) *(teknik borç)*, [Bölüm 09](chapter-09.md#top) *(bağlam yönetimi)*, [Bölüm 14](chapter-14.md#top) *(custom agent ve alt ajan tanımları)*. Alıştırmalar için bir kodlama ajanı ve dönem projesi reposu.
+
 Yapay zekanın yazılım geliştirme süreçlerine dahil olmasıyla birlikte geliştiricilerin verimliliği ciddi oranda arttı. Ancak bu hız artışı; kod kalitesi, güvenlik ve geliştiricilerin kendi teknik becerilerini kaybetme endişesi gibi yeni tartışmaları da beraberinde getirdi. Andrej Karpathy'nin 2025 başlarında literatüre kazandırdığı **Vibe Coding** kavramı, kodlama bilmeyenlerin bile hızla uygulama geliştirebileceği fikrini popülerleştirdi. Ancak unutmamalıyız ki her yazılım geliştirme süreci aynı değildir. Yapay zeka destekli doğru geliştirme pratiğini seçebilmek için **Vibe Coding** ve **Agentic Coding** yaklaşımlarını, iş akışlarını ve güvenlik dinamiklerini net bir şekilde anlamamız gerekir.
 
 Önceki bölümlerde RAG, MCP, custom agent ve skill gibi araçları tek tek ele aldık. Bu bölümde bir adım geri çekilip şu soruya odaklanacağız: Bu araçları hangi yaklaşımla ve hangi disiplinle kullanıyoruz?
@@ -67,7 +78,11 @@ Ajanların kod okuma/yazma, terminal komutları çalıştırma ve sistem araçla
 
 > Dönem projelerinde de [Ders Rehberi](course-guide.md)'nde belirtildiği gibi Vibe Coding pratiklerinden ziyade Agentic Engineering yaklaşımını benimsememiz beklenir. Prototipi hızla çıkarmak için Vibe Coding'den yararlanabiliriz ancak teslim edilen kodun her satırını açıklayabilmemiz gerekir.
 
-### Bu bölümden çıkarılması gereken dersler
+## Örnek Senaryo 1 (Agentic Coding)
+
+![Agentic Coding Scenario 1](./images/agentic_scenario_1.png)
+
+## Bu Bölümden Çıkarılacak Dersler
 
 - Vibe Coding ve Agentic Coding birbirinin rakibi değil, farklı risk seviyelerine uygun iki araçtır. Seçimi görevin riski belirler.
 - Vibe Coding çıktısı bir **taslaktır**. Canlı ortama gitmeden önce inceleme, test ve yeniden yapılandırmadan geçmelidir.
@@ -75,11 +90,31 @@ Ajanların kod okuma/yazma, terminal komutları çalıştırma ve sistem araçla
 - Ajanın özerkliği arttıkça test, yönetişim, gözlemlenebilirlik, geri alma ve korkuluk mekanizmaları opsiyonel olmaktan çıkar.
 - Yapay zeka araçlarını kullanmaktan çekinmek yerine görevin riskine uygun yaklaşımı seçmek ve **üretilen kodu açıklayabilen kişi olmaya devam etmek**, modern yazılım geliştirmenin anahtarıdır.
 
-Kaynak: IBM Technology, *Vibe Coding vs Agentic Coding: Which Should You Use?*, Grace Ableidinger, 2026
+## Alıştırmalar
 
-## Örnek Senaryo 1 (Agentic Coding)
+**Alıştırma 1 - Aynı işi iki yoldan yapmak:** Dönem projenizden küçük bir özellik seçin *(örneğin bir listeye filtre eklemek)*. Özelliği önce Vibe Coding ile geliştirin: tek bir prompt verin, kodu incelemeden çalışıp çalışmadığına bakın. Ardından değişiklikleri geri alıp aynı özelliği Agentic Coding akışıyla geliştirin. İki denemeyi harcanan süre, değişen dosya sayısı, yazılan test ve üretilen kodu satır satır açıklayabilme açısından karşılaştırmaya çalışın.
 
-![Agentic Coding Scenario 1](./images/agentic_scenario_1.png)
+```text
+Bu özelliği geliştirmeden önce kod tabanını incele ve bir plan çıkar.
+- Değiştireceğin dosyaları ve nedenlerini listele.
+- Planı onaylamam için bekle.
+- Onaydan sonra değişiklikleri küçük adımlarla uygula ve her adımda testleri çalıştır.
+- Sonunda neyi neden yaptığını ve hangi riskleri gördüğünü özetle.
+```
+
+**Alıştırma 2 - Görevleri sınıflandırmak:** Aşağıdaki görevlerin her biri için hangi yaklaşımı seçeceğinizi ve beş kontrol mekanizmasından hangilerinin zorunlu hale geldiğini bir tablo ile göstermeyi deneyin.
+
+- Bir değişkenin adını tüm projede değiştirmek
+- Ürün detay sayfası için yeni bir arayüz denemesi yapmak
+- Canlı veritabanındaki bir tabloya yeni bir kolon eklemek
+- Ödeme sağlayıcısının SDK sürümünü yükseltmek
+- Hafta sonu hackathon'u için bir demo hazırlamak
+
+**Alıştırma 3 - Bir korkuluk tanımlamak:** [Bölüm 14](chapter-14.md#top)'teki custom agent yapısını kullanarak dönem projeniz için yalnızca testleri çalıştırıp sonucu raporlayan bir alt ajan tanımlayın. Ajanın hangi araçlara erişebildiğini frontmatter içinde kısıtlayın ve bu kısıtın hangi riski azalttığını bir cümleyle açıklayın.
+
+## Kaynaklar
+
+- IBM Technology, *Vibe Coding vs Agentic Coding: Which Should You Use?*, Grace Ableidinger, 2026
 
 <!-- nav:bottom:start -->
 ---

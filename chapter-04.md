@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`lesson02/error-handling`](apps/lesson02/error-handling/) *(Rust ve Python sipariş servisleri, Prometheus, Loki ve Alloy)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Hataları doğrulama, iş kuralı, geçici altyapı ve programlama hatası olarak **sınıflandırabilmeli** ve her biri için uygun HTTP yanıtını ve log seviyesini **seçebilmeli**,
+- Exception, error value, tip sistemi ve *let it crash* hata yönetimi modellerini **karşılaştırabilmeli**,
+- Geliştirme ve üretim ortamlarında loglama ve hata raporlama ihtiyaçlarının farkını **açıklayabilmeli**,
+- Yapısal loglar, `request_id`, metrikler ve alarmlarla bir hatanın izini Loki, Prometheus ve Grafana gibi araçlar üzerinden **izleyebilmeli**,
+- Yapay zeka ajanının ürettiği hata yönetimi kodunun hatayı düzeltip düzeltmediğini, gizleyip gizlemediğini **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 03](chapter-03.md#top) *(istisna yönetimi, call stack ve Docker)*. Uygulama için Docker ve docker compose, trafik betiğini çalıştırmak için Python 3.
+
 Yazılım uygulamalarında hata yönetimi sadece .Net ve Java dillerinde olduğu gibi Exception yönetiminden ibaret değildir. Bu bölümde, farklı dillerde ve platformlarda hata yönetimi, loglama ve izleme konularına yer veriliyor. Hata yönetimi *(Error Handling)* konusundaki yanılgılardan birisi tüm hataların aynı şekilde ele alınması gerektiği düşüncesidir. Örneğin bir kullanıcının yanlış girdiği form alanı sonucu oluşan hata ile bir dizinin sınırlarının dışına çıkılması sonucu oluşan hata aynı kategoride değerlendirilmemelidir. Bu anlamda aşağıdaki tabloyu bilgi amaçlı kullanabiliriz.
 
 | **Kategori** | **Örnek** | **Kimin Hatası?** | **Ne Yapmalı?** |
@@ -186,12 +198,30 @@ AppError::Validation dönen bir düzeltme öner. Düzeltme için bir unit test d
 
 Yapısal loglar ve `request_id` sayesindeki yapay zeka modellerine tek bir isteğin tüm hikayesini verebiliriz.
 
-## Dikkat edilmesi gerekenler
+## Bu Bölümden Çıkarılacak Dersler
 
+- Her hata aynı değildir. Beklenen hatalar tip sistemi veya exception hiyerarşisi ile modellenir, beklenmeyen hatalar ise gözlemlenebilirlik ile yakalanır.
+- Her `4xx` durumunu `Error` seviyesinde loglamak gerçek hataların fark edilmesini zorlaştırır.
+- Stack trace, SQL sorgusu ve dosya yolu gibi bilgiler loglara yazılır ama istemciye asla gönderilmez. İstemciye genel bir mesaj ve `request_id` vermek yeterlidir.
 - Yapay zeka ajanları, "hata vermesin" yönündeki isteklere sıklıkla **her şeyi `try/except Exception: pass` ile sarmalayarak** veya `unwrap_or_default()` ile hatayı sessizce yutarak cevap verebilir. Bu yaklaşım hatayı düzeltmek değil gizlemektir. Üretilen kodu mutlaka gözden geçirin ve hataların doğru şekilde ele alındığından emin olun.
 - Üretim loglarını bir yapay zeka aracına yapıştırmadan önce içinde **kişisel veri, token, parola** olmadığından emin olun *([Bölüm 19 - Güvenlik](chapter-19.md#top))*.
 - Modelden hata yollarını kapsayan testler üretmesini isteyin *(Negative path testing)*. Bu sayede yazılımın geçersiz verilerle, hatalı kullanıcı eylemleriyle veya beklenmeyen durumlarla karşılaştığında nasıl davrandığını test edebilirsiniz.
 - Bu kurallar bir projede kalıcı hale getirilecekse, [Bölüm 14](chapter-14.md#top)'te ele alınan `custom agent / skill` veya proje talimat dosyalarına *(`copilot-instructions.md`, `CLAUDE.md` vb.)* yazılabilir. Örneğin: *"Handler'larda try/catch kullanma, AppError döndür. 4xx durumlarını WARN olarak logla."*
+
+## Alıştırmalar
+
+**Alıştırma 1 - Hatayı sınıflandırmak:** Aşağıdaki durumların her biri için hata kategorisini, istemciye dönülecek HTTP durum kodunu ve log seviyesini bir tabloda göstermeye çalışın. Alarm çalıştırılması gereken durumları ayrıca işaretleyin.
+
+- Kullanıcı sipariş miktarı alanına `-3` girdi.
+- Sipariş edilen ürünün stoğu bitti.
+- Ödeme servisi üç denemenin üçünde de zaman aşımına uğradı.
+- Boş gelen bir listenin ilk elemanına erişilmeye çalışıldı.
+- Kullanıcı var olmayan bir sipariş numarasını sorguladı.
+- Veritabanı bağlantı havuzu *(connection pool)* doldu.
+
+**Alıştırma 2 - "Hata vermesin" tuzağı:** Python servisindeki [`/debug/bug`](apps/lesson02/error-handling/python-order-service/app/main.py) endpoint'i, kampanya kodunu sayıya çevirmeye çalıştığı için bilerek hatalı bırakılmıştır. Bir kodlama ajanına *"Bu endpoint 500 hatası vermesin"* komutunu verin ve ürettiği çözümü inceleyin. Ajan hatayı mı düzeltti, yoksa sessizce yutulmasına mı neden oldu? Ardından aynı işi bölümdeki prompt örneğinde olduğu gibi bağlam vererek isteyin ve iki çözümü birbiriyle karşılaştırın. Mevcut testlerin bu endpoint'ten neden 500 beklediğini de tartışın.
+
+**Alıştırma 3 - Bir isteğin izini sürmek *(tracing)*:** Ortamı ayağa kaldırıp `traffic.py` ile sanal trafik üretin. Grafana **Explore** ekranında 503 dönen bir ödeme isteği bulun ve `request_id` değeri ile o isteğe ait tüm log satırlarını **LogQL** kullanarak listelemeyi deneyin. Bu satırları bir yapay zeka asistanına analiz ettirmeden önce içlerinde **paylaşılmaması** gereken bir bilgi olup olmadığını kontrol edin.
 
 <!-- nav:bottom:start -->
 ---

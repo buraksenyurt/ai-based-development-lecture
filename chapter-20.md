@@ -6,6 +6,17 @@
 [← Bölüm 19](chapter-19.md#top) · [İçindekiler](README.md#top)
 <!-- nav:top:end -->
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Anti-pattern kavramını ve yapay zeka destekli geliştirmede neden yeniden önem kazandığını **açıklayabilmeli**,
+- Golden Prompt Hammer, Haystack Prompting, Groundhog Day Prompting, Gold-Plated Inference, Echo Chamber Review ve Laptop Lock-in anti-pattern'lerini **tanıyabilmeli**,
+- Hangi işin modele, hangi işin bir betiğe ya da araca bırakılması gerektiğine **karar verebilmeli**,
+- Her anti-pattern için uygun alternatif yaklaşımı kendi projemizde **uygulayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 14](chapter-14.md#top) *(custom agent ve skill)*, [Bölüm 16](chapter-16.md#top) *(döngü mühendisliği)* ve [Bölüm 17](chapter-17.md#top) *(token izleme)*. Uygulama için Python ve bir kodlama ajanı.
+
 Anti-Patterns kavramı yazılım geliştirme süreçlerinde sıkça karşılaşılan ve genellikle olumsuz sonuçlar doğuran tasarım veya uygulama yaklaşımlarını ifade eder. Terimi 1995’ de Andrew Koenig’ in Journal of Object Oriented Programming'de yayınlanan C++ köşesindeki **Patterns and AntiPatterns** makalesinde şu şekilde tanımlanmıştır;
 
 > AntiPattern is just like pattern, except that instead of solution it gives something that looks superficially like a solution, but isn't one. (Koenig, 1995)
@@ -158,6 +169,31 @@ Elbette bu yaklaşımda da dikkat edilmesi gereken tarafları vardır;
 - Ajana verilen repo ve gizli anahtar *(secret)* erişimleri en az yetki prensibine göre sınırlandırılmalıdır *(bkz. [Bölüm 19](chapter-19.md#top))*.
 - Bazı özellikler önizleme aşamasındadır veya kullanılan abonelik planına bağlıdır.
 - İşin buluta taşınması gözden geçirme sorumluluğunu ortadan kaldırmaz. Telefondan onaylanıp incelenmeden birleştirilen pull request'ler, insanın döngüde yalnızca göstermelik olarak yer aldığı *(human-in-the-loop theater)* bir sürece dönüşür.
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Girdisinin yapısı her seferinde aynı olan tekrarlayan işler modele değil, modelin bir kez yazdığı ve bizim test ettiğimiz betiklere bırakılmalıdır.
+- Bağlama eklenen her ilgisiz satır hem maliyeti artırır hem de modelin dikkatini dağıtır. Bağlamı hazırlamadan önce filtrelemek gerekir.
+- Değişmeyen talimatlar versiyonlanan talimat dosyalarına, tekrar eden iş akışları skill'lere taşınmalıdır. Bu dosyalar da bakım gerektiren birer koddur.
+- Model seçimi işin zorluğuna göre yapılmalıdır. Her iş için en büyük model israftır, zor bir iş için küçük model ise daha pahalıya patlayabilir.
+- Bir işi yapan ile onaylayan aynı göz olmamalıdır. Gözden geçirme yeni bir oturumda, farklı bir modelle ya da nesnel araçlarla yapılmalıdır.
+- İşin bulut ortamına taşınması gözden geçirme sorumluluğunu ortadan kaldırmaz.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Anti-pattern'i tanımak:** Aşağıdaki durumların her birinde hangi anti-pattern'in yaşandığını ve bunun yerine ne yapılması gerektiğini belirtmeye çalışın.
+
+- Her sabah ajana CI raporundaki başarısız test sayısını okutup bir özet hazırlatmak
+- Bir metodun neden yavaş çalıştığını sormak için beş bin satırlık bir sınıfı ve tüm log dosyasını sohbete eklemek
+- Ajanın yazdığı bir fonksiyonu aynı oturumda yine aynı ajana *"doğru mu?"* diye sormak
+- Commit mesajı yazdırmak için en büyük modeli en yüksek düşünme seviyesinde kullanmak
+- Her yeni oturuma proje kurallarını aynı paragrafı yapıştırarak başlamak
+
+**Alıştırma 2 - Betik mi, prompt mu?:** Bölümdeki `coverage_gate.py` betiğine benzer şekilde, dönem projenizde sürekli tekrarlanan ve girdisi yapılandırılmış bir işi seçin. Bu işi önce üç kez ajana yaptırın ve sonuçları kaydedin. Ardından ajana işi yapan bir betik yazdırın, betiği test edin ve iki yaklaşımı tutarlılık, süre ve maliyet açısından karşılaştırın.
+
+**Alıştırma 3 - Echo Chamber'dan çıkmak:** Ajana bir tarih aralığı hesaplaması yapan fonksiyonu ve testlerini yazdırın ve aynı oturumda kodu gözden geçirmesini isteyin. Ardından aynı kodu yeni bir oturumda ya da farklı bir modelle gözden geçirtin. İki gözden geçirme arasında bulunan sorunlar açısından fark var mı? Testlerin gücünü bir mutation testing aracıyla ölçmeyi deneyin.
+
+**Alıştırma 4 - Kendi talimat dosyanız:** Dönem projeniz için bölümdeki örneğe benzer bir `AGENTS.md` dosyası yazın. Her oturumda tekrar ettiğiniz talimatları buraya taşıyın ve bir hafta boyunca bu dosyayla çalışın. Hafta sonunda dosyaya eklemeniz ya da çıkarmanız gereken kuralların neler olabileceğini bulmaya çalışın.
 
 <!-- nav:bottom:start -->
 ---

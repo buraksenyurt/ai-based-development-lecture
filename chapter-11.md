@@ -6,6 +6,17 @@
 [← Bölüm 10](chapter-10.md#top) · [İçindekiler](README.md#top) · [Bölüm 12 →](chapter-12.md#top)
 <!-- nav:top:end -->
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Klasik *(vektör)* RAG yaklaşımının parçalar arasındaki ilişkileri kurmakta neden zorlandığını **açıklayabilmeli**,
+- Klasik RAG ile **Graph RAG**'i çalışma prensibi, açıklanabilirlik, maliyet ve ölçeklenebilirlik açısından **karşılaştırabilmeli**,
+- **RAG**, **CAG** ve **KAG** yaklaşımlarının hangi senaryolara uygun olduğunu **ayırt edebilmeli**,
+- Bir bilgi kümesinin boyutuna, değişim sıklığına ve soruların yapısına bakarak uygun yöntemi **seçebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 09](chapter-09.md#top) ve [Bölüm 10](chapter-10.md#top) *(vektör RAG ve bağlam yönetimi)*.
+
 ## Klasik RAG, Graph RAG ve Knowledge Graph'ler
 
 Klasik RAG *(Retreival-Augmented Generation)* vektör RAG olarak da bilinir. Bu mimari yaklaşım büyük hamicli ve yapılandırılmamış metinleri anlamsak benzerliklerine göre taramak, belge kümeleri içinde konuya dair hızlı arama yapmak gibi görevler için biçilmiş kaftandır. Verinin modellemesi, sisteme veri alımı *(data ingestion)* donanımsal ve mantıksal olarak görece daha basittir. Örneğin kaynaklardaki metinler belirlenen boyutlarda *(100, 500, 1000 token gibi)* parçalara böülünür, embedding modelleri aracılığıyla çok boyutlu vektör karşılıkları çıkarılır ve bir vektör veritabanında indekslenerek kaydedilir. Kullanıcı bir soru sorduğunda, bu sorunun da vektör değeri hesaplanır ve veritabanındaki vektörler arasında matematiksel mesafe ölçümleri yapılarak en yakın metin blokları geri çağrılır *(retreival aşaması)* Bu sistemi **FAQ *(Frequently Asking Question)*** gibi sık güncellenen ya da yüzeysel doküman içi bilgi bulma senaryolarında tercih edebiliriz.
@@ -49,6 +60,27 @@ Buradaki yaklaşımlar zaman içerisinde değişikliğe uğrayabilir veya tamame
 | **Veri değişim sıklığı** | Sık değişebilir `[3]` | Görece statik | Orta *(Graph güncelleme maliyeti vardır)* |
 | **Çok adımlı sorularda başarım** | Zayıf `[5]` | Ortalama ve üstü | Güçlü `[3]` |
 | **Kurulum karmaşıklığı** | Kolay | Basit `[2]` | Zor |
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Klasik RAG parçaları birbirinden bağımsız ele alır. Bu yüzden farklı dokümanlara dağılmış ama birbiriyle ilişkili bilgileri birleştirmekte zorlanabilir.
+- Graph RAG, açıklanabilirliğin kritik olduğu regüle alanlarda öne çıkar ama veriyi yapılandırmanın başlangıç maliyeti yüksektir.
+- Bilgi kümesi context penceresine sığıyor ve görece statikse CAG ile retrieval hatalarından tamamen kurtulmak mümkün olabilir.
+- KAG çok adımlı ve uzmanlık gerektiren sorularda güçlüdür ama kurulumu zor ve bakımı maliyeti yüksek olabilir.
+- Bu alan hızla değişmektedir. Bir yaklaşımı seçmeden önce verinin boyutuna, değişim sıklığına ve soruların yapısına bakmak gerekir.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Senaryoya göre yöntem seçmek:** Aşağıdaki senaryolar için RAG, CAG, KAG veya Graph RAG yaklaşımlarından hangisini önereceğinizi bölümdeki karar tablosuna dayanarak bulmaya çalışın.
+
+- Bu dersin müfredatı hakkında öğrencilerin sorularını cevaplayan bir asistan
+- On binlerce müşteri destek kaydı üzerinde arama yapan bir uygulama
+- İlaç etkileşimlerini sorgulayan bir klinik destek sistemi
+- Tek bir ihale şartnamesini analiz eden bir asistan
+
+**Alıştırma 2 - İlişkiyi kaçıran RAG:** Bölümdeki Semantic Kernel ve yerel LLM örneğine benzer şekilde, aynı projeyi anlatan ama proje adı yalnızca birinde geçen üç kısa doküman yazın. Bu dokümanları [Bölüm 09](chapter-09.md#top)'daki araçla indeksleyip [Bölüm 10](chapter-10.md#top)'daki chatbot'a iki dokümandaki bilgiyi birleştirmeyi gerektiren bir soru sorun. Ardından aynı dokümanlar için entity ve aralarındaki ilişkileri içeren basit bir bilgi grafiğini *(düğümler ve kenarlar)* bir yapay zeka asistanına çıkarttırmayı deneyin. Graph, RAG'ın kaçırdığı ilişkiyi yakalıyor mu kontrol edin.
+
+## Kaynaklar
 
 1. Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., … Kiela, D. (2020). Retrieval-augmented generation for knowledge-intensive NLP tasks. Advances in Neural Information Processing Systems, 33, 9459–9474. arXiv:2005.11401
 2. Chan, B. J., Chen, C.-T., Cheng, J.-H., & Huang, H.-H. (2025). Don’t do RAG: When cache-augmented generation is all you need for knowledge tasks. Companion Proceedings of the ACM Web Conference 2025 (WWW ‘25). `https://doi.org/10.1145/3701716.3715490` (arXiv:2412.15605)

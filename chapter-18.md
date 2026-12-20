@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`Lesson11/LoRA`](apps/Lesson11/LoRA/), [`Lesson11/LoRA2`](apps/Lesson11/LoRA2/) *(Steam oyunları veri seti)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- **LoRA** tekniğinin bir modelin tamamını yeniden eğitmekten farkını **açıklayabilmeli**,
+- Bulut tabanlı bir GPU ortamında CUDA ve PyTorch sürüm uyumunu sağlayarak bir eğitim betiğini **çalıştırabilmeli**,
+- Eğitilen modeli **GGUF** formatına dönüştürüp LM Studio'da **test edebilmeli**,
+- Veri setinin boyutunun ve kalitesinin eğitim sonucuna etkisini **değerlendirebilmeli**,
+- Bir ihtiyaç için fine-tuning mi yoksa RAG mı tercih edileceğine **karar verebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 10](chapter-10.md#top) *(RAG)* ve [Bölüm 14](chapter-14.md#top) *(fine-tuning ile diğer tekniklerin karşılaştırması)*. Uygulama için Python, NVIDIA GPU'lu bir ortam *(RunPod, Google Colab vb, ücretli olabilir)* ve LM Studio.
+
 Yapay zeka modellerini yeniden eğitmen yerine, çok daha az parametre ekleyerek yeni özellikler kazandırmak için kullanılan Fine Tuning tekniklerinden birisi de **LoRA (Low-Rank Adaptation)**'dır. LoRA, modelin ağırlıklarını değiştirmek yerine, modelin belirli katmanlarına düşük dereceli matrisler ekleyerek yeni görevlere adapte olmasını sağlar. Çalışma mantığı basittir; ana modelin ağırlıkları tamamen dondurulur ve düşük dereceli ek matrisler eklenir ve sadece bu ek matrisler eğitilir. Bu teknik belli avantajlar sağlar; modelin fiziksel boyutu ve eğitim süresi önemli ölçüde azalır, aynı zamanda ana modelin genel yetenekleri korunur. LoRA, özellikle büyük dil modelleri için etkili bir yöntemdir ve belirli görevler veya domainler için hızlı ve verimli bir şekilde özelleştirme imkanı sunar.
 
 Yerel bilgisayarda LoRA tekniğine göre çalışmak için yine de NVIDIA tabanlı iyi bir GPU'ya sahip olmak gerekebilir. Zira [NVIDIA Cuda Toolkit](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html) gereklidir. Ancak alternatif bir yöntem olarak bulut tabanlı GPU hizmetlerinden yararlanmak da mümkündür. Örneğin [Google Colab](https://colab.research.google.com/), [Kaggle](https://www.kaggle.com/) veya [RunPod.ai](https://www.runpod.io/) gibi platformlar, LoRA tabanlı model özelleştirme işlemlerini gerçekleştirmek için kullanılabilir. Krikik noktalardan birisi model eğitimi için iyi bir veri setine sahip olmaktır.
@@ -109,6 +121,22 @@ Aynı soruyu tekrar sorduğumuzda çok daha yakın bir cevap da alabiliriz.
 ![LoRA Runtime 04](./images/LoraRuntime_04.png)
 
 Bu bize kullanılan veri seti ve seçilen alt modelin eğitimi ne kadar etkilediğini gösterir. Daha iyi bir sonuç almak için daha geniş ve kaliteli bir veri seti ile daha uzun süreli bir eğitim yapmak gerekebilir.
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- LoRA ana model ağırlıklarını dondurur ve yalnızca küçük adaptör matrislerini eğitir. Bu sayede fine-tuning çok daha az kaynakla yapılabilir.
+- GPU ortamlarında en sık karşılaşılan sorun sürüm uyumsuzluğudur. Sürücünün desteklediği CUDA sürümü ile PyTorch'un derlendiği sürüm uyumlu olmalıdır.
+- Küçük ve sınırlı bir veri setiyle eğitilen model aynı soruya farklı ve tutarsız cevaplar verebilir.
+- Sık değişen bilgileri modele öğretmek yerine RAG ile sunmak genellikle daha ucuz ve daha kolay güncellenebilir bir çözümdür. Fine-tuning daha çok bir davranışı, üslubu ya da formatı öğretmek için uygundur.
+- Bulut GPU kaynakları çoğunlukla ücretlidir. Deneme bittiğinde pod'ları kapatmayı unutmamak gerekir.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Veri setini incelemek:** [`dataSet.json`](apps/Lesson11/LoRA/dataSet.json) dosyası 100 soru-cevap çiftinden oluşuyor ve geçme kriterleri bunlardan yalnızca birkaçında farklı soru kalıplarıyla geçiyor. Modelin bu soruya tutarsız cevap vermesini veri setinin yapısıyla ilişkilendirin. Daha tutarlı bir sonuç için veri setinde neleri değiştirirdiniz?
+
+**Alıştırma 2 - RAG mı, LoRA mı?:** Bu dersle ilgili beş soru hazırlayın. Aynı soruları LoRA ile eğitilmiş modele ve ders dokümanlarını indekslediğiniz [Bölüm 10](chapter-10.md#top)'daki RAG chatbot'una sorun. Hangisi daha doğru ve tutarlı cevaplar veriyor analiz edin. Ders içeriği değiştiğinde hangisini güncellemek daha kolay olurdu?
+
+**Alıştırma 3 - İki veri setini karşılaştırmak:** [`LoRA`](apps/Lesson11/LoRA/) örneğindeki elle yazılmış veri seti ile [`LoRA2`](apps/Lesson11/LoRA2/) örneğinde Hugging Face'teki Steam veri setinden programatik olarak üretilen soru-cevap çiftlerini karşılaştırın. Veri setini programatik olarak üretmenin avantajları ve riskleri neler olabilir araştırın.
 
 <!-- nav:bottom:start -->
 ---

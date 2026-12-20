@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`lesson07`](apps/lesson07/) *(doküman embedding aracı, LM Studio ve Qdrant)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Prompt, bağlam *(context)* ve bağlam penceresi kavramlarını **açıklayabilmeli**,
+- **RAG** yaklaşımında embedding, parçalama *(chunking)* ve vektör veritabanının rolünü **açıklayabilmeli**,
+- Kosinüs benzerliği ile Öklid mesafesi arasındaki farkı **karşılaştırabilmeli**,
+- Bir senaryo için Context, CAG, RAG ve MCP yöntemlerinden uygun olanı **seçebilmeli**,
+- Yerel bir embedding modeli ve Qdrant ile dokümanları vektör veritabanına nasıl aktarabileceğimizi **anlayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 01](chapter-01.md#top) *(embedding ve RAG kavramları)*. Uygulama için Python 3.10 veya üstü, LM Studio ve Docker ile çalışan bir Qdrant servisi.
+
 Yapay zeka tabanlı süreçlerde klasik akış aşağıdaki şekilde görüldüğü gibidir. Kullanıcılar bir **prompt** hazırlar ve yapay zeka modeline gönderirler. Model, verilen prompt'a göre bir çıktı üretir ve bu çıktı kullanıcıya geri döner. Günümüz yapay zeka modellerinin çoğu ön tarafta bir arayüz sağlar. Bu, basit bir chat penceresi olabileceği gibi geliştirme ortamındaki bir eklenti de olabilir. Tüm bu araçlar, kullanıcı ve yapay zeka dil modeli arasındaki oturum *(session)* sırasında sürece farklı materyallerin eklenmesine de olanak tanır. **Context** olarak da ifade edebileceğimiz bu bölümde yardımcı belgeler prompt ile birlikte dil modeline ulaşır.
 
 ![RAG 00](./images/day07_00.png)
@@ -58,6 +70,34 @@ Create a new terminal application written in Python. The purpose of this app is;
 ```
 
 > Vektör veritabanını ve içerdiği koleksiyonları incelemek için `http://localhost:6333/dashboard/#/collections` adresine gidilebilir. Burada koleksiyonun içeriği, her bir parçanın hangi dokümana ait olduğu, vektörlerin boyutları vb. bilgilere erişilebilir. Ayrıca görsel graph diagramları ile parçaların birbirleriyle olan ilişkileri de incelenebilir.
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Modelin ürettiği çıktının kalitesi, ona verdiğimiz bağlamın kalitesine doğrudan bağlıdır.
+- RAG'da başarıyı belirleyen yalnızca dil modeli değildir. Embedding modeli ve parçalama stratejisi de en az onun kadar önemlidir.
+- Vektörel olarak yakın bulunan parçalar her zaman doğru cevabı içermez. Gerektiğinde re-ranking gibi ek adımlarla sonuçlar yeniden sıralanmalıdır.
+- Context, CAG, RAG ve MCP birbirinin rakibi değildir. Verinin büyüklüğüne, ne sıklıkla değiştiğine ve maliyete göre doğru yöntem seçilmelidir.
+- Bilgi deposundan modele giden parçalar hassas veri içerebilir. Guardrail mekanizmaları bu riski azaltmak için kullanılır.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Parçalama stratejisini değiştirmek:** [`lesson07`](apps/lesson07/main.py) uygulamasında parça boyutu `CHUNK_SIZE = 500` karakter, örtüşme `CHUNK_OVERLAP = 50` karakter olarak tanımlıdır. Aynı doküman setini önce 200, sonra 1000 karakterlik parçalarla ayrı koleksiyonlara aktarın. **Qdrant** dashboard üzerinden parça sayılarını ve örnek parçaları karşılaştırmaya çalışın. Bir cümlenin ortasından bölünen parçalar arama sonuçlarını nasıl etkileyebilir tartışın.
+
+**Alıştırma 2 - Benzerliği ölçmek:** Bölümdeki tuz ve biber örneğinden yola çıkarak birbirine anlamca yakın ve uzak beş cümle yazın *(örneğin "Yemeğe biraz tuz ekledim" ve "Tuz Gölü'nü gezdik")*. LM Studio'daki embedding modeliyle bu cümlelerin vektörlerini alıp aralarındaki kosinüs benzerliğini hesaplayan küçük bir betiği bir yapay zeka asistanına yazdırmayı deneyin. Sonuçlar değerlendirin.
+
+```text
+LM Studio üzerinde http://127.0.0.1:1234 adresinde çalışan text-embedding-embeddinggemma-300m modelini kullanan bir Python betiği yaz.
+- Aşağıdaki cümlelerin embedding vektörlerini al.
+- Tüm cümle çiftleri için kosinüs benzerliğini hesapla ve bir tablo olarak yazdır.
+- Ek bir kütüphane kullanmadan hesaplamayı kendin yap ve formülü yorum satırında açıkla.
+```
+
+**Alıştırma 3 - Doğru yöntemi seçmek:** Aşağıdaki senaryoların her biri için Context, CAG, RAG ve MCP yöntemlerinden hangisini tercih edeceğinizi gerekçelendirerek belirtmeyi deneyin.
+
+- Bir sözleşmenin üç sayfalık ekini özetlemek
+- Şirketin her gün yeni maddeler eklenen destek bilgi bankasında arama yapmak
+- Bir siparişin depodaki anlık stok durumunu sorgulamak
+- Yılda bir kez güncellenen, yüzlerce sayfalık bir mevzuatla ilgili sorular sormak
 
 <!-- nav:bottom:start -->
 ---

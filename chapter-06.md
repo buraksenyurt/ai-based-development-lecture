@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`lesson04`](apps/lesson04/) *(DeppoApp ve test projeleri)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Test piramidindeki katmanları ve her katmanın amacını **açıklayabilmeli**,
+- Birim test ile entegrasyon testi arasındaki farkı **ayırt edebilmeli**,
+- **xUnit** ve **Moq** ile bir .NET projesi için test **yazabilmeli**,
+- **TDD *(Test Driven Development)*** döngüsünün temel adımlarını **uygulayabilmeli**,
+- Yapay zeka araçlarının ürettiği testlerin gerçekten anlamlı olup olmadığını **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 05](chapter-05.md#top) *(arayüzler ve dependency inversion)*. Uygulama için .NET SDK.
+
 ![Day 04](./images/day04_00.png)
 
 Yazılım geliştirme süreçlerinde testin önemli bir yeri vardır. Yazılan kodun beklentiler doğrultusunda çalıştığından emin olmak, hataları erken aşamada tespit etmek ve düzeltmek, kodun bakımını kolaylaştırmak gibi birçok avantaj sunar. Kodun kalitesinin artırılması açısından da biçilmiş kaftandır. Özellikle yapay zeka araçlarını veya metodolojilerini kullanarak kod üretirken, çıktıların beklediğimiz şekilde olduğundan emin olmak için de testlere başvurabiliriz. Günümüz yapay zeka asistanları koda bakarak eksik testleri yazabilmekte, var olan testleri analiz ederek kodun hangi bölümlerinin yeterince test edilmediğini tespit edebilmektedir. Ancak bu şekilde ilerliyor olsak da mutlaka yazılan testlerin anlamlı olup olmadığını gözden geçirmeliyiz.
@@ -60,6 +72,21 @@ Araştırılabilecek diğer kavramlar:
 - Behavior Driven Development (BDD)
 - User Acceptance Testing (UAT)
 - Test Containers
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Testler kodun beklendiği gibi çalıştığını gösterdiği gibi yapay zekanın ürettiği çıktıyı doğrulamanın da en güvenilir yollarından birisidir.
+- Bir testin adı değil, neyi doğruladığı önemlidir. Gerçek bağımlılıklar mock'landığında yazılan test bir birim testidir.
+- Yapay zekanın yazdığı testler sayıca çok olabilir ama her biri gerçekten bir iş kuralını mı doğruluyor, yoksa uygulamayı mı tekrar ediyor diye bakmak gerekir.
+- Test tek başına yazılımın kalitesini ölçemez. Statik kod analizi, code review ve pair programming gibi pratiklerle birlikte anlam kazanır.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Bu gerçekten bir entegrasyon testi mi?:** Bölümdeki ikinci prompt ajandan bir entegrasyon testi yazmasını ama gerçek veritabanını **Moq** paketi ile taklit etmesini istiyor. Üretilen [`ProductServiceTests`](apps/lesson04/DeppoApp.Application.Tests/ProductServiceTests.cs) sınıfını inceleyin. Bu testler hangi katmanı doğruluyor? Gerçek bir entegrasyon testi için neyin değişmesi gerekir? Prompt'u testin türüyle tutarlı olacak şekilde yeniden yazın.
+
+**Alıştırma 2 - TDD ile yeni bir iş kuralı:** `Product` sınıfına *"Stok sayısı 5'in altına düştüğünde ürün kritik stok olarak işaretlenir"* kuralını TDD tekniği ile eklemeyi deneyin. Önce başarısız olan birim testi yazın, ardından testi geçiren en basit kodu ekleyin ve son olarak kodu iyileştirin. Aynı kuralı bir de doğrudan ajana yazdırın ve iki sonucu birbiriyle karşılaştırıp değerlendirin.
+
+**Alıştırma 3 - Testleri bozarak sınamak:** [`Product`](apps/lesson04/DeppoApp.Domain/Product.cs) sınıfındaki `DecreaseStock` metodunda kasıtlı olarak küçük bir hata yapın *(örneğin `<` yerine `<=` kullanmak ya da negatif miktar kontrolünü kaldırmak gibi)*. Mevcut testlerden hangileri bu hatayı yakaladı? Hiçbiri yakalamadıysa eksik olan testi veya testleri yazıp tekrar çalıştırın.
 
 <!-- nav:bottom:start -->
 ---

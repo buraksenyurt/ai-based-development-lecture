@@ -8,6 +8,17 @@
 
 > **Örnek uygulama:** [`lesson09/MCPWorkshop`](apps/lesson09/MCPWorkshop/) *(Stdio ve SSE/Streamable HTTP MCP sunucuları)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Klasik bir Web API ile **MCP** arasındaki farkı ve MCP'nin hangi sorunu çözdüğünü **açıklayabilmeli**,
+- **MCP Host**, **MCP Client** ve **MCP Server** bileşenlerinin rollerini **ayırt edebilmeli**,
+- **Stdio**, **SSE** ve **Streamable HTTP** transport mekanizmalarını avantaj, dezavantaj ve kullanım senaryolarına göre **karşılaştırabilmeli**,
+- .NET ile basit bir MCP sunucusu **geliştirip** bir MCP istemcisine **bağlayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 02](chapter-02.md#top) *(REST API)* ve [Bölüm 09](chapter-09.md#top) *(bağlam yönetimi metodolojileri)*. Uygulama için .NET SDK ve MCP destekleyen bir istemci *(VS Code ile GitHub Copilot, Claude Code vb)*.
+
 Klasik bir Web API hizmetini göz önüne alalım. Bu senaryoda bir istemcinin JSON, XML gibi standart formatlarda veri gönderip alması söz konusudur. İstemci *(client)* ve sunucu *(server)* arasındaki iletişim genellikle HTTP protokolü üzerinden gerçekleşir. İstemciler sunucu üzerindeki belirli endpoint'lere istek gönderir. REST mimarisi açısından bakıldığında bu endpoint'ler genellikle kaynaklara karşılık gelir ve HTTP metodlarıyla *(GET, POST, PUT, DELETE gibi)* işlem yapılır. Bu süreçte istemciler genellikle sunucunun sunduğu API'leri keşfetmek ve kullanmak için dokümantasyonlara başvururlar.
 
 Yapay zeka asistanları da benzer bir şekilde harici araçlara erişmek istediklerinde, bu araçların nasıl kullanılacağını anlamak için keşifte bulunmak durumundadırlar. Bu keşifle hangi araçları kullanabileceklerini ve bu araçlarla nasıl etkileşim kurabileceklerini öğrenirler. İşte bu noktada **Model Context Protocol (MCP)** devreye girmektedir.
@@ -50,6 +61,25 @@ Bir MCP sunucusunu geliştirme ortamlarında, CLI araçlarında veya diğer uygu
   - **Avantajları;** Gerçek anlamda çift yönlü *(bidirectional)* iletişim sağlar, tek bir endpoint üzerinden hem kısa hem de uzun süreli işlemleri destekler, bağlantı kopuşlarında kaldığı yerden devam edebilir, iptal edilebilirlik özelliği sunar.
   - **Dezavantajları;** SSE'de olduğu gibi ağ üzerinden bir iletişim söz konusu olduğundan authentication/authorization eklemek gerekir.
   - **Kullanım senaryoları;** Büyük boyultu veri akışlarının parçalar halinde eline alınacağı senaryolar için idealdir. Bu nedenle MCP tarafında özellikle araçların çıktılarının uzun olabileceği durumlarda Streamable HTTP tercih edilmektedir. Örneğin bir araç, büyük bir veri setini analiz ediyor ve sonuçları parça parça döndürüyor olabilir. Bu durumda Streamable HTTP, istemcinin bu parçaları gerçek zamanlı olarak almasını sağlar.
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- **MCP**, arkasındaki API'leri değiştirmez. Yapay zeka asistanının bu API'leri keşfetmesini ve tanımlı bir çerçeve içinde kullanmasını standart hale getirir.
+- Araçların açıklamaları *(description)* modelin hangi aracı ne zaman çağıracağına karar verirken kullandığı bilgidir. Belirsiz bir açıklama, yanlış aracın çağrılmasına yol açabilir.
+- **Stdio** yerel geliştirmeler için basit ve güvenlidir. Ağ üzerinden çalışan **SSE** ve **Streamable HTTP** sunucularında ise kimlik doğrulama ve yetkilendirme zorunlu hale gelir.
+- Dosya yazan, kayıt silen veya dış sistemleri tetikleyen araçlar sunmak, ajana gerçek dünyada etki yaratabilen yetkiler vermek anlamına gelir.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Araç açıklamalarının etkisi:** [`MCPWorkshop`](apps/lesson09/MCPWorkshop/) çözümündeki Stdio sunucusunu MCP istemcinize tanıtın ve *"Log parser projelerinin performanslarını karşılaştır"* gibi bir soru sorun. Hangi aracın çağrıldığını not edin. Ardından [`BenchmarkTools`](apps/lesson09/MCPWorkshop/McpServerStdio/Tools/BenchmarkTools.cs) sınıfındaki araç açıklamalarını kasıtlı olarak belirsizleştirin *(örneğin hepsini "Veri getirir" yapın)* ve aynı soruyu tekrar sorun. Model doğru aracı seçmeye devam ediyor mu değerlendirin.
+
+**Alıştırma 2 - Transport seçimi:** Aşağıdaki senaryolar için hangi transport mekanizmasını seçeceğinizi gerekçesiyle belirtin. Ağ üzerinden çalışacak olanlar için hangi güvenlik önlemlerinin gerektiğini de ekleyin.
+
+- Sadece kendi bilgisayarınızdaki dosyaları okuyan bir MCP sunucusu
+- Şirketteki tüm geliştiricilerin kullanacağı merkezi bir veritabanı sorgulama sunucusu
+- Büyük bir log dosyasını analiz edip sonuçları parça parça döndüren bir sunucu
+
+**Alıştırma 3 - Yazma yetkisi olan bir araç:** `CreateComplianceReport` aracı analiz sonuçlarını dosya sistemine kaydediyor. Bu aracın kötüye kullanılabileceği iki senaryo düşünün *(örneğin dosya yolunun ya da içeriğin dışarıdan yönlendirilmesi)*. Aracın kodunu inceleyin ve riskleri azaltmak için hangi kısıtların eklenebileceğini düşünün.
 
 <!-- nav:bottom:start -->
 ---
