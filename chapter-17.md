@@ -6,6 +6,17 @@
 [← Bölüm 16](chapter-16.md#top) · [İçindekiler](README.md#top) · [Bölüm 18 →](chapter-18.md#top)
 <!-- nav:top:end -->
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Yapay zeka araçlarının token kullanımını ve maliyetini izlemenin neden önemli olduğunu **açıklayabilmeli**,
+- **Aspire Dashboard**'u Docker ile ayağa kaldırıp VS Code Copilot ve Copilot CLI'dan **OpenTelemetry** verisi **gönderebilmeli**,
+- Bir isteğe ait girdi, çıktı ve önbellekten okunan token sayılarını **yorumlayabilmeli**,
+- Prompt içeriğinin telemetriye dahil edilmesinin gizlilik açısından doğurduğu riskleri **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 03](chapter-03.md#top) *(Docker)* ve [Bölüm 04](chapter-04.md#top) *(loglama ve izleme)*. Uygulama için Docker ile VS Code ve GitHub Copilot ya da Copilot CLI.
+
 Yapay zeka araçlarının token maliyetleri, kullanım bedelleri ve lisanslamalar zamanla değişiyor. Bu nedenle yapay zeka destekli uygulamalar geliştirirken, bu araçların kullanımını ve maliyetlerini izlemek önemlidir. **Open Telemetry** gibi açık kaynaklı gözlemleme araçları, uygulamanızın yapay zeka araçlarına yaptığı çağrıları, kullanılan token miktarını ve diğer ilgili metrikleri takip etmek için kullanılabilir. **Aspire Dashboard** gibi özel panolar ise bu verileri görselleştirerek, hangi araçların ne kadar kullanıldığını, hangi işlemlerin daha fazla token tükettiğini ve genel maliyet trendlerini anlamanıza yardımcı olabilir. Örneğin **Visual Studio Code** arabiriminde çalışırken, **Context Window** daki kullanımları **Open Telemetry** araclığı ile **Microsoft Aspire Dashboard**' a gönderip takip edebiliriz.
 
 ## Setup (Visual Studio Code)
@@ -114,6 +125,24 @@ Copilot CLI kullanımı sırasında Aspire Dashboard ile izlenebilecek örnek sa
 Örnek bir istek sonrası oluşan token kullanımlarına ait grafiksel özet.
 
 ![Aspire Dashboard IV](./images/day14_04.png)
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Token fiyatları ve lisans modelleri sık değişir. Ölçmediğimiz bir maliyeti yönetemeyiz.
+- Basit görünen bir soru bile açık dosyalar, sistem prompt'u ve araç tanımları nedeniyle binlerce input token harcayabilir.
+- Önbellekten okunan token'lar maliyeti düşürür. Bu yüzden aynı bağlamla tekrar eden işlerin maliyeti zamanla azalabilir.
+- `captureContent` gibi ayarlar prompt ve cevap içeriklerini telemetriye yazar. Bu bilgiler hassas veri içerebileceği için yalnızca güvenli ortamlarda açılmalıdır.
+- Kimlik doğrulamasız *(anonymous)* bir dashboard yalnızca yerel deneme ortamları içindir.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Bağlamın maliyeti:** Aynı soruyu önce yalnızca ilgili dosya açıkken, sonra çok sayıda dosyayı bağlama ekleyerek sormayın deneyin. Aspire Dashboard üzerinden iki isteğin girdi token sayılarını karşılaştırın. Cevabın kalitesi token farkını haklı çıkarıyor mu? *(Bknz: [Bölüm 20](chapter-20.md#top) - Haystack Prompting)*
+
+**Alıştırma 2 - Önbelleğin etkisi:** Aynı soruyu aynı oturumda art arda iki kez sorun. Önbellekten okunan token sayısı nasıl değişiyor analiz edin ve yeni bir oturum açıp soruyu tekrarladığınızda ne olduğunu gözlemleyin.
+
+**Alıştırma 3 - Model seçimi:** Basit bir işi *(örneğin bir JSON dosyasını YAML formatına çevirmek)* önce küçük, sonra büyük bir modelle yaptırın. Token sayısı ve süre açısından iki isteği karşılaştırın. Sonuç kalitesinde fark var mı? *(Bknz: [Bölüm 20](chapter-20.md#top) - Gold-Plated Inference)*
+
+**Alıştırma 4 - Telemetride ne görünüyor?:** `captureContent` açıkken bir istek gönderin ve trace detaylarında hangi bilgilerin göründüğünü inceleyin. Gerçek bir projede bu verilerin bir izleme sistemine gönderilmesi hangi riskleri doğurur? Hangi ortamlarda bu ayarı kapalı tutardınız?
 
 <!-- nav:bottom:start -->
 ---

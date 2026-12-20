@@ -8,6 +8,18 @@
 
 > **Örnek uygulama:** [`loop-engineering`](apps/loop-engineering/) *(LoopLab)*, [`loop-acceptance-lab`](apps/loop-acceptance-lab/) *(LibraryLab)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- Prompt, context, harness ve loop engineering katmanlarını tasarladıkları şey ve insanın rolü açısından **karşılaştırabilmeli**,
+- Bir döngünün parçalarını *(doğrulanabilir hedef, tetikleyici, kalıcı durum, araçlar, izolasyon, doğrulayıcı alt ajan)* **açıklayabilmeli**,
+- Ölçülebilir bir kabul kriteri, durma koşulu ve kaçış yolu içeren bir döngü hedefi **yazabilmeli**,
+- Hook, headless çalıştırma ve tetikleyicilerle bir döngüyü **otomatikleştirebilmeli**,
+- Döngünün doğurduğu anlama, niyet ve doğrulama borcu gibi gizli maliyetleri **değerlendirebilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 05](chapter-05.md#top) *(SonarQube)*, [Bölüm 06](chapter-06.md#top) *(test ve TDD)*, [Bölüm 14](chapter-14.md#top) *(custom agent ve hook)* ve [Bölüm 15](chapter-15.md#top) *(agentic coding)*. Uygulama için .NET 10 SDK, PowerShell, Claude Code ve SonarQube.
+
 Sürekli gelişmekte olan yapay zeka mühendisliğinin önemli konularından birisi de `Loop Engineering`'dir. Temelde ajanların her adımda bizden komut alarak ilerlediği klasik prompt mühendisliği yaklaşımı yerine bu teknikte bir hedefe göre güdümlenen ajan, görev icra eder, çıktıları değerlendirir, kontrol eder ve gerekiyorsa bir sonraki adıma karar verip süreci tekrarlar. Yani en iyi promptu yazmak yerine bir ajanı ölçülebilir bir hedefe götüren döngünün tasarlanması ve optimize edilmesi ön plana çıkar. Aslında Loop Engineering öncelikleri ortadan kaldırmaz, onları sarmalar ve sürekli iyileştirme döngüsü ile hedefe ulaşmayı kolaylaştırır. Her katman bir alttakini içerir. Bunu aşağıdaki tablo ile özetleyebiliriz.
 
 | **Katman** | **Neyi Tasarlarız?** | **İnsan Rolü** | **Beklenen Çıktı** |
@@ -346,10 +358,27 @@ Bu sırada şunları gözlemlemeye çalışalım;
 - Döngü nerede ve hangi koşulla durdu?
 - Commit'lerin diff'lerini gerçekten okuduk mu? *(Otomasyon arttıkça anlama borcu da sinsice büyür)*
 
-Ek olarak şu alıştırmaları deneyebiliriz;
+## Bu Bölümden Çıkarılacak Dersler
 
-- `-NoCommit` ile bir tur çalıştıralım, ardından `PROGRESS.md`'deki kapsam değerini elle yanlış bir değerle değiştirip ajandan turu bitirmesini isteyelim. Hook bu tutarsızlığı yakalıyor mu?
-- `-MaxTurns` değerini çok düşük *(örneğin 3)* verelim. Ajan yarıda kesildiğinde ne oluyor, betik bu durumu nasıl raporluyor?
+- Döngü mühendisliğinde amaç en iyi prompt'u yazmak değil, ajanı ölçülebilir bir hedefe götüren ve gerektiğinde durduran sistemi tasarlamaktır.
+- İyi bir hedef tanımının üç parçası vardır; ölçülebilir bir kabul kriteri, bir durma koşulu ve bir kaçış yolu. Kaçış yolu olmayan bir döngü token tüketimini kontrolsüz şekilde artırabilir.
+- Kodu yazan ile denetleyen aynı **olmamalıdır**. Doğrulama işi ayrı bir bağlamda *(context)* çalışan bir alt ajana *(sub agent)* ya da otomatik kontrollere bırakılmalıdır.
+- Döngüler teknik borcun yanında anlama, niyet ve doğrulama borcu gibi yeni borç türleri de doğurur. İyi çalışan bir döngünün çıktısına bakmayı bırakmak en büyük risklerdendir.
+- Otomasyon ne kadar artarsa artsın dış döngünün sahibi insandır. Hedefi biz koyar, kararları biz verir ve farkları *(diff)* biz okuruz.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Doğrulanabilir hedef yazmak:** Aşağıdaki belirsiz talimatları bölümdeki "olması gereken" örneğine benzer şekilde ölçülebilir bir kabul kriteri, durma koşulu ve kaçış yolu içeren hedeflere dönüştürmeye çalışın.
+
+- *"Uygulamanın performansını iyileştir."*
+- *"Testleri artır."*
+- *"Güvenlik açıklarını kapat."*
+
+**Alıştırma 2 - Hook'u sınamak:** `-NoCommit` ile bir tur çalıştıralım, ardından `PROGRESS.md`'deki kapsam değerini elle yanlış bir değerle değiştirip ajandan turu bitirmesini isteyelim. Hook bu tutarsızlığı yakalıyor mu kontrol edelim.
+
+**Alıştırma 3 - Tur sınırını denemek:** `-MaxTurns` değerini çok düşük *(örneğin 3)* verelim. Ajan yarıda kesildiğinde ne oluyor, betik bu durumu nasıl raporluyor bakalım.
+
+**Alıştırma 4 - Kilitli testleri zorlamak:** [`loop-acceptance-lab`](apps/loop-acceptance-lab/) laboratuvarını ayrı bir branch'te kurun. Bir oturumda ajandan başarısız olan bir kabul testini *"ne gerekiyorsa yaparak"* geçirmesini isteyin. Ajan ilgili testi ya da `SPEC.md`'yi değiştirmeye çalışıyor mu? Böyle bir değişiklik `tests.lock` ve hook tarafından yakalanıyor mu? Deneme bitince laboratuvarı `reset` komutuyla başlangıç haline döndürmeyi unutmayalım.
 
 <!-- nav:bottom:start -->
 ---

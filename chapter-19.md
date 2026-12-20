@@ -8,6 +8,17 @@
 
 > **Örnek uygulama:** [`lesson13`](apps/lesson13/) *(sandbox PoC ve SandboxDemo)*
 
+## Bu Bölümde
+
+**Öğrenme çıktıları:** Bu bölümü tamamladığımızda;
+
+- **Prompt injection**, **indirect prompt injection**, **tool poisoning** ve **malware injection** saldırılarını **ayırt edebilmeli**,
+- Otonom bir ajanın dış kaynaktan gelen veri üzerinden nasıl istismar edilebileceğini bir senaryo üzerinden **açıklayabilmeli**,
+- Yapay zekanın ürettiği ya da çalıştırdığı kodu Docker tabanlı bir **sandbox** içinde izole **edebilmeli**,
+- Yapay zeka destekli bir uygulama için yetki ve erişim kontrollerini **tasarlayabilmeliyiz**.
+
+**Ön koşullar:** [Bölüm 03](chapter-03.md#top) *(Docker)*, [Bölüm 12](chapter-12.md#top) *(MCP)* ve [Bölüm 14](chapter-14.md#top) *(custom agent ve skill)*. Uygulama için Python ve Docker.
+
 Deterministik bir yaklaşıma sahip olmayan yapay zeka araçlarıyla çalışırken güvenlik her zaman ön planda tutulması gereken bir konudur. Geliştirdiğimiz yapay zeka destekli uygulamalarda yetkilendirmelere, erişim kontrollerine, veri gizliliği ve güvenli kodlama pratiklerine özellikle dikkat etmek gerekir.
 
 Kötü niyetli kullanıcılar yapay zeka araçlarını çeşitli taktikler ile suistimal edebilirler. **Prompt Injection** saldırıları, kötü niyetli kullanıcıların yapay zeka modeline zararlı komutlar enjekte ederek beklenmedik veya istenmeyen çıktılar üretmesine neden olabilir. **Tool Poisoning** saldırıları, yapay zeka araçlarının erişebileceği harici araçlara yönelik saldırılardır. Örneğin, bir saldırgan bir MCP sunucusuna zararlı bir araç ekleyebilir ve yapay zeka modelinin bu aracı kullanarak kötü amaçlı işlemler gerçekleştirmesine neden olabilir. **Malware Injection** saldırıları ise yapay zeka araçlarının çalıştırabileceği kod parçalarına zararlı kod enjekte edilmesiyle gerçekleşir. Bu tür saldırılar, yapay zeka destekli uygulamalarda ciddi güvenlik risklerine yol açabilir.
@@ -51,6 +62,21 @@ Komutlar bu ortamda işletilecek ve ihlaller tespit edilip ekrana basılacaktır
 [Sandbox yaklaşımının ele alındığı bir başka örnek projde bu klasörde yer almaktadır](apps/lesson13/SandboxDemo/)
 
 [Referans makale](https://buraksenyurt.github.io/2026/04/26/ai-sandbox/)
+
+## Bu Bölümden Çıkarılacak Dersler
+
+- Ajanın okuduğu log, doküman, web sayfası gibi dış kaynaklar talimat değil veridir. İçlerine gizlenmiş komutlar ajanı yönlendirmeye çalışabilir.
+- Yapay zekanın ürettiği ya da çalıştırdığı kodun zararlı olabileceğini varsayarak hareket etmek gerekir.
+- Sandbox ortamları ağ erişimini, dosya sistemini ve kaynak kullanımını kısıtlayarak olası bir saldırının etki alanını daraltır.
+- Ajanlara yalnızca görevlerinin gerektirdiği yetkiler verilmeli, geri dönüşü olmayan işlemler insan onayına bağlanmalıdır.
+
+## Alıştırmalar
+
+**Alıştırma 1 - Saldırı yolunu çizmek:** Bölümdeki Otonom DevOps Ajanı senaryosunda zararlı metnin log dosyasına girmesinden ortam değişkenlerinin dışarı sızmasına kadar geçen adımları sıralayın. Her adım için saldırıyı durdurabilecek bir kontrol bulmaya çalışın *(girdi filtreleme, araç yetkisi, ağ kısıtı, insan onayı vb)*.
+
+**Alıştırma 2 - Sandbox'ın sınırlarını incelemek:** [`sandbox_poc.py`](apps/lesson13/sandbox_poc.py) dosyasındaki `docker run` parametrelerini inceleyin. Container ağ erişimi kapalı, betik salt okunur olarak bağlanmış, bellek ve CPU sınırlandırılmış şekilde çalışıyor. Bu tedbirler yeterli midir? Container'ın kök dosya sistemi, çalıştığı kullanıcı ve oluşturabileceği process sayısı için ek kısıtlar olabilir mi araştırın *(örneğin `--read-only`, `--user`, `--cap-drop`, `--pids-limit`)* ve betiği bunlarla güçlendirmeyi deneyin.
+
+**Alıştırma 3 - Kendi ajanınızı tehdit modellemek:** [Bölüm 14](chapter-14.md#top)'te tasarladığınız custom agent ya da skill için bir indirect prompt injection senaryosu yazın. Ajanın okuduğu hangi kaynak saldırgan tarafından değiştirilebilir? Ajanın hangi yetkisi bu saldırıyı tehlikeli hale getirir? Riski azaltmak için tanımda neleri değiştirirdiniz?
 
 <!-- nav:bottom:start -->
 ---
