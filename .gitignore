@@ -424,3 +424,5 @@ FodyWeavers.xsd
 
 # SQlite
 *.db
+# lychee link checker cache
+.lycheecache

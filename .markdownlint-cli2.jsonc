@@ -1,0 +1,20 @@
+{
+  // Bu repodaki Markdown dosyaları için lint ayarları (#23)
+  "config": {
+    "default": true,
+    // Uzun paragraflarla yazılan anlatım için satır uzunluğu sınırı uygulanmaz
+    "MD013": false,
+    // Bölümler <a id="top"></a> ile başlar, nav ve <details> blokları HTML kullanır
+    "MD033": { "allowed_elements": ["a", "details", "summary", "br", "img"] },
+    "MD041": false,
+    // **Neden Alloy kullandık?** gibi kalın ara başlıklar bilinçli bir üslup tercihidir
+    "MD036": false,
+    // Aynı başlık farklı üst başlıkların altında tekrar edebilir
+    "MD024": { "siblings_only": true },
+    // Tablolarda |---| ve | --- | stilleri birlikte kullanılabilir
+    "MD060": false
+  },
+  // loop lab'lerindeki LOOP.md ve PROGRESS.md ajanların okuyup yazdığı durum dosyalarıdır
+  "globs": ["**/*.md"],
+  "ignores": ["apps/loop-*/LOOP.md", "apps/loop-*/PROGRESS.md", "**/node_modules/**", "**/bin/**", "**/obj/**", "**/.claude/**", "**/TestResults/**"]
+}

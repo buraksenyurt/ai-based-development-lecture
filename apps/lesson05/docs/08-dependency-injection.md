@@ -39,6 +39,7 @@ public class BookService(IBookRepository bookRepository)
 ## Sonuçlar
 
 **Avantajlar:**
+
 - Bağımlılıklar açıkça bildirilir; sınıfın neye ihtiyaç duyduğu constructor imzasından doğrudan anlaşılır.
 - Sınıf, gerekli bağımlılıklar sağlanmadan örneklenemez; eksik bağımlılık sorunu derleme veya nesne oluşturma aşamasında yakalanır.
 - Birim testlerinde `IBookRepository` Moq ile kolayca taklit edilebilir; gerçek veritabanı bağlantısı gerekmez.
@@ -46,5 +47,6 @@ public class BookService(IBookRepository bookRepository)
 - Primary constructor sözdizimi boilerplate kodu azaltır ve okunabilirliği artırır.
 
 **Değiş tokuşlar:**
+
 - Bağımlılık grafiği derinleştikçe constructor parametre sayısı artabilir; bu durum sınıfın çok fazla sorumluluğu üstlendiğine işaret edebilir *(SRP ihlali uyarısı)*.
 - Çalışma zamanı *(runtime)* bağımlılık çözümlemesi için bir IoC konteyneri *(örn. `Microsoft.Extensions.DependencyInjection`)* gerekebilir; mevcut durumda bu konfigürasyon uygulama katmanının dışında yapılmaktadır.

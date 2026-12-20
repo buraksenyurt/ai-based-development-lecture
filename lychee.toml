@@ -1,0 +1,28 @@
+# lychee link kontrolü ayarları (#23)
+# İç linkler PR'larda, dış linkler haftalık zamanlanmış iş ile kontrol edilir.
+
+# Şablondaki chapter-XX.md gibi yer tutucular ve derleme çıktıları kontrol edilmez
+exclude_path = [
+  "templates/",
+  "node_modules/",
+  "/bin/",
+  "/obj/",
+  "\\.claude/",
+  "TestResults/",
+]
+
+# localhost, 127.0.0.1 ve özel ağ adresleri örnek uygulamaların çalışma adresleridir
+exclude_all_private = true
+
+# Örnek ve kurgusal adresler (örneğin Bölüm 19'daki saldırgan adresi)
+exclude = [
+  "^https?://attacker-site\\.ai",
+  "^https?://(www\\.)?example\\.(com|org)",
+]
+
+# Hız sınırına takılan (429) siteler kırık sayılmaz
+accept = ["200..=299", "429"]
+
+timeout = 20
+max_retries = 3
+no_progress = true

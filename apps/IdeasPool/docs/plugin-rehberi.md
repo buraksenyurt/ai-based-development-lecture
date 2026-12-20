@@ -424,11 +424,11 @@ Plugin hatasız yüklenip yine de Claude'u istediğiniz gibi yönlendirmiyorsa, 
 
 ### Kaynaklar (resmi dokümanlar)
 
-- Plugin'lere genel bakış: https://code.claude.com/docs/en/plugins
-- İlk plugin'i oluşturma: https://code.claude.com/docs/en/plugins/create
-- Tüm bileşenler ve örnekleri: https://code.claude.com/docs/en/plugins/components
-- Manifest referansı: https://code.claude.com/docs/en/plugins/manifest-reference
-- Skill'ler: https://code.claude.com/docs/en/skills
-- Hook'lar: https://code.claude.com/docs/en/hooks
-- Yayınlama: https://code.claude.com/docs/en/plugins/publish
-- Örnek plugin'ler: https://github.com/anthropics/claude-code/tree/main/plugins
+- Plugin'lere genel bakış: <https://code.claude.com/docs/en/plugins>
+- İlk plugin'i oluşturma: <https://code.claude.com/docs/en/plugins/create>
+- Tüm bileşenler ve örnekleri: <https://code.claude.com/docs/en/plugins/components>
+- Manifest referansı: <https://code.claude.com/docs/en/plugins/manifest-reference>
+- Skill'ler: <https://code.claude.com/docs/en/skills>
+- Hook'lar: <https://code.claude.com/docs/en/hooks>
+- Yayınlama: <https://code.claude.com/docs/en/plugins/publish>
+- Örnek plugin'ler: <https://github.com/anthropics/claude-code/tree/main/plugins>

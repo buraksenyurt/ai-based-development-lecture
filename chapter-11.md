@@ -39,7 +39,6 @@ Aşağıdaki tabloda bu iki yöntem arasındaki temel farklar özetlenmektedir.
 
 **Graph RAG** ile **Vektör RAG** arasında belirgin farklar vardır ama bunlardan belki de en önemlisi açıklanabilirlik ilkesidir. Finansal hizmetler, tıp araştırmaları, sigortacılık gibi regülasyonları sıkı takibe dayanan, görev kritik süreçler barındıran endüstrilerde bir yapay zeka modelinin belirli bir analitik sonuca nasıl, hangi verilere dayanarak ulaştığını geriye dönük kesin bir şekilde kanıtlamak gerekir. **Graph RAG**, bu tür senaryolarda daha uygun bir mimari yaklaşım olarak öne çıkar.
 
-
 ## RAG, CAG ve KAG
 
 Güncel olarak tartışma konularından birisi de dil modellerini eğitilmedikleri veya bilmedikleri konularda kullanırken nasıl tutarlı sonuçlar elde edileceğiz. **RAG *(Retrieval-Augmented Generation)***, **CAG *(Cache-Augmented Generation)*** ve **KAG *(Knowledge-Augmented Generation)*** gibi yaklaşımlar bu soruna çözüm arayan yöntemler arasındadır. Bunlar hangi senaryolarda kullanabileceğimi bilmek önemlidir.

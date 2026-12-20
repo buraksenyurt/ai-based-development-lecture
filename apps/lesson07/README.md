@@ -6,8 +6,8 @@ A terminal application that reads documents, converts them into vectors using **
 
 | Service | URL |
 |---------|-----|
-| LM Studio | http://127.0.0.1:1234 |
-| Qdrant (Docker) | http://localhost:6333 |
+| LM Studio | <http://127.0.0.1:1234> |
+| Qdrant (Docker) | <http://localhost:6333> |
 
 Make sure both services are running before executing the tool.  
 Load the `text-embedding-embeddinggemma-300m` model in LM Studio.
@@ -39,7 +39,7 @@ python main.py path/to/docs/
 
 ## Output example
 
-```
+```text
 ════════════════════════════════════════════════════════════
   Document Embedding Tool
 ════════════════════════════════════════════════════════════

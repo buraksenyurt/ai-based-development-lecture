@@ -3,7 +3,7 @@
 | Ölçüt | Loki + Grafana + Alloy | Elasticsearch + Kibana + Filebeat |
 |---|---|---|
 | Faz 1 için kaynak tüketimi | Daha düşük | Daha yüksek; JVM belleği gerekir |
-| Log arama modeli | Etiket filtresi ve LogQL | İndekslenmiş alanlar ve KQL/ES|QL |
+| Log arama modeli | Etiket filtresi ve LogQL | İndekslenmiş alanlar ve KQL/ES\|QL |
 | Yüksek kardinaliteli alanlar | Etiketlenmemelidir; gövdede aranır | Eşlenip aranabilir, indeks maliyeti artar |
 | Alarm başlangıcı | Loki rule dosyaları ve Alertmanager | Kibana rule UI/API |
 | Tahminleme verisini dışa aktarma | LogQL API ile | Elasticsearch sorguları ve dışa aktarma ile |

@@ -20,7 +20,7 @@ Tek bir projede tüm kodu barındırmak; iş kuralları, veri erişimi ve uygula
 
 Bağımlılıklar yalnızca içe doğru akar: **Application → Data → Domain**. Domain katmanı hiçbir başka katmana bağımlı değildir.
 
-```
+```text
 BookApp.Domain       (bağımlılık yok)
       ↑
 BookApp.Data         (Domain'e bağımlı)
@@ -31,11 +31,13 @@ BookApp.Application  (Domain + Data'ya bağımlı)
 ## Sonuçlar
 
 **Avantajlar:**
+
 - Her katman bağımsız olarak test edilebilir.
 - Domain katmanı, veritabanı veya çerçeve değişikliklerinden etkilenmez.
 - Veri erişimi katmanı değiştirilmeden *(örn. EF Core'a geçiş)* uygulama mantığı sabit kalabilir.
 - Takım üyeleri farklı katmanlar üzerinde paralel çalışabilir.
 
 **Değiş tokuşlar:**
+
 - Küçük bir proje için katman sayısı nispeten fazla görünebilir.
 - Her özellik için birden fazla projede değişiklik yapmak gerekebilir.

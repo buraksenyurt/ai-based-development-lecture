@@ -36,12 +36,14 @@ connection.Execute(sql, new
 ## Sonuçlar
 
 **Avantajlar:**
+
 - SQL sorguları geliştiricinin tam kontrolündedir; beklenmedik veya verimsiz sorgu üretimi yaşanmaz.
 - Dapper, EF Core'a kıyasla belirgin biçimde daha hızlıdır; ek yük *(overhead)* minimaldır.
 - Öğrenmesi ve anlaşılması kolaydır; SQL bilen herkes kodu okuyabilir.
 - Bağımlılık boyutu küçüktür.
 
 **Değiş tokuşlar:**
+
 - Tablo oluşturma, migration yönetimi ve şema değişiklikleri için ayrı bir araç *(örn. Flyway, Liquibase veya elle yazılmış script)* gerekir.
 - Karmaşık nesne grafikleri için ilişki yönetimi ve nesne eşleme manuel olarak yapılmalıdır.
 - EF Core'un sunduğu değişiklik takibi *(change tracking)* ve LINQ desteği mevcut değildir.

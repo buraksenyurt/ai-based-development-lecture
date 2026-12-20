@@ -2,7 +2,7 @@
 
 [Bölüm 16 - Döngü Mühendisliği](../../chapter-16.md) için ikinci uygulama laboratuvarı. Konumuz bir okul kütüphanesi:
 öğrenciler ve öğretim üyeleri kitap ödünç alıyor, iade ediyor, süre uzatıyor ve rafta olmayan kitaplar için sıraya
-giriyorlar. Bu kuralları ve kabul testlerini biz yazıyoruz. Uygulamayı bir ajan döngüsü iterasyon bazlı geliştiriyor. 
+giriyorlar. Bu kuralları ve kabul testlerini biz yazıyoruz. Uygulamayı bir ajan döngüsü iterasyon bazlı geliştiriyor.
 
 > Lab, istediğimiz kadar baştan başlatabilmemiz için **setup / reset** komutlarıyla gelmektedir.
 

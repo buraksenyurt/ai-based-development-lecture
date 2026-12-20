@@ -150,7 +150,7 @@ Mimari, sonradan değiştirilmesi pahalı olan kararlar bütünüdür. Mimari st
 
 ### C4 Model ile Görselleştirme
 
-Simon Brown'ın önerdiği **C4 Model**, mimariyi dört yakınlaştırma seviyesinde anlatır. 
+Simon Brown'ın önerdiği **C4 Model**, mimariyi dört yakınlaştırma seviyesinde anlatır.
 
 - **Context** *(sistem ve çevresi)*
 - **Container** *(uygulamalar, veritabanları)*

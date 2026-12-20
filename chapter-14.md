@@ -126,7 +126,6 @@ Buna göre yukarıdaki teknikler arasında aşağıdaki ilişkiler de kurulabili
 - **Skill:** Ajan söz konusu araçları hangi yöntemle kullanıyor. *(Uzmanlıklar, talimatnameler)*
 - **Custom Agent:** Tüm bu kaynakları okuyan, araçları kullana ve görevi gerektiğinde inisiyatif alarak tamamlayabilen karar verici. *(Orkestrasyon, planlama)*
 
-
 ## Claude Plugin Kullanımı
 
 Birden fazla skill veya agent'ı, hook mekanizmalarını da işin içerisine katıp paketlemek mümkündür. Bu paketler plugin olarak adlandırılırlar. Claude tarafında plugin'lerin nasıl yazılacağına dair dokümantasyona [buradan](apps/IdeasPool/docs/plugin-rehberi.md) ulaşabilirsiniz.
