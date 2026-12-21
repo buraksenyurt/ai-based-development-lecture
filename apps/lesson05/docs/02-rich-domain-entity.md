@@ -56,11 +56,13 @@ public class Book
 ## Sonuçlar
 
 **Avantajlar:**
+
 - `Book` nesnesi her zaman geçerli bir durumda oluşturulur; geçersiz `Book` sisteme sızmaz.
 - İş kuralları bir yerde toplandığından bakım kolaylaşır.
 - Domain testleri servis katmanından bağımsız olarak yazılabilir.
 - SOLID'in Tek Sorumluluk İlkesi *(SRP)* sağlanır.
 
 **Değiş tokuşlar:**
+
 - `Title`, `Author` ve `PageCount` alanları constructor sonrası değiştirilemez; bu alanları güncellemek için yeni bir `Book` nesnesi oluşturulması gerekir *(bkz. `BookService.UpdateBookPrice`)*.
 - Serileştirme kütüphaneleri private setter'lı sınıflarla ek yapılandırma gerektirebilir.

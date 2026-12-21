@@ -37,6 +37,7 @@ VALUES (@BookId, @Title, @Author, @Price, @PageCount)
 ## Sonuçlar
 
 **Avantajlar:**
+
 - Ücretsiz ve açık kaynak; ek lisans maliyeti yoktur.
 - ACID uyumluluğu ve güçlü veri bütünlüğü garantisi sunar.
 - `ON CONFLICT DO UPDATE` *(UPSERT)* gibi gelişmiş SQL özelliklerini destekler.
@@ -44,5 +45,6 @@ VALUES (@BookId, @Title, @Author, @Price, @PageCount)
 - .NET 10 ile Npgsql 10 arasında tam uyumluluk mevcuttur.
 
 **Değiş tokuşlar:**
+
 - Farklı bir veritabanına *(örn. SQL Server)* geçiş yapılmak istenirse bağlantı dizesi ve Npgsql'e özgü türlerin değiştirilmesi gerekir.
 - PostgreSQL'e özgü `ON CONFLICT` sözdizimi diğer veritabanı yönetim sistemlerine taşınabilir değildir.

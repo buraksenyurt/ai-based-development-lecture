@@ -25,6 +25,7 @@ var sql = """
 ```
 
 **Çalışma biçimi:**
+
 - `book_id` çakışması yoksa yeni satır eklenir.
 - `book_id` zaten varsa `title`, `author`, `price` ve `page_count` alanları güncellenir.
 - Her iki durumda da `BookId` döndürülür.
@@ -39,11 +40,13 @@ public Guid UpdateBookPrice(...) { var b = new Book(...); b.UpdatePrice(newPrice
 ## Sonuçlar
 
 **Avantajlar:**
+
 - Repository arayüzü basit ve tek bir metotla yönetilebilir; `Add` ve `Update` şeklinde ikiye bölünmesi gerekmez.
 - Aynı `BookId` ile tekrarlanan kayıt işlemleri idempotent sonuç üretir; yan etkisiz tekrarlar mümkündür.
 - Çağıran taraf kaydın var olup olmadığını sorgulamak zorunda kalmaz; tek bir ağ gidiş-dönüşüyle işlem tamamlanır.
 
 **Değiş tokuşlar:**
+
 - UPSERT sözdizimi *(ON CONFLICT DO UPDATE)* PostgreSQL'e özgüdür; farklı bir veritabanına geçişte SQL yeniden yazılmalıdır.
 - `Book` nesnesinin tüm alanları her kayıtta veritabanına iletilir; yalnızca değişen alanların güncellenmesi *(partial update)* desteklenmez.
 - Kayıt sonrası yeni mi oluşturuldu yoksa var olan mı güncellendi bilgisi çağıran tarafa iletilmez.

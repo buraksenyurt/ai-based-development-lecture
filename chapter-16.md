@@ -189,20 +189,25 @@ Bu konu ile ilgili [Loop Engineering](./apps/loop-engineering) klasöründe örn
 İlgili klasörde **Clean Architecture** prensiplerini baz alan deneysel bir .Net çözümü yer almakta. İlk olarak aşağıdaki adımları işleterek süreci manuel yürütüp gözlemleyelim.
 
 1. Projeyi derleyip testleri koşalım.
+
    ```bash
    dotnet build
    dotnet test
    ```
+
 2. Sonarqube üzerinden bir proje açalım ve gerekli yapılandırmaları yapalım. *(Sonarqube Community sürümünü local ortamda docker imajı olarak kullanabiliriz)* Proje için bir token üretilecektir. Bunu ortam değişkeni olarak ekledikten sonra `sonar-scan.ps1` dosyasını çalıştırarak ilke taramayı yaptırabiliriz. Tarama sonucu elde edilen coverage değerini `PROGRESS.md` içerisindeki `Tur 0` kaydına ekleyelim.
+
     ```bash
     $env:SONAR_TOKEN_LOOP_LAB="your_sonar_token";
     ./scripts/sonar-scan.ps1
     ```
+
     Aşağıdaki gibi bir çıktı elde etmemiz gerekiyor.
-    
+
     ![Loop Engineering sonar results](./images/LoopEngSonar.png)
-    
+
     Görüldüğü üzere güncel code coverage değerimiz `%22.4` ve sınıfların code coverage oranları da aşağıdaki gibi.
+
     | **Sınıf** | **Coverage** |
     | --- | --- |
     | OrderDiscountCalculator | %0 (0/39) |
@@ -215,11 +220,13 @@ Bu konu ile ilgili [Loop Engineering](./apps/loop-engineering) klasöründe örn
 
     Bu rapora ve eklediğimiz kurala göre kapsamı en düşük kalmış sınıfı seçmemiz gerekiyor.
 3. Eğer git reposunda çalışıyorsak projenin şu anki halini ayrı bir commit olarak kayıt edebiliriz. Hatta döngüyü ayrı bir branch içerisinde *(örneğin `loop/coverage`)* çalıştırabiliriz.
+
     ```bash
     git switch -c loop/coverage
     ```
+
     ve `PROGRESS.md` dosyasındaki `Tur 0` kısmını da aşağıdaki gibi güncelleyebiliriz.
-    
+
     ```markdown
     ## Tur 0 - 2026-10-21
     Sınıf: -
@@ -229,7 +236,9 @@ Bu konu ile ilgili [Loop Engineering](./apps/loop-engineering) klasöründe örn
     PR/Commit: ek-4-tur-0
     Not: Başlangıç ölçümü insan tarafından alındı. %0 kapsamlı sınıflar: OrderDiscountCalculator, OrderService, OrderValidator.
     ```
+
 4. Şimdi çözümün olduğu klasöre gidelim ve Claude Code veya CLI aracını başlatalım. Ardından şu prompt'u verip ilk turu manuel çalıştırabiliriz.
+
     ```text
     LOOP.md ve PROGRESS.md dosyalarını oku ve döngünün bir sonraki turunu çalıştır. Turu bitirmeden önce test-reviewer alt ajanından onay al ve sonucu PROGRESS.md'ye kaydet. Tek tur yap ve dur.
     ```
@@ -334,21 +343,27 @@ CI tarafında `anthropics/claude-code-action@v1` ile `schedule` *(cron)* ve `wor
 `main` branch'i çözümün başlangıç halini *(Tur 0)* ve düzeltilmiş döngü mekaniğini içeriyor. Otomatik döngüyü ayrı bir branch'te çalıştırıp `loop/coverage` branch'indeki elle yürütülmüş turlarla karşılaştırabiliriz.
 
 1. Yeni bir branch açalım.
+
     ```bash
     git switch main
     git switch -c loop/coverage-auto
     ```
+
 2. Başlangıç ölçümünü alalım ve `PROGRESS.md`'deki `Tur 0` kaydını güncelleyip commit edelim.
+
     ```powershell
     cd apps/loop-engineering
     ./scripts/measure-coverage.ps1
     ```
+
 3. İlk otomatik turu çalıştıralım ve sonucu inceleyelim.
+
     ```powershell
     ./scripts/run-loop-turn.ps1
     git log --oneline -3
     git show --stat HEAD
     ```
+
 4. Betik *"Tur başlatılmadı"* diyene kadar 3. adımı tekrarlayalım ya da bir tetikleyiciye bağlayalım.
 
 Bu sırada şunları gözlemlemeye çalışalım;

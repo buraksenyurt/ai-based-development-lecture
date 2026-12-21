@@ -41,7 +41,7 @@ BookApp projesinde alınan mimari kararların özeti aşağıda tablolar hâlind
 
 ## Bağımlılık Grafiği
 
-```
+```text
 BookApp.Domain          (bağımlılık yok)
       ↑
       ├── BookApp.Data  (Domain'e bağımlı)

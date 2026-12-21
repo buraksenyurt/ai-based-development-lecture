@@ -40,11 +40,13 @@ INSERT INTO books (book_id, ...) VALUES (@BookId, ...)
 ## Sonuçlar
 
 **Avantajlar:**
+
 - Kimlik, veritabanına gitmeden uygulama tarafında üretilebilir; bu durum dağıtık ortamlarda ve çevrimdışı senaryolarda avantaj sağlar.
 - Sıralı tamsayıların aksine GUID'ler tahmin edilemez; kayıt kimliği üçüncü taraflara ifşa edilse bile sıradaki kaydın kimliği kestirilemez.
 - Birden fazla veritabanı örneğinde veya mikro servis ortamında benzersizlik garantisi mevcuttur.
 - UPSERT *(bkz. ADR-07)* stratejisiyle birlikte idempotent kayıt işlemi mümkün hâle gelir.
 
 **Değiş tokuşlar:**
+
 - GUID'ler tamsayılara kıyasla daha fazla depolama alanı kaplar *(16 bayt)*. Rastgele GUID'ler *(v4)* B-tree dizinlerinde parçalanmaya *(fragmentation)* yol açabilir.
 - Günlüklerde ve hata ayıklama süreçlerinde tamsayılara göre daha az okunabilirdir.

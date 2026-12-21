@@ -32,7 +32,6 @@ Yapay zeka araçları günümüzün en popüler konularından biri olsa da, bu a
 - Yapay zeka araçlarındaki sık değişimlere adapte olmak için ne gibi stratejiler izlenebilir?
 - Kaynak tüketimi yüksek yapay zeka araçlarını kullanırken maliyetleri kontrol altında tutmak için ne gibi önlemler alınabilir? Optimizasyon teknikleri nelerdir?
 
-
 ## Yapay Zeka Alanındaki Anahtar Terimler
 
 Yazılım geliştirme süreçlerinde yapay zeka araçlarından verimli şekilde yararlanmak için bazı temel terimlerin bilinmesi önemlidir. Bu terimler yapay zeka ile ilgili konularda başrolde yer alır. Tüm zamanların en üretken 200 mucidinden biri olarak görülen **IBM Baş Mucitlerinden *(Master Inventor)*** [Martin Keen](https://www.ibm.com/think/insights/behind-the-scenes-with-tech-trailblazers-meet-martin-keen), yapay zeka konusundaki terminolojiyi kimya derslerinden aşina olduğumuz periyodik cetvelle ilişkilendirmektedir.
@@ -58,7 +57,6 @@ Bu bileşimler yine Martin tarafından örnek senaryolarda pekiştirilmiştir. �
 ![RAG Scenario](./images/RAGScenario.png)
 
 Müfredat boyunca yukarıda bahsettiğimiz birçok kavrama değinme fırsatı bulacağız.
-
 
 ## Tanışma ve `Hello World` Uygulamasının Geliştirilmesi
 

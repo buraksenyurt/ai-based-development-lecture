@@ -56,6 +56,7 @@ Kod kapsamı için **coverlet** toplayıcısı her iki test projesine de eklenmi
 ## Sonuçlar
 
 **Avantajlar:**
+
 - xUnit, .NET ekosisteminde yaygın ve modern bir çerçevedir; paralel test çalıştırma ve Theory/Fact ayrımı gibi özellikler sunar.
 - Moq sayesinde `BookService` testleri gerçek bir veritabanı bağlantısı olmadan hızla çalışır.
 - `[Theory]` + `[InlineData]` kombinasyonu tek metotla çok sayıda sınır değeri test edilmesini mümkün kılar.
@@ -63,5 +64,6 @@ Kod kapsamı için **coverlet** toplayıcısı her iki test projesine de eklenmi
 - coverlet entegrasyonu CI/CD süreçlerinde kod kapsam raporu üretimine olanak tanır.
 
 **Değiş tokuşlar:**
+
 - Mevcut testler yalnızca birim *(unit)* düzeyindedir; gerçek PostgreSQL veritabanıyla entegrasyonu doğrulayan entegrasyon testleri bulunmamaktadır.
 - `BookService.UpdateBookPrice` metodunda `Book` yeniden oluşturulduğu için güncel veritabanı durumu doğrulanamaz; bu durum entegrasyon testi gerektiren bir boşluk bırakmaktadır.

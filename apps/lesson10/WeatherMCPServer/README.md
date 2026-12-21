@@ -4,7 +4,7 @@ A Python [FastMCP](https://gofastmcp.com) server that exposes the Weather Statis
 
 ## Overview
 
-```
+```text
 MCP Client (Claude, etc.)
         │  HTTP  POST /mcp
         ▼
@@ -52,7 +52,7 @@ python main.py
 
 The server starts and prints:
 
-```
+```text
 [MCP SERVER INFO] Weather MCP Server starting ...
 [MCP SERVER INFO] Backend API : http://localhost:7010
 [MCP SERVER INFO] MCP endpoint: http://127.0.0.1:8010/mcp
@@ -60,18 +60,20 @@ The server starts and prints:
 
 Connect any MCP client to the **Streamable HTTP** endpoint:
 
-```
+```text
 http://127.0.0.1:8010/mcp
 ```
 
 ## Available Tools
 
 ### `discover_weather_api_tools()`
+
 Fetches `/openapi.json` from the backend and returns all discovered GET endpoints with their query parameters. Use this first to inspect what data can be queried.
 
 ---
 
 ### `get_weather_statistics(location, start_date?, end_date?, weather_condition?)`
+
 Aggregated weather statistics for a location.
 
 | Parameter | Required | Description |
@@ -84,6 +86,7 @@ Aggregated weather statistics for a location.
 ---
 
 ### `get_average_temperature(location, start_date?, end_date?)`
+
 Average temperature in Celsius for a location.
 
 | Parameter | Required | Description |
@@ -95,6 +98,7 @@ Average temperature in Celsius for a location.
 ---
 
 ### `get_precipitation(location, start_date?, end_date?)`
+
 Total precipitation in millimetres for a location.
 
 | Parameter | Required | Description |
@@ -106,6 +110,7 @@ Total precipitation in millimetres for a location.
 ---
 
 ### `get_continent_statistics(continent, start_date?, end_date?)`
+
 Weather statistics for all capital cities in a continent, sorted alphabetically by city name.
 
 | Parameter | Required | Description |
@@ -117,6 +122,7 @@ Weather statistics for all capital cities in a continent, sorted alphabetically 
 ---
 
 ### `weather_api_health_check()`
+
 Calls `GET /health` on the backend. Returns `{"status": "ok"}` when healthy.
 
 ## Error Handling
@@ -139,14 +145,14 @@ On network-level failures `status_code` is `null` and `error.type` is `REQUEST_E
 
 ## Sample Prompts
 
-```
+```text
 What are the weather statistics for London between 2026-01-10 and 2026-01-11?
 ```
 
-```
+```text
 Which European capitals had the most precipitation in January 2026?
 ```
 
-```
+```text
 Is the weather backend healthy?
 ```

@@ -37,10 +37,12 @@ public class BookService(IBookRepository bookRepository) { ... }
 ## Sonuçlar
 
 **Avantajlar:**
+
 - `BookService` birim testlerinde `IBookRepository`, Moq ile taklit edilebilir; gerçek veritabanı bağlantısı gerekmez.
 - Gelecekte farklı bir veritabanı veya ORM'e geçilmek istendiğinde yalnızca `IBookRepository`'yi gerçekleyen yeni bir sınıf yazılması yeterlidir; `BookService` değişmez.
 - SOLID'in Bağımlılığı Tersine Çevirme İlkesi *(DIP)* sağlanır.
 
 **Değiş tokuşlar:**
+
 - Her yeni veri işlemi için hem arayüz hem de uygulama sınıfında değişiklik yapılması gerekir.
 - Küçük projelerde bu soyutlama katmanı gereksiz görünebilir; ancak test edilebilirlik açısından kritik öneme sahiptir.
