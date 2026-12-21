@@ -30,6 +30,63 @@ Proje değerlendirmesi için aşağıdaki temel kriterler göz önünde bulundur
 | **Sunum** | Proje tesliminde önce proje sunumu yapılmalıdır *(25 dakikayı geçmeyecek şekilde)* Sunumda projenin amacı, kullanılan teknolojiler, karşılaşılan zorluklar ve çözümler gibi konuların açıklanması beklenir. **Özellikle koda ne kadar hakim olunduğu sorgulanacaktır.** |
 | **Teslim Tarihi** | Dönemin son dersi veya Üniversite tarafından belirlenen proje teslim tarihidir. |
 
+### Asgari Koşullar
+
+Proje puanlamaya geçmeden önce aşağıdaki koşulların sağlanıp sağlanmadığı kontrol edilir. Bu koşulları sağlamayan projeler değerlendirmeye alınmaz.
+
+- [ ] Takım 1 ile 4 kişi arasındadır.
+- [ ] Proje GitHub veya benzeri bir versiyon kontrol sistemi üzerinde geliştirilmiştir ve en az 3 pull request içerir.
+- [ ] Projede en az bir veritabanı kullanılmıştır.
+- [ ] Projede en az bir yapay zeka aracı kullanılmış ve kullanım şekli dokümante edilmiştir.
+- [ ] Proje teslim tarihine kadar teslim edilmiş ve sunumu yapılmıştır.
+
+### Puanlama Rubriği
+
+Proje notu 100 puan üzerinden hesaplanır ve ders notunun %40'ını oluşturur. Her kriter dört seviyede değerlendirilir. **Yetersiz** seviye kriter puanının %25'ine, **Orta** %50'sine, **İyi** %75'ine ve **Çok İyi** %100'üne karşılık gelir. Hiç karşılanmayan bir kriter 0 puan alır.
+
+| **Kriter** | **Puan** | **Yetersiz** | **Orta** | **İyi** | **Çok İyi** |
+| --- | :---: | --- | --- | --- | --- |
+| **Kod Kalitesi ve Teknik Borç** | 10 | Ölçüm yapılmamış ya da ciddi bulgular göz ardı edilmiş. | Ölçüm yapılmış ama kritik bulgular kısmen giderilmiş. | Kalite kapısı *(quality gate)* geçiliyor, kalan bulgular gerekçelendirilmiş. | Tüm alanlarda A seviyesi ölçüm raporuyla gösterilmiş ve dönem boyunca izlenmiş. |
+| **Güvenlik** | 10 | Kodda gizli bilgi *(secret)* var ya da girdi doğrulaması yapılmıyor. | Temel önlemler alınmış ama bağımlılık ve gizli bilgi taraması yapılmamış. | Girdi doğrulama, gizli bilgi yönetimi ve bağımlılık taraması yapılmış. | Ek olarak tehdit senaryoları düşünülmüş, yapay zeka entegrasyonu varsa prompt injection gibi riskler ele alınmış. |
+| **Mimari Uyum** | 10 | Belirgin bir mimari yok ya da katmanlar birbirine karışmış. | Mimari tanımlı ama kodda yer yer ihlal ediliyor. | Kod seçilen mimariye uyuyor ve önemli kararlar belgelenmiş. | Geri dönülmesi zor kararlar ADR ile alternatifleriyle birlikte belgelenmiş ve kodla tutarlı. |
+| **Okunabilirlik ve Bakım Kolaylığı** | 5 | İsimlendirme tutarsız, tekrar eden ve gereksiz kod fazla. | Kod genel olarak anlaşılır ama tekrarlar ve uzun metotlar var. | İsimlendirme tutarlı, sorumluluklar ayrılmış. | Kod, ilk kez okuyan birinin kolayca takip edebileceği düzeyde sade ve tutarlı. |
+| **Test** | 10 | Test yok ya da testler anlamlı bir şey doğrulamıyor. | Birkaç birim testi var ama kritik iş kuralları test edilmemiş. | Kritik iş kuralları birim ve entegrasyon testleriyle doğrulanıyor. | Hata yolları da test ediliyor, testler CI'da çalışıyor ve kapsam bilinçli olarak yorumlanmış. |
+| **Geliştirme Süreci** | 10 | Commit geçmişi birkaç büyük commit'ten ibaret, PR'lar göstermelik. | Düzenli commit var ama mesajlar açıklayıcı değil, PR'larda inceleme yok. | Anlamlı commit mesajları, küçük ve odaklı PR'lar, takım içi inceleme var. | Ek olarak issue ile PR arasında izlenebilirlik ve çalışan bir CI hattı var. |
+| **Yapay Zeka Kullanımı** | 10 | Yapay zekanın nerede ve nasıl kullanıldığı belirsiz. | Kullanılan araçlar listelenmiş ama doğrulama yöntemi anlatılmamış. | Yapay zeka kullanım günlüğü tutulmuş, kabul ve ret kararları gerekçelendirilmiş. | Yapay zeka çıktıları sistematik olarak doğrulanmış ve "yapay zeka nerede yanıldı?" sorusu örneklerle cevaplanmış. |
+| **Dokümantasyon** | 10 | README yok ya da sadece proje adını içeriyor. | Kurulum adımları var ama mimari ve kararlar anlatılmamış. | Mimari, kurulum, kullanılan yapay zeka araçları, zorluklar ve çözümler anlatılmış. | Ek olarak diyagramlar ve ADR'lar var, yeni bir geliştirici projeyi yalnızca dokümana bakarak çalıştırabiliyor. |
+| **Sunum** | 10 | Süre aşılmış ya da projenin amacı anlaşılmıyor. | Proje anlatılmış ama demo çalışmıyor ya da teknik detay eksik. | Amaç, teknolojiler, zorluklar ve çözümler çalışan bir demoyla anlatılmış. | Ek olarak yapılan teknik tercihlerin ödünleşimleri *(trade-offs)* tartışılmış. |
+| **Koda Hakimiyet** *(bireysel)* | 15 | Kendi yazdığı ya da ajana yazdırdığı kodu açıklayamıyor. | Kodu genel hatlarıyla anlatabiliyor ama ayrıntılarda zorlanıyor. | Sorulan bölümleri ayrıntılı açıklayabiliyor ve kararlarını gerekçelendirebiliyor. | Kodda canlı olarak küçük bir değişiklik yapabiliyor ve olası etkilerini öngörebiliyor. |
+| **Toplam** | **100** | | | | |
+
+> **Koda Hakimiyet** kriteri her takım üyesi için ayrı ayrı değerlendirilir. Diğer kriterler takımın ortak puanıdır. Bu nedenle aynı takımdaki öğrencilerin proje notları birbirinden farklı olabilir.
+
+### Koda Hakimiyet için Örnek Sorular
+
+Sunumda her takım üyesine aşağıdakine benzer sorular sorulabilir. Sorular projeye ve öğrencinin üstlendiği kısma göre uyarlanır.
+
+- Bu metodu satır satır açıklar mısın? Neden bu şekilde yazıldı?
+- Bu sınıfın bağımlılıkları neler? Neden bir arayüz üzerinden kullanılıyor?
+- Bu endpoint'e geçersiz bir veri gönderilirse ne olur? Hata nerede yakalanıyor ve kullanıcıya ne dönülüyor?
+- Üretim ortamında bu özellik hata verse loglarda neye bakardınız?
+- Bu mimari kararı neden aldın? Değerlendirdiğiniz alternatif neydi?
+- Bu test neyi doğruluyor? Testi geçirmeye devam eden ama kodu bozan bir değişiklik düşünebilir misin?
+- Gizli bilgiler *(bağlantı cümleleri, API anahtarları)* nerede tutuluyor?
+- Neden bu paketi seçtin? Güncel ve güvenilir olduğundan nasıl emin oldun?
+- Yapay zekanın önerdiği ve kabul etmediğin bir çözümü gösterebilir misiniz? Neden kabul etmedin?
+- Bu sorgu bir milyon kayıtla çalışsaydı ne olurdu?
+- Projeye küçük bir özellik eklemek istense hangi dosyalara dokunurdunuz? *(Sunumda canlı olarak denenebilir)*
+
+### Bireysel Katkının Değerlendirilmesi
+
+Takım üyelerinin projeye birbirine yakın ağırlıklarda katkı sağlaması beklenir. Katkı değerlendirilirken aşağıdaki kaynaklardan birlikte yararlanılır.
+
+- **Pull request'ler:** Hangi üyenin hangi PR'ları açtığı, hangi PR'ları incelediği ve incelemelerde yaptığı yorumlar.
+- **Commit geçmişi:** Commit'lerin üyeler arasındaki dağılımı ve dönem boyunca zamana yayılıp yayılmadığı.
+- **Özellik sahipliği:** README'de ya da issue'larda hangi özelliğin hangi üyenin sorumluluğunda olduğunun belirtilmesi.
+- **Koda Hakimiyet soruları:** Her üyeye özellikle kendi sorumlu olduğu kısımlardan soru sorulması.
+
+> Commit ve satır sayıları tek başına katkı ölçütü olarak kullanılmaz. Yapay zeka araçlarıyla tek bir commit'te yüzlerce satır kod üretmek mümkündür ve bu sayılar üyenin projeye ne kadar hakim olduğunu göstermez. Sayılar yalnızca bir ön işaret olarak değerlendirilir, asıl belirleyici olan PR incelemeleri ve koda hakimiyet sorularıdır.
+
 ### Final Sınavı
 
 Final sınavında dönem boyunca işlenen konularla ilgili sorular yer alacaktır. Örnek sorulara [buradan](./Exam00.md) bakabilirsiniz.
