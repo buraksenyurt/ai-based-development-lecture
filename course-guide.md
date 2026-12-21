@@ -52,13 +52,15 @@ Proje notu 100 puan üzerinden hesaplanır ve ders notunun %40'ını oluşturur.
 | **Okunabilirlik ve Bakım Kolaylığı** | 5 | İsimlendirme tutarsız, tekrar eden ve gereksiz kod fazla. | Kod genel olarak anlaşılır ama tekrarlar ve uzun metotlar var. | İsimlendirme tutarlı, sorumluluklar ayrılmış. | Kod, ilk kez okuyan birinin kolayca takip edebileceği düzeyde sade ve tutarlı. |
 | **Test** | 10 | Test yok ya da testler anlamlı bir şey doğrulamıyor. | Birkaç birim testi var ama kritik iş kuralları test edilmemiş. | Kritik iş kuralları birim ve entegrasyon testleriyle doğrulanıyor. | Hata yolları da test ediliyor, testler CI'da çalışıyor ve kapsam bilinçli olarak yorumlanmış. |
 | **Geliştirme Süreci** | 10 | Commit geçmişi birkaç büyük commit'ten ibaret, PR'lar göstermelik. | Düzenli commit var ama mesajlar açıklayıcı değil, PR'larda inceleme yok. | Anlamlı commit mesajları, küçük ve odaklı PR'lar, takım içi inceleme var. | Ek olarak issue ile PR arasında izlenebilirlik ve çalışan bir CI hattı var. |
-| **Yapay Zeka Kullanımı** | 10 | Yapay zekanın nerede ve nasıl kullanıldığı belirsiz. | Kullanılan araçlar listelenmiş ama doğrulama yöntemi anlatılmamış. | Yapay zeka kullanım günlüğü tutulmuş, kabul ve ret kararları gerekçelendirilmiş. | Yapay zeka çıktıları sistematik olarak doğrulanmış ve "yapay zeka nerede yanıldı?" sorusu örneklerle cevaplanmış. |
+| **Yapay Zeka Kullanımı** | 10 | Yapay zekanın nerede ve nasıl kullanıldığı belirsiz. | Kullanılan araçlar listelenmiş ama doğrulama yöntemi anlatılmamış. | [Yapay zeka kullanım günlüğü](templates/ai-usage-log.md) tutulmuş, kabul ve ret kararları gerekçelendirilmiş. | Yapay zeka çıktıları sistematik olarak doğrulanmış ve "yapay zeka nerede yanıldı?" sorusu örneklerle cevaplanmış. |
 | **Dokümantasyon** | 10 | README yok ya da sadece proje adını içeriyor. | Kurulum adımları var ama mimari ve kararlar anlatılmamış. | Mimari, kurulum, kullanılan yapay zeka araçları, zorluklar ve çözümler anlatılmış. | Ek olarak diyagramlar ve ADR'lar var, yeni bir geliştirici projeyi yalnızca dokümana bakarak çalıştırabiliyor. |
 | **Sunum** | 10 | Süre aşılmış ya da projenin amacı anlaşılmıyor. | Proje anlatılmış ama demo çalışmıyor ya da teknik detay eksik. | Amaç, teknolojiler, zorluklar ve çözümler çalışan bir demoyla anlatılmış. | Ek olarak yapılan teknik tercihlerin ödünleşimleri *(trade-offs)* tartışılmış. |
 | **Koda Hakimiyet** *(bireysel)* | 15 | Kendi yazdığı ya da ajana yazdırdığı kodu açıklayamıyor. | Kodu genel hatlarıyla anlatabiliyor ama ayrıntılarda zorlanıyor. | Sorulan bölümleri ayrıntılı açıklayabiliyor ve kararlarını gerekçelendirebiliyor. | Kodda canlı olarak küçük bir değişiklik yapabiliyor ve olası etkilerini öngörebiliyor. |
 | **Toplam** | **100** | | | | |
 
 > **Koda Hakimiyet** kriteri her takım üyesi için ayrı ayrı değerlendirilir. Diğer kriterler takımın ortak puanıdır. Bu nedenle aynı takımdaki öğrencilerin proje notları birbirinden farklı olabilir.
+
+Yapay zeka kullanımını belgelemek için [kullanım günlüğü şablonunu](templates/ai-usage-log.md) proje reponuza kopyalayın. Her PR açıklamasında yapay zeka kullanımını özetlemek için [PR şablonunu](templates/pull_request_template.md) da kullanabilirsiniz.
 
 ### Koda Hakimiyet için Örnek Sorular
 
