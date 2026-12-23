@@ -426,3 +426,5 @@ FodyWeavers.xsd
 *.db
 # lychee link checker cache
 .lycheecache
+# ReportGenerator HTML kapsam raporları
+coverage-report/
