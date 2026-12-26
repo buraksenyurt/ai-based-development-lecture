@@ -331,6 +331,16 @@ Bu sayfada ders notlarında yararlanılan, atıfta bulunulan veya konuyu derinle
 - [MCP Specification - Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices) - MCP uygulamaları için güvenlik önerileri.
 - [Burak Selim Şenyurt - AI Sandbox](https://buraksenyurt.github.io/2026/04/26/ai-sandbox/) - Bölümdeki sandbox PoC'sinin referans makalesi.
 
+### [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md)
+
+**Resmi Dokümanlar ve Web Kaynakları**
+
+- [GitHub Spec Kit](https://github.github.io/spec-kit/) - Spec Kit'in resmi dokümantasyonu ve hızlı başlangıç rehberi.
+- [GitHub Blog - Spec-driven development with AI](https://github.blog/news-insights/product-news/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/) - Spec Kit'in tanıtım yazısı.
+- [Microsoft for Developers - Diving Into Spec-Driven Development With GitHub Spec Kit](https://developer.microsoft.com/blog/spec-driven-development-spec-kit/) - Spec Kit klasör yapısı ve akışına ayrıntılı bir bakış.
+- [Anthropic - Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) - Context engineering kavramı ve bağlamı yönetme stratejileri.
+- [AGENTS.md](https://agents.md/) - Kodlama ajanları için açık talimat dosyası standardı.
+
 ---
 
 [← İçindekiler](README.md#top)

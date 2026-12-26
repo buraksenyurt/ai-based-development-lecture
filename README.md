@@ -36,6 +36,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 18: LoRA *(Low-Rank Adaptation)* ile Model Özelleştirme](chapter-18.md) | Ana model ağırlıklarını dondurup düşük dereceli matrislerle ince ayar yapan LoRA tekniği. RunPod üzerinde GPU ile Unsloth eğitimi, GGUF'a dönüştürme ve LM Studio'da test. | `lora` `fine-tuning` `runpod` `unsloth` `gguf` `lm-studio` |
 | [Bölüm 19: Yapay Zeka Destekli Yazılım Geliştirmede Güvenlik](chapter-19.md) | Prompt injection, dolaylı prompt injection, tool poisoning ve malware injection riskleri. Otonom DevOps ajanı senaryosu ve Docker sandbox ile güvenli kod çalıştırma PoC'si. | `prompt-injection` `tool-poisoning` `malware-injection` `sandbox` `ai-security` |
 | [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md) | Yapay zeka destekli yazılım geliştirme süreçlerinde sıkça karşılaşılan anti-pattern'ler ve bunlardan kaçınma yolları. | `anti-pattern` `golden-prompt-hammer` `haystack-prompting` `groundhog-day-prompting` `gold-plated-inference` `echo-chamber-review` `laptop-lock-in` |
+| [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md) | Prompt engineering'den context engineering'e geçiş, bağlamı yönetme stratejileri ve `AGENTS.md` gibi kalıcı talimat dosyaları. GitHub Spec Kit ile Spec, Plan, Tasks ve Implement akışı; CV Bank prototipinin spec-driven yaklaşımıyla yeniden ele alınması. *(Bölüm 14'ten sonra okunacak şekilde tasarlanmıştır.)* | `context-engineering` `spec-driven-development` `agents-md` `spec-kit` |
 
 ## Bölüm - Örnek Uygulama Eşlemesi
 
@@ -64,6 +65,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 18](chapter-18.md#top) | LoRA | [`Lesson11/LoRA`](apps/Lesson11/LoRA/), [`Lesson11/LoRA2`](apps/Lesson11/LoRA2/) |
 | [Bölüm 19](chapter-19.md#top) | Güvenlik | [`lesson13`](apps/lesson13/) |
 | [Bölüm 20](chapter-20.md#top) | Anti-Pattern'ler | — |
+| [Bölüm 21](chapter-21.md#top) | Spec-Driven Development | [`cvbank-spec`](apps/cvbank-spec/) |
 | [Ders Rehberi](course-guide.md) | Dönem projelerinin öğrencilere dağıtılması | [`ProjectRouter`](apps/ProjectRouter/) *(bknz. [docs/project-router.md](docs/project-router.md))* |
 
 ## Ek Kaynaklar

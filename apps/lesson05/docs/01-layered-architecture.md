@@ -6,7 +6,7 @@ Kabul Edildi *(Accepted)*
 
 ## Bağlam
 
-Tek bir projede tüm kodu barındırmak; iş kuralları, veri erişimi ve uygulama mantığının zamanla birbirine karışmasına yol açar. Bu durum kodun test edilmesini güçleştirir, bağımlılıkları yönetilemez hâle getirir ve değişikliklerin yan etkilerini tahmin etmeyi zorlaştırır.
+Tek bir projede tüm kodu barındırmak; iş kuralları, veri erişimi ve uygulama mantığının zamanla birbirine karışmasına yol açar. Bu durum kodun test edilmesini güçleştirir, bağımlılıkları yönetilemez hale getirir ve değişikliklerin yan etkilerini tahmin etmeyi zorlaştırır.
 
 ## Karar
 

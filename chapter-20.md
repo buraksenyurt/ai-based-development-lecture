@@ -3,7 +3,7 @@
 # Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler
 
 <!-- nav:top:start -->
-[← Bölüm 19](chapter-19.md#top) · [İçindekiler](README.md#top)
+[← Bölüm 19](chapter-19.md#top) · [İçindekiler](README.md#top) · [Bölüm 21 →](chapter-21.md#top)
 <!-- nav:top:end -->
 
 ## Bu Bölümde
@@ -200,5 +200,5 @@ Elbette bu yaklaşımda da dikkat edilmesi gereken tarafları vardır;
 
 | ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
 | :--- | :---: | ---: |
-| [Bölüm 19: Yapay Zeka Destekli Yazılım Geliştirmede Güvenlik](chapter-19.md#top) | [İçindekiler](README.md#top) | |
+| [Bölüm 19: Yapay Zeka Destekli Yazılım Geliştirmede Güvenlik](chapter-19.md#top) | [İçindekiler](README.md#top) | [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md#top) |
 <!-- nav:bottom:end -->

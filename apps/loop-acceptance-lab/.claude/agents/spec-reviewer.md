@@ -21,7 +21,7 @@ bilmiyorsun ve bilmek de istemiyorsun. Yalnızca şu kaynaklara bak:
 4. **Yasaklar:** `tests/`, `SPEC.md`, `LOOP.md` gibi korunan dosyalara dokunulmuş mu? `DateTime.Now` kullanılmış mı?
    Public API imzası değişmiş mi?
 5. **Okunabilirlik:** Sihirli sayılar yerine adlandırılmış sabitler, niyeti anlatan isimler, 20 satırı aşmayan metotlar.
-6. **Ölçüm:** `measure` çıktısında hedef özellik tamamlanmış ve daha önce tamamlanan özellikler hâlâ tamam mı?
+6. **Ölçüm:** `measure` çıktısında hedef özellik tamamlanmış ve daha önce tamamlanan özellikler hala tamam mı?
 
 Çıktın yalnızca şu biçimde olsun:
 

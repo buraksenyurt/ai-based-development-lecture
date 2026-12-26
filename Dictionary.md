@@ -9,96 +9,99 @@ Burası ders müfredatında incelenen konulara ait teknik terimlerin özetlendi�
 | 1 | [.gitignore](#gitignore) |
 | 2 | [ADR](#adr) |
 | 3 | [Agentic Engineering](#agentic-engineering) |
-| 4 | [Aggregate](#aggregate) |
-| 5 | [Agile](#agile) |
-| 6 | [Aspire Dashboard](#aspire-dashboard) |
-| 7 | [Assert](#assert) |
-| 8 | [BDD](#bdd) |
-| 9 | [Bootstrap](#bootstrap) |
-| 10 | [C4 Model](#c4-model) |
-| 11 | [CAG *(Context Augmented Generation)*](#cag-context-augmented-generation) |
-| 12 | [Canary Release](#canary-release) |
-| 13 | [CAP Teoremi *(CAP Theorem)*](#cap-teoremi-cap-theorem) |
-| 14 | [Chunking *(Parçalama)*](#chunking-parçalama) |
-| 15 | [CI/CD](#cicd) |
-| 16 | [Circuit Breaker](#circuit-breaker) |
-| 17 | [Clean Architecture](#clean-architecture) |
-| 18 | [Code Review](#code-review) |
-| 19 | [Context](#context) |
-| 20 | [Cross-Origin Request Blocked](#cross-origin-request-blocked) |
-| 21 | [CRUD](#crud) |
-| 22 | [Custom Agent](#custom-agent) |
-| 23 | [Dağıtık Sistemler *(Distributed Systems)*](#dağıtık-sistemler-distributed-systems) |
-| 24 | [Dağıtık Sistemlerin Yanılgıları *(Fallacies of Distributed Computing)*](#dağıtık-sistemlerin-yanılgıları-fallacies-of-distributed-computing) |
-| 25 | [Dependency Injection](#dependency-injection) |
-| 26 | [DevSecOps](#devsecops) |
-| 27 | [Docker](#docker) |
-| 28 | [DORA Metrikleri](#dora-metrikleri) |
-| 29 | [Embedding](#embedding) |
-| 30 | [Enum](#enum) |
-| 31 | [Entegrasyon Testi *(Integration Testing)*](#entegrasyon-testi-integration-testing) |
-| 32 | [Eventual Consistency *(Nihai Tutarlılık)*](#eventual-consistency-nihai-tutarlılık) |
-| 33 | [Feature Flag](#feature-flag) |
-| 34 | [Fine-Tuning](#fine-tuning) |
-| 35 | [GitHub Copilot](#github-copilot) |
-| 36 | [GitHub Repo](#github-repo) |
-| 37 | [Graph RAG](#graph-rag) |
-| 38 | [Guardrails](#guardrails) |
-| 39 | [gRPC *(Google Remote Procedure Call)*](#grpc-google-remote-procedure-call) |
-| 40 | [Hallucination](#hallucination) |
-| 41 | [HTML *(Hypertext Markup Language)*](#html-hypertext-markup-language) |
-| 42 | [Idempotency](#idempotency) |
-| 43 | [JavaScript *(JS)*](#javascript-js) |
-| 44 | [JSON *(JavaScript Object Notation)*](#json-javascript-object-notation) |
-| 45 | [Kanban](#kanban) |
-| 46 | [Knowledge Graph](#knowledge-graph) |
-| 47 | [Legacy System](#legacy-system) |
-| 48 | [Load Balancing *(Yük Dengeleme)*](#load-balancing-yük-dengeleme) |
-| 49 | [LoRA *(Low-Rank Adaptation)*](#lora-low-rank-adaptation) |
-| 50 | [Malware Injection](#malware-injection) |
-| 51 | [Markdown Format](#markdown-format) |
-| 52 | [MCP *(Model Context Protocol)*](#mcp-model-context-protocol) |
-| 53 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
-| 54 | [Microservices](#microservices) |
-| 55 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
-| 56 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
-| 57 | [OpenTelemetry](#opentelemetry) |
-| 58 | [Playwright](#playwright) |
-| 59 | [Prompt](#prompt) |
-| 60 | [Prompt Injection](#prompt-injection) |
-| 61 | [Pull Request](#pull-request) |
-| 62 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
-| 63 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
-| 64 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
-| 65 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
-| 66 | [Rich Entity](#rich-entity) |
-| 67 | [Saga Pattern](#saga-pattern) |
-| 68 | [Sandbox](#sandbox) |
-| 69 | [Scrum](#scrum) |
-| 70 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
-| 71 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
-| 72 | [Skill](#skill) |
-| 73 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
-| 74 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
-| 75 | [Spec-Oriented Programming](#spec-oriented-programming) |
-| 76 | [SQL Injection](#sql-injection) |
-| 77 | [Streamable HTTP](#streamable-http) |
-| 78 | [Swagger](#swagger) |
-| 79 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
-| 80 | [Test Containers](#test-containers) |
-| 81 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
-| 82 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
-| 83 | [Tool Poisoning](#tool-poisoning) |
-| 84 | [UAT](#uat) |
-| 85 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
-| 86 | [UX *(User Experience)*](#ux-user-experience) |
-| 87 | [Vektör Veritabanı](#vektör-veritabanı) |
-| 88 | [Vibe Coding](#vibe-coding) |
-| 89 | [V-Model](#v-model) |
-| 90 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
-| 91 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
-| 92 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
-| 93 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
+| 4 | [AGENTS.md](#agentsmd) |
+| 5 | [Aggregate](#aggregate) |
+| 6 | [Agile](#agile) |
+| 7 | [Aspire Dashboard](#aspire-dashboard) |
+| 8 | [Assert](#assert) |
+| 9 | [BDD](#bdd) |
+| 10 | [Bootstrap](#bootstrap) |
+| 11 | [C4 Model](#c4-model) |
+| 12 | [CAG *(Context Augmented Generation)*](#cag-context-augmented-generation) |
+| 13 | [Canary Release](#canary-release) |
+| 14 | [CAP Teoremi *(CAP Theorem)*](#cap-teoremi-cap-theorem) |
+| 15 | [Chunking *(Parçalama)*](#chunking-parçalama) |
+| 16 | [CI/CD](#cicd) |
+| 17 | [Circuit Breaker](#circuit-breaker) |
+| 18 | [Clean Architecture](#clean-architecture) |
+| 19 | [Code Review](#code-review) |
+| 20 | [Context](#context) |
+| 21 | [Context Engineering](#context-engineering) |
+| 22 | [Cross-Origin Request Blocked](#cross-origin-request-blocked) |
+| 23 | [CRUD](#crud) |
+| 24 | [Custom Agent](#custom-agent) |
+| 25 | [Dağıtık Sistemler *(Distributed Systems)*](#dağıtık-sistemler-distributed-systems) |
+| 26 | [Dağıtık Sistemlerin Yanılgıları *(Fallacies of Distributed Computing)*](#dağıtık-sistemlerin-yanılgıları-fallacies-of-distributed-computing) |
+| 27 | [Dependency Injection](#dependency-injection) |
+| 28 | [DevSecOps](#devsecops) |
+| 29 | [Docker](#docker) |
+| 30 | [DORA Metrikleri](#dora-metrikleri) |
+| 31 | [Embedding](#embedding) |
+| 32 | [Enum](#enum) |
+| 33 | [Entegrasyon Testi *(Integration Testing)*](#entegrasyon-testi-integration-testing) |
+| 34 | [Eventual Consistency *(Nihai Tutarlılık)*](#eventual-consistency-nihai-tutarlılık) |
+| 35 | [Feature Flag](#feature-flag) |
+| 36 | [Fine-Tuning](#fine-tuning) |
+| 37 | [GitHub Copilot](#github-copilot) |
+| 38 | [GitHub Repo](#github-repo) |
+| 39 | [Graph RAG](#graph-rag) |
+| 40 | [Guardrails](#guardrails) |
+| 41 | [gRPC *(Google Remote Procedure Call)*](#grpc-google-remote-procedure-call) |
+| 42 | [Hallucination](#hallucination) |
+| 43 | [HTML *(Hypertext Markup Language)*](#html-hypertext-markup-language) |
+| 44 | [Idempotency](#idempotency) |
+| 45 | [JavaScript *(JS)*](#javascript-js) |
+| 46 | [JSON *(JavaScript Object Notation)*](#json-javascript-object-notation) |
+| 47 | [Kanban](#kanban) |
+| 48 | [Knowledge Graph](#knowledge-graph) |
+| 49 | [Legacy System](#legacy-system) |
+| 50 | [Load Balancing *(Yük Dengeleme)*](#load-balancing-yük-dengeleme) |
+| 51 | [LoRA *(Low-Rank Adaptation)*](#lora-low-rank-adaptation) |
+| 52 | [Malware Injection](#malware-injection) |
+| 53 | [Markdown Format](#markdown-format) |
+| 54 | [MCP *(Model Context Protocol)*](#mcp-model-context-protocol) |
+| 55 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
+| 56 | [Microservices](#microservices) |
+| 57 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
+| 58 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
+| 59 | [OpenTelemetry](#opentelemetry) |
+| 60 | [Playwright](#playwright) |
+| 61 | [Prompt](#prompt) |
+| 62 | [Prompt Injection](#prompt-injection) |
+| 63 | [Pull Request](#pull-request) |
+| 64 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
+| 65 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
+| 66 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
+| 67 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
+| 68 | [Rich Entity](#rich-entity) |
+| 69 | [Saga Pattern](#saga-pattern) |
+| 70 | [Sandbox](#sandbox) |
+| 71 | [Scrum](#scrum) |
+| 72 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
+| 73 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
+| 74 | [Skill](#skill) |
+| 75 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
+| 76 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
+| 77 | [Spec-Driven Development](#spec-driven-development) |
+| 78 | [Spec-Oriented Programming](#spec-oriented-programming) |
+| 79 | [SQL Injection](#sql-injection) |
+| 80 | [Streamable HTTP](#streamable-http) |
+| 81 | [Swagger](#swagger) |
+| 82 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
+| 83 | [Test Containers](#test-containers) |
+| 84 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
+| 85 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
+| 86 | [Tool Poisoning](#tool-poisoning) |
+| 87 | [UAT](#uat) |
+| 88 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
+| 89 | [UX *(User Experience)*](#ux-user-experience) |
+| 90 | [Vektör Veritabanı](#vektör-veritabanı) |
+| 91 | [Vibe Coding](#vibe-coding) |
+| 92 | [V-Model](#v-model) |
+| 93 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
+| 94 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
+| 95 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
+| 96 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
 
 ## Terimler
 
@@ -113,6 +116,10 @@ Git versiyon kontrol sisteminde hangi dosya ve klasörlerin takip edilmeyeceğin
 ### Agentic Engineering
 
 Yapay zeka ajanlarını salt kod üreten bir araç olarak değil, planlama yapabilen, araçları kullanabilen ve görevleri uçtan uca yürütebilen bir iş birliği ortağı olarak konumlandıran geliştirme yaklaşımıdır. **Vibe Coding** yaklaşımının aksine üretilen her çıktının gözden geçirilmesini, mimari prensiplere uygunluğunun denetlenmesini ve gerektiğinde müdahale edilmesini öngörür. Amaç geliştirme hızından ödün vermeden kontrolü sağlamak ve kod kalitesini korumaktır.
+
+### AGENTS.md
+
+Kodlama ajanlarının bir projede nasıl çalışması gerektiğini anlatan, repoda versiyonlanan açık bir talimat dosyası standardıdır. Derleme ve test komutları, kodlama kuralları ve yapılmaması gerekenler gibi bilgileri içerir. Birçok kodlama ajanı bu dosyayı her oturumda kendiliğinden okur. Bu sayede farklı araçlar kullanan geliştiriciler aynı kurallarla çalışabilir. Detaylar için [Bölüm 21](chapter-21.md#top)'e bakılabilir.
 
 ### Aggregate
 
@@ -177,6 +184,10 @@ Yazılım geliştirme sürecinde kodun başka geliştiriciler tarafından incele
 ### Context
 
 Yapay zeka ve programlama alanında bir işlemin yürütüldüğü ortamı ve mevcut durum bilgisini ifade eder. AI modellerinde modelin anlayabileceği ve yanıt üretebileceği bilgi kümesidir. Programlamada ise bir değişkenin veya fonksiyonun erişebildiği kapsam *(scope)* anlamına gelir. Hatta **Domain-Driven Design *(DDD)*** açısından bakıldığında bir iş alanını ve o alandaki süreçleri tanımlayan bir kavramdır. Context, doğru ve etkili sonuçlar üretmek için önemlidir; zira modelin veya programın mevcut durumu ve çevresi hakkında bilgi sahibi olması gerekir.
+
+### Context Engineering
+
+Bir dil modelinin ya da kodlama ajanının sınırlı bağlam penceresine hangi bilgilerin, hangi sırayla ve ne kadar gireceğini tasarlama işidir. Prompt engineering yaklaşımının tek bir talimata odaklanmasına karşın context engineering sistem talimatlarını, kalıcı talimat dosyalarını, spesifikasyonları, araç tanımlarını, kaynak dokümanları ve konuşma geçmişini birlikte ele alır. Detaylar için [Bölüm 21](chapter-21.md#top)'e bakılabilir.
 
 ### Cross-Origin Request Blocked
 
@@ -397,6 +408,10 @@ Bir servisin güvenilirliği için ekibin belirlediği ölçülebilir hedeftir. 
 ### SOAP *(Simple Object Access Protocol)*
 
 **XML** tabanlı, ağ üzerinden mesaj alışverişi için kullanılan protokoldür. Kurumsal uygulamalarda web servisleri için bir standart haline gelmiştir. Güçlü tip kontrolü ve güvenlik özellikleri sunar. **REST**'e göre daha ağır ve karmaşıktır ancak daha fazla standart ve özellik içerir.
+
+### Spec-Driven Development
+
+Spesifikasyonu yazılım geliştirme sürecinin merkezine koyan ve kodu bu spesifikasyondan türetilen bir çıktı olarak gören yaklaşımdır. Süreç genellikle Spec *(ne ve neden)*, Plan *(nasıl)*, Tasks *(hangi sırayla)* ve Implement adımlarından oluşur. Bir değişiklik gerektiğinde önce spesifikasyon güncellenir. **GitHub Spec Kit** bu yaklaşımı kodlama ajanlarıyla uygulamak için kullanılan araçlardan biridir. [Spec-Oriented Programming](#spec-oriented-programming) maddesiyle birlikte okunabilir. Detaylar için [Bölüm 21](chapter-21.md#top)'e bakılabilir.
 
 ### Spec-Oriented Programming
 
