@@ -29,6 +29,7 @@ Her sorunun altında ilgili olduğu bölüm belirtilmiştir. Yanlış cevapladı
 | [Bölüm 18](chapter-18.md#top) | [39](#soru-39), [40](#soru-40) |
 | [Bölüm 19](chapter-19.md#top) | [21](#soru-21) |
 | [Bölüm 20](chapter-20.md#top) | — |
+| [Bölüm 21](chapter-21.md#top) | — |
 | *Müfredat dışı* | [15](#soru-15) |
 
 ## Soru 1
@@ -37,7 +38,7 @@ Her sorunun altında ilgili olduğu bölüm belirtilmiştir. Yanlış cevapladı
 
 Yazılım projelerinde kodun beklediğimiz şekilde çalışmasını garanti altına almak için birçok test metodolojisi kullanılır. Bunlardan birisi de birim testlerdir *(Unit Test)*. Birim testleri, yazılımın en küçük parçalarını (örneğin fonksiyonlar veya metotlar) izole ederek test etmeye odaklanır. Bu testler, kodun belirli bir bölümünün doğru çalışıp çalışmadığını kontrol eder ve genellikle otomatikleştirilir.
 
-Çalışmakta olduğunuz elektronik ticaret projesinde kullanıcıların sepete attıkları ürünlerin toplam tutarını hesaplayan bir fonksiyon geliştirmek istediğinizi düşünün. Bu fonksiyonun belirli kabul kriterlerini karşılaması bekleniyor. Geliştirme metodolojisini değiştiriyorsunuz ve öncelikle testin başarısız olduğu senaryoyu *(Fail)*, ardından bu senaryoyu düzelten kod parçasını *(Pass)* ve son adımda ise kodun ideal hâle getirilmiş versiyonunu *(Refactor)* yazarak ilerliyorsunuz. **Red - Green - Blue** olarak da bilinen bu süreç literatürde nasıl bilinir?
+Çalışmakta olduğunuz elektronik ticaret projesinde kullanıcıların sepete attıkları ürünlerin toplam tutarını hesaplayan bir fonksiyon geliştirmek istediğinizi düşünün. Bu fonksiyonun belirli kabul kriterlerini karşılaması bekleniyor. Geliştirme metodolojisini değiştiriyorsunuz ve öncelikle testin başarısız olduğu senaryoyu *(Fail)*, ardından bu senaryoyu düzelten kod parçasını *(Pass)* ve son adımda ise kodun ideal hale getirilmiş versiyonunu *(Refactor)* yazarak ilerliyorsunuz. **Red - Green - Blue** olarak da bilinen bu süreç literatürde nasıl bilinir?
 
 - A) Test Driven Development (TDD)
 - B) Behavior Driven Development (BDD)
@@ -573,7 +574,7 @@ Bir bayi uygulaması stok servisine gelen her istek için üç kez yeniden denem
 
 **İlgili bölüm:** [Bölüm 11](chapter-11.md#top)
 
-Üniversitenizin 18 sayfalık staj yönergesi dönem boyunca sabit kalıyor ve tamamı bir yapay zekâ modelinin bağlam penceresine (context window) sığıyor. Öğrencilerin bu yönerge hakkında farklı sorular sorabileceği bir platform geliştiriyorsunuz. Modelin yönergenin tamamını bir kez okumasını ve bu sırada hesapladığı anahtar ve değerleri (KV cache) sonraki öğrencilerin sorularında da kullanmasını istiyorsunuz. Bu tasarım kararını hangi yaklaşım karşılar?
+Üniversitenizin 18 sayfalık staj yönergesi dönem boyunca sabit kalıyor ve tamamı bir yapay zeka modelinin bağlam penceresine (context window) sığıyor. Öğrencilerin bu yönerge hakkında farklı sorular sorabileceği bir platform geliştiriyorsunuz. Modelin yönergenin tamamını bir kez okumasını ve bu sırada hesapladığı anahtar ve değerleri (KV cache) sonraki öğrencilerin sorularında da kullanmasını istiyorsunuz. Bu tasarım kararını hangi yaklaşım karşılar?
 
 - A) Vektör RAG *(Retrieval-Augmented Generation)* seçeriz çünkü yönergeyi parçalara ayırıp her parçanın vektör gösterimini saklayabiliriz. Her yeni soruda anlamca en yakın parçaları bulup modele bağlam olarak verebiliriz.
 - B) Cache-Augmented Generation *(CAG)* seçeriz çünkü yönergeyi tüm soruların ortak başlangıcı olarak modele bir kez işletebiliriz. Her yeni soruyu yanıtlarken bu başlangıç için saklanan anahtar ve değerleri yeniden kullanabiliriz.

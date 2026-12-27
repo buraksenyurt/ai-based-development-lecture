@@ -44,7 +44,7 @@ INSERT INTO books (book_id, ...) VALUES (@BookId, ...)
 - Kimlik, veritabanına gitmeden uygulama tarafında üretilebilir; bu durum dağıtık ortamlarda ve çevrimdışı senaryolarda avantaj sağlar.
 - Sıralı tamsayıların aksine GUID'ler tahmin edilemez; kayıt kimliği üçüncü taraflara ifşa edilse bile sıradaki kaydın kimliği kestirilemez.
 - Birden fazla veritabanı örneğinde veya mikro servis ortamında benzersizlik garantisi mevcuttur.
-- UPSERT *(bkz. ADR-07)* stratejisiyle birlikte idempotent kayıt işlemi mümkün hâle gelir.
+- UPSERT *(bkz. ADR-07)* stratejisiyle birlikte idempotent kayıt işlemi mümkün hale gelir.
 
 **Değiş tokuşlar:**
 

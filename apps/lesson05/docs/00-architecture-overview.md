@@ -1,6 +1,6 @@
 # Mimari Genel Bakış
 
-BookApp projesinde alınan mimari kararların özeti aşağıda tablolar hâlinde sunulmuştur.
+BookApp projesinde alınan mimari kararların özeti aşağıda tablolar halinde sunulmuştur.
 
 ## Katmanlar ve Sorumluluklar
 
