@@ -322,14 +322,18 @@ Bu sayfada ders notlarında yararlanılan, atıfta bulunulan veya konuyu derinle
 
 1. Greshake, K., Abdelnabi, S., Mishra, S., Endres, C., Holz, T., & Fritz, M. (2023). Not what you've signed up for: Compromising real-world LLM-integrated applications with indirect prompt injection. *Proceedings of the 16th ACM Workshop on Artificial Intelligence and Security (AISec '23)*, 79–90. `https://doi.org/10.1145/3605764.3623985`
 2. National Institute of Standards and Technology. (2023). *Artificial intelligence risk management framework (AI RMF 1.0)* (NIST AI 100-1). `https://doi.org/10.6028/NIST.AI.100-1`
+3. Joseph Spracklen, Raveen Wijewickrama, A H M Nazmus Sakib, Anindya Maiti, Bimal Viswanath, Murtuza Jadliwala (2025). We have a package for you! A comprehensive analysis of package hallucinations by code generating LLMs. `https://arxiv.org/html/2406.10279v3`
+4. Aleksandr Churilov (2026). The range shrinks, the threat remains: Re-evaluating LLM package hallucinations on the 2026 frontier-model cohort. `https://arxiv.org/abs/2605.17062`
 
 **Resmi Dokümanlar ve Web Kaynakları**
 
-- [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) - Prompt injection başta olmak üzere LLM uygulamalarındaki en kritik riskler.
+- [OWASP Top 10 for LLM Applications 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) - Prompt injection başta olmak üzere LLM uygulamalarındaki en kritik risklerin güncel sürümü.
+- [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) - Otonom ajan mimarilerindeki en kritik güvenlik risklerinin güncel sürümü.
 - [MITRE ATLAS](https://atlas.mitre.org/) - Yapay zeka sistemlerine yönelik saldırı taktik ve teknikleri bilgi tabanı.
 - [Invariant Labs - MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) - Tool poisoning saldırısını ilk tanımlayan yazı.
 - [MCP Specification - Security Best Practices](https://modelcontextprotocol.io/specification/latest/basic/security_best_practices) - MCP uygulamaları için güvenlik önerileri.
 - [Burak Selim Şenyurt - AI Sandbox](https://buraksenyurt.github.io/2026/04/26/ai-sandbox/) - Bölümdeki sandbox PoC'sinin referans makalesi.
+- [gitleaks](https://github.com/gitleaks/gitleaks) - Git repolarında gizli bilgi taraması yapan açık kaynaklı araç.
 
 ### [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md)
 
