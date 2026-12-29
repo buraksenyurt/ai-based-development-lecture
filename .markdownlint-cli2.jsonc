@@ -16,5 +16,5 @@
   },
   // loop lab'lerindeki LOOP.md ve PROGRESS.md ajanların okuyup yazdığı durum dosyalarıdır
   "globs": ["**/*.md"],
-  "ignores": ["apps/loop-*/LOOP.md", "apps/loop-*/PROGRESS.md", "**/node_modules/**", "**/bin/**", "**/obj/**", "**/.claude/**", "**/TestResults/**"]
+  "ignores": ["apps/loop-*/LOOP.md", "apps/loop-*/PROGRESS.md", "**/node_modules/**", "**/bin/**", "**/obj/**", "**/.claude/**", "**/TestResults/**", "**/.venv/**"]
 }
