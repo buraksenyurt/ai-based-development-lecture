@@ -345,6 +345,18 @@ Bu sayfada ders notlarında yararlanılan, atıfta bulunulan veya konuyu derinle
 - [Anthropic - Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) - Context engineering kavramı ve bağlamı yönetme stratejileri.
 - [AGENTS.md](https://agents.md/) - Kodlama ajanları için açık talimat dosyası standardı.
 
+### [Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek](chapter-22.md)
+
+**Resmi Dokümanlar ve Web Kaynakları**
+
+- [OpenAI - Function calling](https://platform.openai.com/docs/guides/function-calling) - Araç çağırma akışının ve araç tanımlarının resmi dokümantasyonu.
+- [OpenAI - Structured Outputs](https://platform.openai.com/docs/guides/structured-outputs) - JSON Schema ile yapılandırılmış çıktı ve JSON moduyla farkları.
+- [LM Studio - Structured Output](https://lmstudio.ai/docs/app/api/structured-output) - LM Studio'da şema ile çıktı üretimi ve gramer tabanlı örnekleme.
+- [LM Studio - Tool Use](https://lmstudio.ai/docs/app/api/tools) - Yerleşik ve varsayılan araç çağırma desteği arasındaki fark.
+- [Ollama - OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility) - Ollama'nın OpenAI uyumlu uç noktasının desteklediği özellikler.
+- [Pydantic - JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/) - Pydantic modellerinden JSON Schema üretimi.
+- [MDN - Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) - SSE formatı ve tarayıcı tarafında kullanımı.
+
 ---
 
 [← İçindekiler](README.md#top)

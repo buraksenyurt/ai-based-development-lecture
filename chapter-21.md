@@ -3,7 +3,7 @@
 # Bölüm 21: Spec-Driven Development ve Context Engineering
 
 <!-- nav:top:start -->
-[← Bölüm 20](chapter-20.md#top) · [İçindekiler](README.md#top)
+[← Bölüm 20](chapter-20.md#top) · [İçindekiler](README.md#top) · [Bölüm 22 →](chapter-22.md#top)
 <!-- nav:top:end -->
 
 > **Örnek uygulama:** [`cvbank-spec`](apps/cvbank-spec/) *(CV Bank prototipi için Spec Kit yapısında örnek spesifikasyon dosyaları)*
@@ -189,5 +189,5 @@ Bu spec'i incele ve kod yazmadan önce aşağıdakileri listele:
 
 | ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
 | :--- | :---: | ---: |
-| [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md#top) | [İçindekiler](README.md#top) | |
+| [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md#top) | [İçindekiler](README.md#top) | [Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek](chapter-22.md#top) |
 <!-- nav:bottom:end -->
