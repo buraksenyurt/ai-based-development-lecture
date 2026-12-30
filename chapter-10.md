@@ -86,7 +86,7 @@ RAG, yapay zeka modellerini bağlam kapsamında zenginleştirmenin yollarından 
 - Plan modunda ajanın sorduğu sorular, prompt'ta belirsiz bıraktığımız kararları görünür hale getirir.
 - Hata çözümünde log içeriğini, hata mesajını ve kullanılan model gibi detayları birlikte vermek, modelin doğru teşhiste bulunmasını kolaylaştırır.
 - Sürümü sabitlenmemiş bağımlılılar *(dependencies)*, dün çalışan kodun bugün bozulmasına yol açabilir. Paketlerin API'leri zaman içinde değişir.
-- Sistem prompt'una "sadece bağlamdaki bilgiyi kullan" yazmak iyi bir başlangıçtır ama modelin bu talimata gerçekten uyduğu test edilmelidir.
+- Sistem prompt'una "sadece bağlamdaki bilgiyi kullan" yazmak iyi bir başlangıçtır ama modelin bu talimata gerçekten uyduğundan emin olmak için doğru şekilde test etmek önemlidir. *(Bakınız: [Bölüm 23](chapter-23.md#rag-uygulamalarını-değerlendirmek))*
 
 ## Alıştırmalar
 

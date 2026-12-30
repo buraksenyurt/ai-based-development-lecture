@@ -67,6 +67,25 @@ python main.py --show-sources
 
 ---
 
+## Evaluation
+
+`eval_rag.py` measures the pipeline with the questions in `eval_questions.jsonl` *(see [chapter 23](../../chapter-23.md))*. The questions expect chapters 03, 08, 09, 12 and 19 to be indexed with lesson07.
+
+```bash
+# Retrieval only: hit@k, precision@k and MRR
+python eval_rag.py
+
+# Also checks whether the answers are supported by the retrieved context
+python eval_rag.py --faithfulness --model "<chat model>" --judge-model "<another model>"
+
+# Keeps the answers, the retrieved context and the verdicts
+python eval_rag.py --faithfulness --model "<chat model>" --judge-model "<another model>" --out reports/rag.json
+```
+
+The script connects to port `6333`, the port published in `docker-compose.yml`. Use `--qdrant-port` to change it.
+
+---
+
 ## Example session
 
 ```text
