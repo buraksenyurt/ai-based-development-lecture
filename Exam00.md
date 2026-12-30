@@ -31,6 +31,7 @@ Her sorunun altında ilgili olduğu bölüm belirtilmiştir. Yanlış cevapladı
 | [Bölüm 20](chapter-20.md#top) | — |
 | [Bölüm 21](chapter-21.md#top) | — |
 | [Bölüm 22](chapter-22.md#top) | — |
+| [Bölüm 23](chapter-23.md#top) | — |
 | *Müfredat dışı* | [15](#soru-15) |
 
 ## Soru 1

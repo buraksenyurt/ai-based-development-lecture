@@ -1,2 +1,4 @@
 .venv/
 .pytest_cache/
+evals/reports/
+evals/*.partial.jsonl

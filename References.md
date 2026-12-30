@@ -357,6 +357,17 @@ Bu sayfada ders notlarında yararlanılan, atıfta bulunulan veya konuyu derinle
 - [Pydantic - JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/) - Pydantic modellerinden JSON Schema üretimi.
 - [MDN - Using server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events) - SSE formatı ve tarayıcı tarafında kullanımı.
 
+### [Bölüm 23: Dil Modeli Uygulamalarını Değerlendirmek (Evals)](chapter-23.md)
+
+**Resmi Dokümanlar ve Web Kaynakları**
+
+- [OpenAI - Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) - Eval tasarımı için genel öneriler ve sık yapılan hatalar.
+- [OpenAI - Working with evals](https://developers.openai.com/api/docs/guides/evals) - OpenAI Evals platformunun kapanış takvimi.
+- [Zheng ve diğerleri - Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685) - Hakem modellerin insanlarla uyumu ve taraf tutma eğilimleri.
+- [Ragas - Faithfulness](https://docs.ragas.io/en/stable/concepts/metrics/available_metrics/faithfulness/) - Faithfulness metriğinin tanımı ve hesaplanışı.
+- [Wikipedia - Binomial proportion confidence interval](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval) - Wilson güven aralığının formülü.
+- [Wikipedia - Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa) - İki değerlendirici arasındaki uyumun ölçülmesi.
+
 ---
 
 [← İçindekiler](README.md#top)
