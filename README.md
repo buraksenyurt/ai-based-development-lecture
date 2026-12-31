@@ -38,6 +38,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 20: Yapay Zeka Destekli Yazılım Geliştirmede Görülen Anti-Pattern'ler](chapter-20.md) | Yapay zeka destekli yazılım geliştirme süreçlerinde sıkça karşılaşılan anti-pattern'ler ve bunlardan kaçınma yolları. | `anti-pattern` `golden-prompt-hammer` `haystack-prompting` `groundhog-day-prompting` `gold-plated-inference` `echo-chamber-review` `laptop-lock-in` |
 | [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md) | Prompt engineering'den context engineering'e geçiş, bağlamı yönetme stratejileri ve `AGENTS.md` gibi kalıcı talimat dosyaları. GitHub Spec Kit ile Spec, Plan, Tasks ve Implement akışı; CV Bank prototipinin spec-driven yaklaşımıyla yeniden ele alınması. *(Bölüm 14'ten sonra okunacak şekilde tasarlanmıştır.)* | `context-engineering` `spec-driven-development` `agents-md` `spec-kit` |
 | [Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek](chapter-22.md) | Chat completion API'leri, mesaj rolleri ve `temperature` gibi parametreler. JSON Schema ile yapılandırılmış çıktı ve doğrulama, sınırlandırılmış araç çağırma döngüsü, streaming, zaman aşımı ve yeniden deneme. Destek taleplerini sınıflandıran bir API ve farklı modellerle prompt injection denemeleri. *(Bölüm 10'dan sonra okunacak şekilde tasarlanmıştır.)* | `tool-calling` `structured-output` `llm-integration` `fastapi` |
+| [Bölüm 23: Dil Modeli Uygulamalarını Değerlendirmek (Evals)](chapter-23.md) | Birim testlerinin dil modeli çıktıları için neden yetmediği, golden dataset hazırlama, taban çizgisi ve güven aralığı. Kural tabanlı kontroller, `LLM-as-judge` ve hakem model kalibrasyonu. RAG için `precision@k` ve `faithfulness`, prompt değişiklikleri için CI hattında regresyon kontrolü. | `evals` `golden-dataset` `llm-as-judge` `faithfulness` `regression` |
 
 ## Bölüm - Örnek Uygulama Eşlemesi
 
@@ -68,6 +69,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 20](chapter-20.md#top) | Anti-Pattern'ler | — |
 | [Bölüm 21](chapter-21.md#top) | Spec-Driven Development | [`cvbank-spec`](apps/cvbank-spec/) |
 | [Bölüm 22](chapter-22.md#top) | LLM Entegrasyonu | [`ticket-classifier`](apps/ticket-classifier/) |
+| [Bölüm 23](chapter-23.md#top) | Evals | [`ticket-classifier/evals`](apps/ticket-classifier/evals/), [`lesson08`](apps/lesson08/) |
 | [Ders Rehberi](course-guide.md) | Dönem projelerinin öğrencilere dağıtılması | [`ProjectRouter`](apps/ProjectRouter/) *(bknz. [docs/project-router.md](docs/project-router.md))* |
 
 ## Ek Kaynaklar

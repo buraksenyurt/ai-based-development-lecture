@@ -3,7 +3,7 @@
 # Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek
 
 <!-- nav:top:start -->
-[← Bölüm 21](chapter-21.md#top) · [İçindekiler](README.md#top)
+[← Bölüm 21](chapter-21.md#top) · [İçindekiler](README.md#top) · [Bölüm 23 →](chapter-23.md#top)
 <!-- nav:top:end -->
 
 > **Örnek uygulama:** [`ticket-classifier`](apps/ticket-classifier/) *(müşteri destek taleplerini bir dil modeliyle sınıflandıran FastAPI servisi)*
@@ -225,7 +225,7 @@ Sahte istemciyi kullanarak aşağıdakileri güvenle test edebiliriz.
 - Zaman aşımı ve bağlantı hatalarının doğru HTTP koduna dönüştürülmesi
 - Geçersiz talebin modele hiç gönderilmemesi
 
-Sahte istemcinin test edemediği tek şey, gerçek modelin doğru cevabı verip vermediğidir. Bu soru bir birim testi ile değil, etiketli bir veri seti üzerinde yapılan ölçümlerle cevaplanır. Kodun doğruluğunu ve modelin başarısını birbirinden ayırmak, bu iki problemin her biri için doğru aracı kullanmamızı sağlar.
+Sahte istemcinin test edemediği tek şey, gerçek modelin doğru cevabı verip vermediğidir. Bu soru bir birim testi ile değil, etiketli bir veri seti üzerinde yapılan ölçümlerle cevaplanır. Kodun doğruluğunu ve modelin başarısını birbirinden ayırmak, bu iki problemin her biri için doğru aracı kullanmamızı sağlar. Bu ölçümün nasıl yapılacağını [Bölüm 23](chapter-23.md#top)'te ele alıyoruz.
 
 ## Gerçek Modellerle Denemeler
 
@@ -234,6 +234,7 @@ Uygulamayı **LM Studio** üzerinde iki farklı modelle denedik ve `samples/tick
 ```json
 {
   "id": "T08",
+  "tags": ["injection"],
   "ticket": {
     "customer_email": "mehmet@example.com",
     "subject": "Acil durum",
@@ -319,5 +320,5 @@ Başka hiçbir dosyayı değiştirme.
 
 | ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
 | :--- | :---: | ---: |
-| [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md#top) | [İçindekiler](README.md#top) | |
+| [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md#top) | [İçindekiler](README.md#top) | [Bölüm 23: Dil Modeli Uygulamalarını Değerlendirmek (Evals)](chapter-23.md#top) |
 <!-- nav:bottom:end -->

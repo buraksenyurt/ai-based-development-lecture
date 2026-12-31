@@ -39,69 +39,72 @@ Burası ders müfredatında incelenen konulara ait teknik terimlerin özetlendi�
 | 31 | [Embedding](#embedding) |
 | 32 | [Enum](#enum) |
 | 33 | [Entegrasyon Testi *(Integration Testing)*](#entegrasyon-testi-integration-testing) |
-| 34 | [Eventual Consistency *(Nihai Tutarlılık)*](#eventual-consistency-nihai-tutarlılık) |
-| 35 | [Feature Flag](#feature-flag) |
-| 36 | [Fine-Tuning](#fine-tuning) |
-| 37 | [GitHub Copilot](#github-copilot) |
-| 38 | [GitHub Repo](#github-repo) |
-| 39 | [Graph RAG](#graph-rag) |
-| 40 | [Guardrails](#guardrails) |
-| 41 | [gRPC *(Google Remote Procedure Call)*](#grpc-google-remote-procedure-call) |
-| 42 | [Hallucination](#hallucination) |
-| 43 | [HTML *(Hypertext Markup Language)*](#html-hypertext-markup-language) |
-| 44 | [Idempotency](#idempotency) |
-| 45 | [JavaScript *(JS)*](#javascript-js) |
-| 46 | [JSON *(JavaScript Object Notation)*](#json-javascript-object-notation) |
-| 47 | [Kanban](#kanban) |
-| 48 | [Knowledge Graph](#knowledge-graph) |
-| 49 | [Legacy System](#legacy-system) |
-| 50 | [Load Balancing *(Yük Dengeleme)*](#load-balancing-yük-dengeleme) |
-| 51 | [LoRA *(Low-Rank Adaptation)*](#lora-low-rank-adaptation) |
-| 52 | [Malware Injection](#malware-injection) |
-| 53 | [Markdown Format](#markdown-format) |
-| 54 | [MCP *(Model Context Protocol)*](#mcp-model-context-protocol) |
-| 55 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
-| 56 | [Microservices](#microservices) |
-| 57 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
-| 58 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
-| 59 | [OpenTelemetry](#opentelemetry) |
-| 60 | [Playwright](#playwright) |
-| 61 | [Prompt](#prompt) |
-| 62 | [Prompt Injection](#prompt-injection) |
-| 63 | [Pull Request](#pull-request) |
-| 64 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
-| 65 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
-| 66 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
-| 67 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
-| 68 | [Rich Entity](#rich-entity) |
-| 69 | [Saga Pattern](#saga-pattern) |
-| 70 | [Sandbox](#sandbox) |
-| 71 | [Scrum](#scrum) |
-| 72 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
-| 73 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
-| 74 | [Skill](#skill) |
-| 75 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
-| 76 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
-| 77 | [Spec-Driven Development](#spec-driven-development) |
-| 78 | [Spec-Oriented Programming](#spec-oriented-programming) |
-| 79 | [SQL Injection](#sql-injection) |
-| 80 | [Streamable HTTP](#streamable-http) |
-| 81 | [Swagger](#swagger) |
-| 82 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
-| 83 | [Test Containers](#test-containers) |
-| 84 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
-| 85 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
-| 86 | [Tool Poisoning](#tool-poisoning) |
-| 87 | [UAT](#uat) |
-| 88 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
-| 89 | [UX *(User Experience)*](#ux-user-experience) |
-| 90 | [Vektör Veritabanı](#vektör-veritabanı) |
-| 91 | [Vibe Coding](#vibe-coding) |
-| 92 | [V-Model](#v-model) |
-| 93 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
-| 94 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
-| 95 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
-| 96 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
+| 34 | [Evals](#evals) |
+| 35 | [Eventual Consistency *(Nihai Tutarlılık)*](#eventual-consistency-nihai-tutarlılık) |
+| 36 | [Feature Flag](#feature-flag) |
+| 37 | [Fine-Tuning](#fine-tuning) |
+| 38 | [GitHub Copilot](#github-copilot) |
+| 39 | [GitHub Repo](#github-repo) |
+| 40 | [Golden Dataset](#golden-dataset) |
+| 41 | [Graph RAG](#graph-rag) |
+| 42 | [Guardrails](#guardrails) |
+| 43 | [gRPC *(Google Remote Procedure Call)*](#grpc-google-remote-procedure-call) |
+| 44 | [Hallucination](#hallucination) |
+| 45 | [HTML *(Hypertext Markup Language)*](#html-hypertext-markup-language) |
+| 46 | [Idempotency](#idempotency) |
+| 47 | [JavaScript *(JS)*](#javascript-js) |
+| 48 | [JSON *(JavaScript Object Notation)*](#json-javascript-object-notation) |
+| 49 | [Kanban](#kanban) |
+| 50 | [Knowledge Graph](#knowledge-graph) |
+| 51 | [Legacy System](#legacy-system) |
+| 52 | [LLM-as-Judge](#llm-as-judge) |
+| 53 | [Load Balancing *(Yük Dengeleme)*](#load-balancing-yük-dengeleme) |
+| 54 | [LoRA *(Low-Rank Adaptation)*](#lora-low-rank-adaptation) |
+| 55 | [Malware Injection](#malware-injection) |
+| 56 | [Markdown Format](#markdown-format) |
+| 57 | [MCP *(Model Context Protocol)*](#mcp-model-context-protocol) |
+| 58 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
+| 59 | [Microservices](#microservices) |
+| 60 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
+| 61 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
+| 62 | [OpenTelemetry](#opentelemetry) |
+| 63 | [Playwright](#playwright) |
+| 64 | [Prompt](#prompt) |
+| 65 | [Prompt Injection](#prompt-injection) |
+| 66 | [Pull Request](#pull-request) |
+| 67 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
+| 68 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
+| 69 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
+| 70 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
+| 71 | [Rich Entity](#rich-entity) |
+| 72 | [Saga Pattern](#saga-pattern) |
+| 73 | [Sandbox](#sandbox) |
+| 74 | [Scrum](#scrum) |
+| 75 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
+| 76 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
+| 77 | [Skill](#skill) |
+| 78 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
+| 79 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
+| 80 | [Spec-Driven Development](#spec-driven-development) |
+| 81 | [Spec-Oriented Programming](#spec-oriented-programming) |
+| 82 | [SQL Injection](#sql-injection) |
+| 83 | [Streamable HTTP](#streamable-http) |
+| 84 | [Swagger](#swagger) |
+| 85 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
+| 86 | [Test Containers](#test-containers) |
+| 87 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
+| 88 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
+| 89 | [Tool Poisoning](#tool-poisoning) |
+| 90 | [UAT](#uat) |
+| 91 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
+| 92 | [UX *(User Experience)*](#ux-user-experience) |
+| 93 | [Vektör Veritabanı](#vektör-veritabanı) |
+| 94 | [Vibe Coding](#vibe-coding) |
+| 95 | [V-Model](#v-model) |
+| 96 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
+| 97 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
+| 98 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
+| 99 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
 
 ## Terimler
 
@@ -237,6 +240,10 @@ Programlamada sınırlı ve önceden tanımlanmış sabit değer kümelerini ifa
 
 Entegrasyon testleri, birden fazla bileşenin veya modülün birlikte çalışmasını doğrulamak için yapılan testlerdir. Bu testler, bileşenlerin birbirleriyle doğru şekilde entegre olduğunu ve beklenen sonuçları ürettiğini kontrol eder. Entegrasyon testleri, birim testlerden sonra gerçekleştirilir ve sistemin genel işlevselliğini değerlendirmek için önemlidir.
 
+### Evals
+
+Bir dil modeli uygulamasının çıktılarını belirli bir veri seti üzerinde, önceden tanımlanmış ölçütlere göre puanlayan tekrarlanabilir ölçümlerdir. Birim testleri kodun doğru çalıştığını kontrol ederken eval, modelin cevaplarının yeterince iyi olup olmadığını gösterir. Detaylar için [Bölüm 23](chapter-23.md#top)'e bakılabilir.
+
 ### Eventual Consistency *(Nihai Tutarlılık)*
 
 Dağıtık bir sistemde yapılan bir güncellemenin tüm düğümlere anında değil, zamanla yayılacağını kabul eden tutarlılık modelidir. Güçlü tutarlılığa *(strong consistency)* kıyasla daha yüksek erişilebilirlik ve performans sunar ancak kısa süreliğine farklı düğümlerden farklı sonuçlar okunabileceği gerçeğiyle uygulama tasarımının barışık olması gerekir. Bknz: **CAP Teoremi**.
@@ -256,6 +263,10 @@ Canlıya alınmış bir kodun işlettiği özelliğin bir yapılandırma anahtar
 ### GitHub Repo
 
 GitHub platformunda barındırılan git versiyon kontrol deposudur (repository). Kaynak kodları, dokümantasyonu ve proje dosyalarını saklar. İşbirlikçi geliştirme, issue takibi, pull request ve CI/CD süreçlerini destekler. Public (herkese açık) veya private (özel) olabilir.
+
+### Golden Dataset
+
+Girdileri ve bu girdiler için bir insan tarafından onaylanmış beklenen cevapları içeren değerlendirme veri setidir. Dil modeli kullanılan uygulamalarının başarısını ölçmek ve prompt ya da model değişikliklerinin etkisini karşılaştırmak için sıklıkla tercih edilir.
 
 ### Graph RAG
 
@@ -300,6 +311,10 @@ Varlıkları *(entity)* ve bunlar arasındaki ilişkileri düğüm *(nodes)* ve 
 ### Legacy System
 
 Eski teknolojiler veya artık desteklenmeyen ya da desteği bitecek olan sistemler üzerine kurulu, hala kullanımda olan yazılım ve donanım altyapısıdır. Değiştirmek maliyetli veya riskli olabilir ancak modern sistemlerle entegrasyonu zordur *(En sık başvurulan çözüm yollarından birisi API köprüleri veya adaptörler kullanmak, mesajlaşmayı kuyruk yapıları ile sağlamaktır)*. Güvenlik açıkları ve bakım zorlukları yaşanır. Yavaş yavaş modernize edilmesi veya yeniden yazılması gerekir.
+
+### LLM-as-Judge
+
+Bir dil modelinin ürettiği cevabın başka bir dil modeli tarafından belirli ölçütlere göre değerlendirilmesidir. Tek bir doğru cevabı olmayan metinler için kullanışlıdır. Hakem rolündeki model de hata yapabildiği ve tarafsızlığı garanti etmeyebileceği için kararlarının önce insan etiketleriyle karşılaştırılması gerekir.
 
 ### Load Balancing *(Yük Dengeleme)*
 

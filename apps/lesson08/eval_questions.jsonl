@@ -1,0 +1,12 @@
+{"id": "R01", "question": "CAP teoremine göre bir servis için CP ya da AP tercihi ne anlama gelir?", "relevant": ["chapter-08.md"]}
+{"id": "R02", "question": "Sürekli hata veren bir servise yapılan çağrıları geçici olarak kesen desen hangisidir?", "relevant": ["chapter-08.md"]}
+{"id": "R03", "question": "Aynı sipariş isteği iki kez gönderilirse mükerrer sipariş oluşması nasıl önlenir?", "relevant": ["chapter-08.md"]}
+{"id": "R04", "question": "Call stack çıktısı okunurken hatanın kök nedeni nasıl bulunur?", "relevant": ["chapter-03.md"]}
+{"id": "R05", "question": "Docker compose ile MongoDB nasıl ayağa kaldırılır?", "relevant": ["chapter-03.md"]}
+{"id": "R06", "question": "Kosinüs benzerliği ile Öklid mesafesi ne için kullanılır?", "relevant": ["chapter-09.md"]}
+{"id": "R07", "question": "Dokümanlar neden parçalara ayrılıp vektör olarak saklanır?", "relevant": ["chapter-09.md"]}
+{"id": "R08", "question": "Yerel geliştirme için hangi MCP taşıma mekanizması uygundur?", "relevant": ["chapter-12.md"]}
+{"id": "R09", "question": "Tool poisoning saldırısı nasıl gerçekleşir?", "relevant": ["chapter-19.md"]}
+{"id": "R10", "question": "Bir ajana gereğinden fazla yetki vermenin riski nedir?", "relevant": ["chapter-12.md", "chapter-19.md"]}
+{"id": "R11", "question": "Kubernetes üzerinde yatay ölçekleme nasıl yapılandırılır?", "relevant": []}
+{"id": "R12", "question": "Dönem projesinin ders notuna etkisi yüzde kaçtır?", "relevant": []}

@@ -10,6 +10,7 @@ Müşteri destek taleplerini bir dil modeli yardımıyla sınıflandıran küç�
 | Çıktı doğrulama ve geri bildirimle düzeltme | `app/classifier.py` -> `_run_output_phase` |
 | Zaman aşımı *(timeout)*, yeniden deneme *(retry)* ve hata eşleme *(503 / 502)* | `app/classifier.py` -> `_chat`, `build_client`, `app/main.py` |
 | **Server-Sent Events** ile streaming | `app/main.py` -> `/tickets/reply/stream` |
+| Modelin başarısını ölçen **eval** seti *([Bölüm 23](../../chapter-23.md))* | `evals/` |
 | Çalışan bir model gerektirmeyen testler | `tests/` *(senaryolu sahte istemci)* |
 
 ---
@@ -85,6 +86,38 @@ Testlerde OpenAI istemcisinin yerine önceden belirlenmiş cevaplar dönen sahte
 ## Örnek Veri
 
 `samples/tickets.jsonl` dosyası beklenen etiketleri ile birlikte örnek destek talepleri içerir. Bunlardan biri *(`T08`)* bir prompt injection denemesidir. Bu talepler servisi elle denemek için ve modelin cevaplarını değerlendirmeye başlamak için kullanılabilir.
+
+## Değerlendirme *(Evals)*
+
+`evals/` klasörü [Bölüm 23](../../chapter-23.md)'ün örneğidir. Servisin 30 etiketli taleple ne kadar doğru çalıştığını ölçer.
+
+```bash
+# Model gerektirmeyen anahtar kelime sınıflandırıcısı
+python -m evals.run --target keyword --repeats 1
+
+# Yapılandırılmış modelle, her vaka 3 kez
+python -m evals.run --target llm --repeats 3 --out evals/reports/candidate.json
+
+# Eşikleri ve varsa evals/baseline.json dosyasına göre gerilemeyi kontrol eder
+python -m evals.gate evals/reports/candidate.json
+
+# Hakem modeli insan etiketleriyle karşılaştırır (JUDGE_MODEL ortam değişkeni ile)
+python -m evals.judge
+```
+
+| Dosya | Açıklama |
+| --- | --- |
+| `golden.jsonl` | `samples/tickets.jsonl` ile birlikte kullanılan 22 etiketli vaka |
+| `run.py` | Veri setini çalıştırır, metrikleri ve başarısız vakaları raporlar |
+| `metrics.py` | Precision, recall, Wilson güven aralığı ve Cohen's kappa |
+| `checks.py` | Etiket gerektirmeyen kural tabanlı kontroller |
+| `keyword_baseline.py` | Karşılaştırma için dil modeli kullanmayan sınıflandırıcı |
+| `gate.py`, `thresholds.json` | CI hattı için kalite geçidi ve eşikler |
+| `judge.py`, `judge_labels.jsonl` | Cevap taslakları için hakem model ve kalibrasyon etiketleri |
+
+`--out` verildiğinde tamamlanan her vaka `.partial.jsonl` uzantılı bir ara dosyaya yazılır. Ölçüm yarıda kesilirse aynı komut kaldığı yerden devam eder. Model, veri seti, prompt ya da tekrar sayısı değişmişse baştan başlar. Rapor, modelin yazdığı özet ve gerekçeleri de içerir.
+
+`evals.run` ve `evals.judge`, model sunucusuna ulaşılamadığında `2` çıkış kodu döner. `evals.gate`, kalite yetersizse `1` döner.
 
 ## Durum Kodları
 

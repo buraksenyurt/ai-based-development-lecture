@@ -1,0 +1,59 @@
+name: Ticket Classifier Evals
+
+# Bölüm 23 örneği (#7)
+# - tests: model gerektirmez, her PR'da çalışır
+# - evals: gerçek bir modele gider. Yalnızca EVAL_LLM_BASE_URL değişkeni tanımlıysa çalışır
+
+on:
+  pull_request:
+    paths:
+      - "apps/ticket-classifier/**"
+      - ".github/workflows/ticket-classifier-evals.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: apps/ticket-classifier
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - run: python -m evals.run --target keyword --repeats 1
+
+  evals:
+    needs: tests
+    # Fork'lardan gelen PR'lar repo gizli bilgilerine erişemez, bu yüzden atlanır
+    if: >-
+      vars.EVAL_LLM_BASE_URL != '' &&
+      (github.event_name == 'workflow_dispatch' ||
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LLM_BASE_URL: ${{ vars.EVAL_LLM_BASE_URL }}
+      LLM_MODEL: ${{ vars.EVAL_LLM_MODEL }}
+      LLM_API_KEY: ${{ secrets.EVAL_LLM_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python -m evals.run --target llm --repeats 3 --out evals/reports/candidate.json
+      - run: python -m evals.gate evals/reports/candidate.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: apps/ticket-classifier/evals/reports/
+          if-no-files-found: ignore
