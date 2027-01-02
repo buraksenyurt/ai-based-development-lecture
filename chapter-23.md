@@ -3,7 +3,7 @@
 # Bölüm 23: Dil Modeli Uygulamalarını Değerlendirmek (Evals)
 
 <!-- nav:top:start -->
-[← Bölüm 22](chapter-22.md#top) · [İçindekiler](README.md#top)
+[← Bölüm 22](chapter-22.md#top) · [İçindekiler](README.md#top) · [Bölüm 24 →](chapter-24.md#top)
 <!-- nav:top:end -->
 
 > **Örnek uygulama:** [`ticket-classifier/evals`](apps/ticket-classifier/evals/) *(sınıflandırma servisi için değerlendirme seti)* ve [`lesson08/eval_rag.py`](apps/lesson08/eval_rag.py) *(RAG uygulaması için ölçüm betiği)*
@@ -500,5 +500,5 @@ Dosyaları değiştirme, önerileri yalnızca liste olarak ver.
 
 | ← Önceki Bölüm | İçindekiler | Sonraki Bölüm → |
 | :--- | :---: | ---: |
-| [Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek](chapter-22.md#top) | [İçindekiler](README.md#top) | |
+| [Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek](chapter-22.md#top) | [İçindekiler](README.md#top) | [Bölüm 24: Yapay Zeka Destekli Test Geliştirme](chapter-24.md#top) |
 <!-- nav:bottom:end -->

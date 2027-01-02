@@ -184,7 +184,7 @@ public void DecreaseStock_Runs()
 
 Metottaki stok hesabı tamamen yanlış olsa bile bu test yeşil bayrak kaldırır. Üstelik negatif miktar ve stoğun sıfırın altına düşmesi gibi koşullar da hiç denenmez. Bu durumu satır kapsamı göstermez, dal kapsamı ise kısmen gösterir. Bu nedenle kapsam oranını *(code coverage rate)* bir hedef değil, eksik testleri bulmak için kullanılan bir gösterge olarak ele almakta yarar vardır *(Bknz: [Bölüm 00](chapter-00.md#top) - Goodhart Yasası)*.
 
-> Testlerin gerçekten bir şeyi doğrulayıp doğrulamadığını ölçmenin daha güçlü bir yolu **mutation testing** yaklaşımıdır. Bu yaklaşımda araç koda bilinçli olarak küçük hatalar ekler ve testlerin bu hataları yakalayıp yakalamadığına bakar. Yapay zekanın ürettiği testlerin gücünü ölçerken bu yöntemi daha ayrıntılı ele alacağız.
+> Testlerin gerçekten bir şeyi doğrulayıp doğrulamadığını ölçmenin daha güçlü bir yolu **mutation testing** yaklaşımıdır. Bu yaklaşımda araç koda bilinçli olarak küçük hatalar ekler ve testlerin bu hataları yakalayıp yakalamadığına bakar. Yapay zekanın ürettiği testlerin gücünü ölçerken bu yöntemi [Bölüm 24](chapter-24.md#mutation-testing)'te daha ayrıntılı ele alacağız.
 
 Kod kapsamı, test dublörleri ve entegrasyon testleri, yapay zeka ile test yazarken de temel ölçütlerimiz olmaya devam eder. [Bölüm 16](chapter-16.md#top)'daki döngü mühendisliği örneğinde ajanın hedefi kapsam oranını artırmaktır. Döngünün içindeki doğrulayıcı alt ajanın görevi de tam olarak bu bölümde bahsettiğimiz sorunu yakalamaktır, yani kapsamı artıran ama hiçbir şeyi doğrulamayan testleri reddetmek.
 

@@ -1,0 +1,6 @@
+{
+  "stryker-config": {
+    "project": "DeppoApp.Domain.csproj",
+    "reporters": ["progress", "cleartext", "html"]
+  }
+}

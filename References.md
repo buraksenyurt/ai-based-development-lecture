@@ -368,6 +368,15 @@ Bu sayfada ders notlarında yararlanılan, atıfta bulunulan veya konuyu derinle
 - [Wikipedia - Binomial proportion confidence interval](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval) - Wilson güven aralığının formülü.
 - [Wikipedia - Cohen's kappa](https://en.wikipedia.org/wiki/Cohen%27s_kappa) - İki değerlendirici arasındaki uyumun ölçülmesi.
 
+### [Bölüm 24: Yapay Zeka Destekli Test Geliştirme](chapter-24.md)
+
+**Resmi Dokümanlar ve Web Kaynakları**
+
+- [Stryker.NET](https://stryker-mutator.io/docs/stryker-net/introduction/) - Aracın resmi dokümantasyonu.
+- [FsCheck](https://fscheck.github.io/FsCheck/) - .NET için property-based testing kütüphanesi.
+- [Microsoft Learn - Mutation testing](https://learn.microsoft.com/en-us/dotnet/core/testing/mutation-testing) - .NET projelerinde Stryker.NET kullanımı.
+- [Do LLMs generate test oracles that capture the actual or the expected program behaviour?](https://arxiv.org/abs/2410.21136) - Dil modellerinin ürettiği test beklentileri üzerine bir araştırma.
+
 ---
 
 [← İçindekiler](README.md#top)

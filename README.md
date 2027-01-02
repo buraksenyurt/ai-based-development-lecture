@@ -39,6 +39,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 21: Spec-Driven Development ve Context Engineering](chapter-21.md) | Prompt engineering'den context engineering'e geçiş, bağlamı yönetme stratejileri ve `AGENTS.md` gibi kalıcı talimat dosyaları. GitHub Spec Kit ile Spec, Plan, Tasks ve Implement akışı; CV Bank prototipinin spec-driven yaklaşımıyla yeniden ele alınması. *(Bölüm 14'ten sonra okunacak şekilde tasarlanmıştır.)* | `context-engineering` `spec-driven-development` `agents-md` `spec-kit` |
 | [Bölüm 22: Dil Modelini Bir Ürüne Entegre Etmek](chapter-22.md) | Chat completion API'leri, mesaj rolleri ve `temperature` gibi parametreler. JSON Schema ile yapılandırılmış çıktı ve doğrulama, sınırlandırılmış araç çağırma döngüsü, streaming, zaman aşımı ve yeniden deneme. Destek taleplerini sınıflandıran bir API ve farklı modellerle prompt injection denemeleri. *(Bölüm 10'dan sonra okunacak şekilde tasarlanmıştır.)* | `tool-calling` `structured-output` `llm-integration` `fastapi` |
 | [Bölüm 23: Dil Modeli Uygulamalarını Değerlendirmek (Evals)](chapter-23.md) | Birim testlerinin dil modeli çıktıları için neden yetmediği, golden dataset hazırlama, taban çizgisi ve güven aralığı. Kural tabanlı kontroller, `LLM-as-judge` ve hakem model kalibrasyonu. RAG için `precision@k` ve `faithfulness`, prompt değişiklikleri için CI hattında regresyon kontrolü. | `evals` `golden-dataset` `llm-as-judge` `faithfulness` `regression` |
+| [Bölüm 24: Yapay Zeka Destekli Test Geliştirme](chapter-24.md) | Koddan üretilen testlerin mevcut hataları da doğrulaması ve *test oracle* sorunu. Stryker.NET ile mutation testing, FsCheck ile property-based testing ve ajanla TDD. DeppoApp üzerinde iki hatanın bu yöntemlerle bulunması. *(Bölüm 16'dan önce okunacak şekilde tasarlanmıştır.)* | `mutation-testing` `property-based-testing` `tdd` `test-oracle` `stryker` `fscheck` |
 
 ## Bölüm - Örnek Uygulama Eşlemesi
 
@@ -70,6 +71,7 @@ Ders iki eksen üzerinde ilerler. İlk kısımda geleneksel temel yazılım geli
 | [Bölüm 21](chapter-21.md#top) | Spec-Driven Development | [`cvbank-spec`](apps/cvbank-spec/) |
 | [Bölüm 22](chapter-22.md#top) | LLM Entegrasyonu | [`ticket-classifier`](apps/ticket-classifier/) |
 | [Bölüm 23](chapter-23.md#top) | Evals | [`ticket-classifier/evals`](apps/ticket-classifier/evals/), [`lesson08`](apps/lesson08/) |
+| [Bölüm 24](chapter-24.md#top) | Yapay Zeka Destekli Test | [`lesson04`](apps/lesson04/) |
 | [Ders Rehberi](course-guide.md) | Dönem projelerinin öğrencilere dağıtılması | [`ProjectRouter`](apps/ProjectRouter/) *(bknz. [docs/project-router.md](docs/project-router.md))* |
 
 ## Ek Kaynaklar

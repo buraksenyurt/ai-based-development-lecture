@@ -66,45 +66,48 @@ Burası ders müfredatında incelenen konulara ait teknik terimlerin özetlendi�
 | 58 | [Message Queue *(Mesaj Kuyruğu)*](#message-queue-mesaj-kuyruğu) |
 | 59 | [Microservices](#microservices) |
 | 60 | [Multi-Agent Sistemler *(Multi-Agent Systems)*](#multi-agent-sistemler-multi-agent-systems) |
-| 61 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
-| 62 | [OpenTelemetry](#opentelemetry) |
-| 63 | [Playwright](#playwright) |
-| 64 | [Prompt](#prompt) |
-| 65 | [Prompt Injection](#prompt-injection) |
-| 66 | [Pull Request](#pull-request) |
-| 67 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
-| 68 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
-| 69 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
-| 70 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
-| 71 | [Rich Entity](#rich-entity) |
-| 72 | [Saga Pattern](#saga-pattern) |
-| 73 | [Sandbox](#sandbox) |
-| 74 | [Scrum](#scrum) |
-| 75 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
-| 76 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
-| 77 | [Skill](#skill) |
-| 78 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
-| 79 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
-| 80 | [Spec-Driven Development](#spec-driven-development) |
-| 81 | [Spec-Oriented Programming](#spec-oriented-programming) |
-| 82 | [SQL Injection](#sql-injection) |
-| 83 | [Streamable HTTP](#streamable-http) |
-| 84 | [Swagger](#swagger) |
-| 85 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
-| 86 | [Test Containers](#test-containers) |
-| 87 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
-| 88 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
-| 89 | [Tool Poisoning](#tool-poisoning) |
-| 90 | [UAT](#uat) |
-| 91 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
-| 92 | [UX *(User Experience)*](#ux-user-experience) |
-| 93 | [Vektör Veritabanı](#vektör-veritabanı) |
-| 94 | [Vibe Coding](#vibe-coding) |
-| 95 | [V-Model](#v-model) |
-| 96 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
-| 97 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
-| 98 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
-| 99 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
+| 61 | [Mutation Testing](#mutation-testing) |
+| 62 | [NFR *(Non-Functional Requirements)*](#nfr-non-functional-requirements) |
+| 63 | [OpenTelemetry](#opentelemetry) |
+| 64 | [Playwright](#playwright) |
+| 65 | [Prompt](#prompt) |
+| 66 | [Prompt Injection](#prompt-injection) |
+| 67 | [Property-Based Testing](#property-based-testing) |
+| 68 | [Pull Request](#pull-request) |
+| 69 | [RAG *(Retrieval Augmented Generation)*](#rag-retrieval-augmented-generation) |
+| 70 | [RDBMS *(Relational Database Management System)*](#rdbms-relational-database-management-system) |
+| 71 | [Regex *(Regular Expressions)*](#regex-regular-expressions) |
+| 72 | [REST *(Representational State Transfer)*](#rest-representational-state-transfer) |
+| 73 | [Rich Entity](#rich-entity) |
+| 74 | [Saga Pattern](#saga-pattern) |
+| 75 | [Sandbox](#sandbox) |
+| 76 | [Scrum](#scrum) |
+| 77 | [SDLC *(Software Development Life Cycle)*](#sdlc-software-development-life-cycle) |
+| 78 | [Service Discovery *(Servis Keşfi)*](#service-discovery-servis-keşfi) |
+| 79 | [Skill](#skill) |
+| 80 | [SLO *(Service Level Objective)*](#slo-service-level-objective) |
+| 81 | [SOAP *(Simple Object Access Protocol)*](#soap-simple-object-access-protocol) |
+| 82 | [Spec-Driven Development](#spec-driven-development) |
+| 83 | [Spec-Oriented Programming](#spec-oriented-programming) |
+| 84 | [SQL Injection](#sql-injection) |
+| 85 | [Streamable HTTP](#streamable-http) |
+| 86 | [Swagger](#swagger) |
+| 87 | [Teknik Borç *(Technical Debt)*](#teknik-borç-technical-debt) |
+| 88 | [Test Containers](#test-containers) |
+| 89 | [Test Driven Development *(TDD)*](#test-driven-development-tdd) |
+| 90 | [Test Oracle](#test-oracle) |
+| 91 | [Tightly Coupled vs Loosely Coupled](#tightly-coupled-vs-loosely-coupled) |
+| 92 | [Tool Poisoning](#tool-poisoning) |
+| 93 | [UAT](#uat) |
+| 94 | [Unit Test *(Birim Test)*](#unit-test-birim-test) |
+| 95 | [UX *(User Experience)*](#ux-user-experience) |
+| 96 | [Vektör Veritabanı](#vektör-veritabanı) |
+| 97 | [Vibe Coding](#vibe-coding) |
+| 98 | [V-Model](#v-model) |
+| 99 | [Waterfall *(Şelale Modeli)*](#waterfall-şelale-modeli) |
+| 100 | [XSS *(Cross-Site Scripting)*](#xss-cross-site-scripting) |
+| 101 | [XML *(eXtensible Markup Language)*](#xml-extensible-markup-language) |
+| 102 | [YAML *(YAML Ain't Markup Language)*](#yaml-yaml-aint-markup-language) |
 
 ## Terimler
 
@@ -348,6 +351,10 @@ Bir uygulamanın, belirli iş yeteneklerine odaklanan küçük ve bağımsız se
 
 Birden fazla yapay zeka ajanının, kendi uzmanlık alanlarında çalışarak ortak bir hedefe ulaşmak için birbirleriyle iş birliği yaptığı mimaridir. Genellikle bir orkestratör ajan işlenecek görevi alt görevlere böler ve uygun uzman ajanlara dağıtır. Sonuçlar birleştirilerek nihai çıktı oluşturulur.
 
+### Mutation Testing
+
+Koda bilerek küçük hatalar ekleyip testlerin bu hataları yakalayıp yakalamadığına bakarak test setinin gücünü ölçen yaklaşımdır. Yakalanan hataların, eklenen hataların toplamına oranı **mutation skoru** olarak adlandırılır. Detaylar için [Bölüm 24](chapter-24.md#top)'e bakılabilir.
+
 ### NFR *(Non-Functional Requirements)*
 
 Sistemin ne yaptığını değil, ne kadar iyi yaptığını tanımlayan gereksinimlerdir. Performans, güvenlik, erişilebilirlik, ölçeklenebilirlik ve bakım yapılabilirlik gibi kalite özelliklerini kapsar. **ISO/IEC 25010** standardı bu özellikleri sınıflandırmak için yaygın olarak kullanılır.
@@ -367,6 +374,10 @@ Yapay zeka modellerine verilen giriş metni veya talimatlardır. Modelin nasıl 
 ### Prompt Injection
 
 Yapay zeka modellerine verilen promptların kötü niyetli kullanıcılar tarafından manipüle edilmesiyle ortaya çıkan bir güvenlik açığıdır. Kötü niyetli promptlar, modelin beklenmedik veya zararlı yanıtlar üretmesine neden olabilir. Bu tür saldırılar, modelin güvenliğini tehlikeye atabilir ve istenmeyen sonuçlara yol açabilir. Prompt Injection saldırılarına karşı, kullanıcı girdilerinin doğrulanması ve temizlenmesi gibi önlemler alınmalıdır.
+
+### Property-Based Testing
+
+Tek tek örnekler yerine her girdi için doğru olması gereken bir kuralın yazıldığı ve bu kuralın araç tarafından üretilen çok sayıda girdiyle denendiği test yaklaşımıdır. Hata bulunduğunda araç, hatayı üreten daha küçük bir örnek arar *(shrinking)*.
 
 ### Pull Request
 
@@ -455,6 +466,10 @@ Test konteynerleri, test ortamlarını izole etmek ve yönetmek için kullanıla
 ### Test Driven Development *(TDD)*
 
 Yazılım geliştirme sürecinde testlerin önce yazıldığı, ardından kodun bu testleri geçecek şekilde geliştirildiği bir metodolojidir. TDD, kodun doğruluğunu artırır ve tasarımın daha modüler ve test edilebilir olmasını sağlar. Genellikle üç temel renkle ifade edilen bir döngü izlenir: **Red (Test Fail)** - Testler başarısız olur, **Green (Test Pass)** - Testleri geçecek kadar kod yazılır, **Blue (Refactor)** - Kod temizlenir ve optimize edilir. İlk geliştirme süresini artırabilir ancak uzun vadede bakım maliyetlerini düşürür ve kod kalitesini artırır.
+
+### Test Oracle
+
+Bir testin sonucunun doğru olup olmadığına karar vermek için kullandığı beklenen değer ya da kuraldır. ML modelleri, arama sıralamaları, simülasyonlar gibi pek çok sistemde her girdi için "tek doğru" çıktıyı önceden yazmak zor veya imkansızdır; bu oracle problemi olarak adlandırılır. Eksik veya hatalı bir oracle ya hatalı kodu geçirir *(false negative)* ya da sağlam kodu patlatır *(false positive)*.
 
 ### Tightly Coupled vs Loosely Coupled
 
